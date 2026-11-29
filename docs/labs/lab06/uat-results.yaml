@@ -164,11 +164,11 @@ part_d_controlled_exercise:
 
 decisions:
   partner_on_ours:
-    decision: "PENDING (UAT-01..04, UAT-06 PASS with 0 defects; awaiting partner UAT-05 Steps 4–5 on new revision sdb3eb069-00003-8mx)"
-    tester_names: "Natsumi Takagi (@MiMikoChAn913), Ploychanok Imsuwan (@ploychanokimsu-lgtm)"
-    tested_release: "e6aad26 / sdb3eb069-00002-mct (awaiting UAT-05 Steps 4-5 on redeployed revision sdb3eb069-00003-8mx / ad95bdc)"
-    date_ict: "2026-11-27 22:08–22:09 ICT (Pending UAT-05 retest on 2026-11-29)"
-    conditions: "UAT-01, UAT-02, UAT-03, UAT-04, UAT-06 PASS (0 defects found); UAT-05 Steps 4–5 pending partner verification on new revision sdb3eb069-00003-8mx."
+    decision: "Accepted"
+    tester_names: "Natsumi Takagi (67070505202, @MiMikoChAn913), Ploychanok Imsuwan (67070505205, @ploychanokimsu-lgtm)"
+    tested_release: "Commit e6aad26 / Revision sdb3eb069-00002-mct (UAT-01..04, UAT-06) & Revision sdb3eb069-00003-8mx (UAT-05 Steps 4–5 re-test) / https://sdb3eb069-4d7hbszvwq-as.a.run.app"
+    date_ict: "2026-11-27 22:08–22:09 ICT (Initial) & 2026-11-29 16:36 ICT (UAT-05 Steps 4–5 Re-test & Final Decision)"
+    conditions: "ACCEPTED (ไม่มีข้อจำกัด) — ผ่านครบทั้ง 6 Test Cases (UAT-01..UAT-06) และไม่พบ Defect; UAT-02 ข้อ 4 และ UAT-04 ข้อ 5 เป็น N/A ตามเงื่อนไขใน uat-plan.md; หลักฐาน UAT-05 ข้อ 4–5 ยืนยันรายการ Event 6d97d66d-e014-4340-9113-4fd27ef83a9d สถานะ ACTIVE หลัง redeploy บน sdb3eb069-00003-8mx (/api/health 200 OK, /api/ready 200 OK, Database: Connected)"
   ours_on_partner:
     decision: "Accepted"
     tester_names: "Pimchaya Suprateravarnit (67070505223) & Suphattra Kongsiriphat (67070505228)"

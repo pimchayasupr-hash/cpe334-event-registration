@@ -279,7 +279,7 @@ ${imgSection}`;
 
   // Automatic status banner (1h)
   // Submission-mode banner: replace [รอ...] with real data or "ยังไม่ได้ดำเนินการ ณ เวลาส่ง"
-  const NOW_ICT = '2026-11-29 15:54 ICT';
+  const NOW_ICT = '2026-11-29 16:55 ICT';
   const pendingItems = [];
   if (missingList.length > 0) {
     for (const m of missingList) pendingItems.push(`${m.desc} (${m.who})`);

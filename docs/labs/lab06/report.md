@@ -1,6 +1,6 @@
 # Lab 6 Submission Report — Independent User Acceptance Testing & Defect Management
 
-> **สถานะ ณ เวลาส่ง (2026-11-29 15:54 ICT): ครบถ้วนตามหลักฐานจริงที่มีอยู่ ณ เวลาส่ง**
+> **สถานะ ณ เวลาส่ง (2026-11-29 16:55 ICT): ครบถ้วนตามหลักฐานจริงที่มีอยู่ ณ เวลาส่ง**
 
 ## Team, Scope & Release Overview
 
@@ -16,7 +16,7 @@
 - **Partner Team (UAT Team / Product Team We Test):** พวกพี่ชอบบิด (Team 2) — Inventory and Borrowing System — Members: Natsumi Takagi (67070505202, @MiMikoChAn913), Ploychanok Imsuwan (67070505205, @ploychanokimsu-lgtm)
   - **ข้อมูลจากเอกสารส่งมอบของทีมคู่ ณ วันที่ 2026-11-26:** URL `https://inventory-borrowing-4bhkmkbela-as.a.run.app`, Commit `d54664d`, Revision `inventory-borrowing-00006-t9c`
   - **เวอร์ชันที่ตรวจจริงตอนทดสอบ:** Initial UAT: commit d54664d / revision inventory-borrowing-00006-t9c; Retest: commit 7a737a4 / revision inventory-borrowing-00007-kxx (https://inventory-borrowing-4bhkmkbela-as.a.run.app)
-- **Final Sprint 1 UAT Decision (Our Product — by UAT Team Only):** PENDING (UAT-01..04, UAT-06 PASS with 0 defects; awaiting partner UAT-05 Steps 4–5 on new revision sdb3eb069-00003-8mx) (Independent Testers: Natsumi Takagi (@MiMikoChAn913), Ploychanok Imsuwan (@ploychanokimsu-lgtm))
+- **Final Sprint 1 UAT Decision (Our Product — by UAT Team Only):** Accepted (Independent Testers: Natsumi Takagi (67070505202, @MiMikoChAn913), Ploychanok Imsuwan (67070505205, @ploychanokimsu-lgtm))
 
 ### Contents Table (Auto-Generated Page Numbers)
 
@@ -32,7 +32,7 @@
 | **Limits** | Known Limitations | p. 12 | — |
 | **Appendix A** | Sprint 1 Contract Acceptance Criteria (Verbatim) | p. 12 | `AC-F01-*` – `AC-F04-*` |
 | **Appendix B** | Complete Sprint 1 UAT Plan (`uat-plan.md`) | p. 15 | `UAT-01` – `UAT-06` |
-| **Appendix C** | Baseline Automated Test & Release Evidence (`45018492877`) | p. 18 | `RUN-45018492877` |
+| **Appendix C** | Baseline Automated Test & Release Evidence (`45018492877`) | p. 19 | `RUN-45018492877` |
 
 ---
 
@@ -186,11 +186,11 @@
 ### D.2 Independent UAT Final Acceptance Decisions
 
 **1. Partner UAT Team's Final Decision on Our Product (`ยอดนักบิด sec131`):**
-- **Independent Tester Name(s):** Natsumi Takagi (@MiMikoChAn913), Ploychanok Imsuwan (@ploychanokimsu-lgtm)
-- **Exact Tested Release (Commit / GCP Revision / URL):** e6aad26 / sdb3eb069-00002-mct (awaiting UAT-05 Steps 4-5 on redeployed revision sdb3eb069-00003-8mx / ad95bdc)
-- **Date & Time (ICT):** 2026-11-27 22:08–22:09 ICT (Pending UAT-05 retest on 2026-11-29)
-- **Decision:** **PENDING (UAT-01..04, UAT-06 PASS with 0 defects; awaiting partner UAT-05 Steps 4–5 on new revision sdb3eb069-00003-8mx)** *(Accepted / Accepted with minor limitations / Not Accepted — recorded by UAT Team only)*
-- **Conditions / Minor Limitations:** UAT-01, UAT-02, UAT-03, UAT-04, UAT-06 PASS (0 defects found); UAT-05 Steps 4–5 pending partner verification on new revision sdb3eb069-00003-8mx.
+- **Independent Tester Name(s):** Natsumi Takagi (67070505202, @MiMikoChAn913), Ploychanok Imsuwan (67070505205, @ploychanokimsu-lgtm)
+- **Exact Tested Release (Commit / GCP Revision / URL):** Commit e6aad26 / Revision sdb3eb069-00002-mct (UAT-01..04, UAT-06) & Revision sdb3eb069-00003-8mx (UAT-05 Steps 4–5 re-test) / https://sdb3eb069-4d7hbszvwq-as.a.run.app
+- **Date & Time (ICT):** 2026-11-27 22:08–22:09 ICT (Initial) & 2026-11-29 16:36 ICT (UAT-05 Steps 4–5 Re-test & Final Decision)
+- **Decision:** **Accepted** *(Accepted / Accepted with minor limitations / Not Accepted — recorded by UAT Team only)*
+- **Conditions / Minor Limitations:** ACCEPTED (ไม่มีข้อจำกัด) — ผ่านครบทั้ง 6 Test Cases (UAT-01..UAT-06) และไม่พบ Defect; UAT-02 ข้อ 4 และ UAT-04 ข้อ 5 เป็น N/A ตามเงื่อนไขใน uat-plan.md; หลักฐาน UAT-05 ข้อ 4–5 ยืนยันรายการ Event 6d97d66d-e014-4340-9113-4fd27ef83a9d สถานะ ACTIVE หลัง redeploy บน sdb3eb069-00003-8mx (/api/health 200 OK, /api/ready 200 OK, Database: Connected)
 
 **2. Our Team's Final Decision on Partner Team's Product (`พวกพี่ชอบบิด Team 2`):**
 - **Testers:** Pimchaya Suprateravarnit (67070505223) & Suphattra Kongsiriphat (67070505228)

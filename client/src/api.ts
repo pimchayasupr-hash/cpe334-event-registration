@@ -41,9 +41,20 @@ export const api = {
     });
   },
 
-  // Events (F-02)
-  async getEvents(): Promise<EventItem[]> {
-    const res = await fetchJSON<{ events: EventItem[] } | EventItem[]>('/events');
+  // Events (F-02, F-07)
+  async getEvents(filters?: {
+    category?: string;
+    q?: string;
+    availableOnly?: boolean;
+  }): Promise<EventItem[]> {
+    const params = new URLSearchParams();
+    if (filters?.category) params.set('category', filters.category);
+    if (filters?.q) params.set('q', filters.q);
+    if (filters?.availableOnly) params.set('availableOnly', 'true');
+    const qs = params.toString();
+    const res = await fetchJSON<{ events: EventItem[] } | EventItem[]>(
+      qs ? `/events?${qs}` : '/events'
+    );
     return Array.isArray(res) ? res : res.events || [];
   },
 
@@ -55,6 +66,7 @@ export const api = {
     endAt: string;
     capacity: number;
     category?: string;
+    registrationDeadline?: string | null;
   }): Promise<EventItem> {
     const payload = {
       ...eventData,
@@ -82,11 +94,35 @@ export const api = {
     return 'event' in res ? res.event : res;
   },
 
-  async cancelEvent(eventId: string): Promise<EventItem> {
-    const res = await fetchJSON<{ event: EventItem } | EventItem>(`/events/${eventId}/cancel`, {
+  async updateEvent(
+    eventId: string,
+    eventData: Partial<{
+      title: string;
+      description: string;
+      category: string;
+      location: string;
+      startAt: string;
+      endAt: string;
+      capacity: number;
+      registrationDeadline: string | null;
+    }>
+  ): Promise<EventItem> {
+    const res = await fetchJSON<{ event: EventItem } | EventItem>(`/events/${eventId}`, {
       method: 'PATCH',
+      body: JSON.stringify(eventData),
     });
     return 'event' in res ? res.event : res;
+  },
+
+  async closeEvent(eventId: string): Promise<EventItem> {
+    const res = await fetchJSON<{ event: EventItem } | EventItem>(`/events/${eventId}/close`, {
+      method: 'POST',
+    });
+    return 'event' in res ? res.event : res;
+  },
+
+  async cancelEvent(eventId: string): Promise<EventItem> {
+    return this.closeEvent(eventId);
   },
 
   // Roster (F-04)
@@ -133,9 +169,9 @@ export const api = {
     return Array.isArray(res) ? res : res.registrations || [];
   },
 
-  async cancelRegistration(registrationId: string): Promise<{ message: string }> {
-    return fetchJSON<{ message: string }>(`/registrations/${registrationId}`, {
-      method: 'DELETE',
+  async cancelRegistration(registrationId: string): Promise<{ registration: RegistrationItem }> {
+    return fetchJSON<{ registration: RegistrationItem }>(`/registrations/${registrationId}/cancel`, {
+      method: 'POST',
     });
   },
 };
