@@ -2,7 +2,7 @@
 
 - **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)
 - **Theme:** Theme 3 — Event Registration and Attendance System (Faculty Workshops & Seminars)
-- **Baseline Commit (`staging`):** `ae56db0` (PR #45)
+- **Baseline Commit (`staging`):** `6eecb57` (PR #51; Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-07` complete)
 - **Truthfulness Rule:** Every planned item below explicitly separates **implemented & verified** behavior (`PASS` on observed test output) from **contract-only / not yet implemented** items (`NOT IMPLEMENTED / NOT RUN`).
 
 ---
@@ -19,12 +19,12 @@
 | **FR-06** | `F-04` (Pimchaya & Suphattra) | Sprint 1 | `AC-F04-01`, `02` (Implemented) | `TEST-F04-01`, `06` | `server/tests/roster-and-health.test.ts` (5 tests) | **PASS** (`5/5`) | `e6aad26` / `ae56db0` |
 | **FR-07** | `F-05` (Pimchaya, reviewed by Suphattra) | Sprint 2 | `AC-F05-01`–`07` (Implemented) | `TEST-F05-01`–`07` | `server/tests/f05-cancellation.test.ts` (6 tests), `client/src/App.test.tsx` (`TEST-F05-07`) | **PASS** (`7/7`) | `ae56db0` (PR #45) |
 | **FR-08** | `F-06` (Pimchaya, reviewed by Suphattra) | Sprint 2 | `AC-F06-01`–`06` (Implemented) | `TEST-F06-01`–`05` | `server/tests/f06-deadline.test.ts` (5 tests) | **PASS** (`5/5`) | `ae56db0` (PR #45) |
-| **FR-09** | `F-07` (Pimchaya, reviewed by Suphattra) | Sprint 2 | `AC-F07-01`–`06` (**Not Implemented** — Contract Only) | `TEST-F07-01`–`06` | Not yet created (`docs/sprints/sprint-2/f-07-event-edit-close-filter.md`) | **NOT RUN (Contract Only)** | Planned (before 13 Dec) |
+| **FR-09** | `F-07` (Pimchaya, reviewed by Suphattra) | Sprint 2 | `AC-F07-01`–`06` (Implemented) | `TEST-F07-01`–`06` | `server/tests/f07-event-edit-close-filter.test.ts` (5 tests), `client/src/App.test.tsx` (`TEST-F07-06`) | **PASS** (`6/6`) | `6eecb57` (PR #51) |
 | **FR-10** | `F-08` (Pimchaya, reviewed by Suphattra) | Sprint 3 | `AC-F08-01`–`06` (**Not Implemented** — Contract Only) | `TEST-F08-01`–`05` | Not yet created (`docs/sprints/sprint-3/f-08-attendance-checkin.md`) | **NOT RUN (Contract Only)** | Planned (Sprint 3) |
 | **FR-11** | `F-09` (Pimchaya, reviewed by Suphattra) | Sprint 3 | `AC-F09-01`–`04` (**Not Implemented** — Contract Only) | `TEST-F09-01`–`03` | Not yet created (`docs/sprints/sprint-3/f-09-attendance-summary.md`) | **NOT RUN (Contract Only)** | Planned (Sprint 3) |
-| **BR-01** | `F-02` (extended in `F-07` contract) | Sprint 1 | `AC-F02-01`, `02`, `06` (Implemented) | `TEST-F02-01`, `03`, `05` | `server/tests/events.test.ts` | **PASS** | `ae56db0` |
-| **BR-02** | `F-02`, `F-06` | Sprint 1 & 2 | `AC-F02-02`–`04`, `AC-F06-02`–`03` (Implemented) | `TEST-F02-01`–`03`, `TEST-F06-01`–`02` | `server/tests/events.test.ts`, `server/tests/f06-deadline.test.ts` | **PASS** | `ae56db0` |
-| **BR-03** | `F-02`, `F-03` | Sprint 1 | `AC-F02-05`, `AC-F03-05` (Implemented) | `TEST-F02-04`, `TEST-F03-05` | `server/tests/events.test.ts`, `server/tests/registrations.test.ts` | **PASS** | `ae56db0` |
+| **BR-01** | `F-02`, `F-07` | Sprint 1 & 2 | `AC-F02-01`, `02`, `06`, `AC-F07-02` (Implemented) | `TEST-F02-01`, `03`, `05`, `TEST-F07-02` | `server/tests/events.test.ts`, `f07-event-edit-close-filter.test.ts` | **PASS** | `6eecb57` |
+| **BR-02** | `F-02`, `F-06`, `F-07` | Sprint 1 & 2 | `AC-F02-02`–`04`, `AC-F06-02`–`03`, `AC-F07-02` (Implemented) | `TEST-F02-01`–`03`, `TEST-F06-01`–`02`, `TEST-F07-02` | `server/tests/events.test.ts`, `f06-deadline.test.ts`, `f07-event-edit-close-filter.test.ts` | **PASS** | `6eecb57` |
+| **BR-03** | `F-02`, `F-03`, `F-07` | Sprint 1 & 2 | `AC-F02-05`, `AC-F03-05`, `AC-F07-03`, `06` (Implemented) | `TEST-F02-04`, `TEST-F03-05`, `TEST-F07-03`, `05` | `server/tests/events.test.ts`, `registrations.test.ts`, `f07-event-edit-close-filter.test.ts` | **PASS** | `6eecb57` |
 | **BR-04** | `F-03`, `F-05` | Sprint 1 & 2 | `AC-F03-03`, `04`, `AC-F05-05` (Implemented) | `TEST-F03-03`, `04`, `TEST-F05-05` | `server/tests/registrations.test.ts`, `server/tests/f05-cancellation.test.ts` | **PASS** | `ae56db0` |
 | **BR-05** | `F-03`, `F-05` (`AD-05` partial index) | Sprint 1 & 2 | `AC-F03-02`, `AC-F05-04` (Implemented) | `TEST-F03-02`, `TEST-F05-04` | `server/tests/registrations.test.ts`, `server/tests/f05-cancellation.test.ts` | **PASS** | `ae56db0` |
 | **BR-06** | `F-02`–`F-06` (planned `F-07`–`F-09`) | Sprint 1 & 2 | `AC-F02-07`, `AC-F03-07`, `AC-F04-04`, `AC-F05-06` | `TEST-F02-06`, `03-06`, `04-03`, `05-06` | `server/tests/*.test.ts` | **PASS** (`F-01`–`F-06`) | `ae56db0` |
@@ -37,8 +37,7 @@
 
 ---
 
-## 2. Explicit Coverage Gaps & Unimplemented Scope (`staging` `ae56db0`)
+## 2. Explicit Coverage Gaps & Unimplemented Scope (`staging` `6eecb57`)
 
-1. **`F-07` (Sprint 2 — `FR-09`):** Contract and STS are complete (`docs/sprints/sprint-2/f-07-event-edit-close-filter.md`), but `PATCH /api/events/:id`, `POST /api/events/:id/close`, `EventStatus.CLOSED`, and `GET /api/events` search/filter are **not yet implemented or tested**.
-2. **`F-08` & `F-09` (Sprint 3 — `FR-10`, `FR-11`):** Contracts and STS are complete (`docs/sprints/sprint-3/f-08-attendance-checkin.md`, `f-09-attendance-summary.md`), but check-in (`AttendanceStatus`) and attendance summary endpoints/UI are **not yet implemented or tested** (scheduled before Final Delivery on 13 Dec 2026).
-3. **Production Deployment of Sprint 2 (`F-05`, `F-06`):** Verified on `staging` (`ae56db0`) against local PostgreSQL 16; **`main` (`e6aad26`) has not yet been updated via a Release PR** because Lab 6 partner UAT targets `e6aad26`.
+1. **`F-08` & `F-09` (Sprint 3 — `FR-10`, `FR-11`):** Contracts and STS are complete (`docs/sprints/sprint-3/f-08-attendance-checkin.md`, `f-09-attendance-summary.md`), but check-in (`AttendanceStatus`) and attendance summary endpoints/UI are **not yet implemented or tested** (scheduled before Final Delivery on 13 Dec 2026).
+2. **Production Deployment of Sprint 2 (`F-05`, `F-06`, `F-07`):** Verified on `staging` (`6eecb57`) against local PostgreSQL 16 (`49` server + `7` client tests); **`main` (`e6aad26`) has not yet been updated via a Release PR** because Lab 6 partner UAT targets `e6aad26`.

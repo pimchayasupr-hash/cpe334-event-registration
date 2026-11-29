@@ -7,7 +7,7 @@
 - **Team Members:**
   1. Suphattra Kongsiriphat (`67070505228`, GitHub: `supa-gif173`) — Primary Author (Part C)
   2. Pimchaya Suprateravarnit (`67070505223`, GitHub: `pimchayasupr-hash`) — Contributor & Reviewer
-- **Target Release:** Deliverable 2 (`staging` `ae56db0`: Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-06` implemented; `F-07`–`F-09` contract baseline)
+- **Target Release:** Deliverable 2 (`staging` `6eecb57`: Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-07` implemented & tested; Sprint 3 `F-08`–`F-09` contract baseline)
 - **Document Version:** `v2.0`
 
 ---
@@ -103,7 +103,7 @@ erDiagram
         datetime endAt "not null, endAt > startAt"
         datetime registrationDeadline "nullable (F-06)"
         int capacity "not null, 1 <= capacity <= 500"
-        enum status "DRAFT | PUBLISHED, default DRAFT"
+        enum status "DRAFT | PUBLISHED | CLOSED, default DRAFT (F-07)"
         uuid organizerId FK "references USER(id) ON DELETE RESTRICT"
         datetime createdAt "default now"
         datetime updatedAt "auto-updated"
@@ -148,7 +148,7 @@ Stores faculty workshops and seminars managed by organizers.
 - `endAt` (`Timestamp(3)`, Not Null): Must satisfy `endAt > startAt` (`BR-02`).
 - `registrationDeadline` (`Timestamp(3)`, Nullable — added in `F-06`): Optional cutoff (`registrationDeadline <= startAt`).
 - `capacity` (`Int`, Not Null): Database check constraint `1 <= capacity <= 500` (`BR-01`).
-- `status` (`EventStatus` Enum, Not Null, Default `'DRAFT'`): `'DRAFT'`, `'PUBLISHED'` (Sprint 2 `F-07` contract plans `'CLOSED'`).
+- `status` (`EventStatus` Enum, Not Null, Default `'DRAFT'`): `'DRAFT'`, `'PUBLISHED'`, `'CLOSED'` (added in Sprint 2 `F-07`, migration `20261129010000_f07_event_closed`).
 - `organizerId` (`UUID`, Foreign Key -> `User.id` `ON DELETE RESTRICT`, Indexed, Not Null): Enforces event ownership (`BR-07`).
 - `createdAt` (`Timestamp(3)`, Default `now()`), `updatedAt` (`Timestamp(3)`, `@updatedAt`).
 
@@ -254,10 +254,12 @@ All error responses adhere to a consistent JSON format:
 | **Login** (`/api/auth/login`) | `POST` | ALLOW | ALLOW | ALLOW | Public authentication gateway. |
 | **Current User** (`/api/auth/me`) | `GET` | 401 | ALLOW | ALLOW | Returns profile of active `sid` session. |
 | **Logout** (`/api/auth/logout`) | `POST` | 401 | ALLOW | ALLOW | Invalidates caller's session in DB. |
-| **List Published Events** (`/api/events`) | `GET` | 401 | ALLOW | ALLOW | Filtered strictly to `status = 'PUBLISHED'`. |
+| **List Events** (`/api/events`) | `GET` | 401 | ALLOW | ALLOW | Filters `PUBLISHED`/`CLOSED` (`DRAFT` excluded); supports `?category=`, `?q=`, `?availableOnly=true` (`F-07`). |
 | **Get Event Details** (`/api/events/:id`) | `GET` | 401 | ALLOW* | ALLOW* | *404 if `DRAFT` unless caller is owning `ORGANIZER`. |
 | **Create Event** (`/api/events`) | `POST` | 401 | 403 | ALLOW | Always created as `DRAFT` with `organizerId = currentUser.id`. |
+| **Edit Event** (`/api/events/:id`) | `PATCH` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`; `409` if `CLOSED` or `capacity < activeCount` (`F-07`). |
 | **Publish Event** (`/api/events/:id/publish`) | `POST` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`. |
+| **Close Event** (`/api/events/:id/close`) | `POST` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`; transitions `PUBLISHED -> CLOSED` (`F-07`). |
 | **Update Capacity** (`/api/events/:id/capacity`) | `PATCH` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`. |
 | **Organizer Events** (`/api/organizer/events`) | `GET` | 401 | 403 | ALLOW | Scoped strictly to `organizerId === currentUser.id`. |
 | **Register for Event** (`/api/events/:id/registrations`) | `POST` | 401 | ALLOW | 403 | Enforces `PUBLISHED`, before `registrationDeadline` & `startAt`, `active < cap`, no duplicate `ACTIVE`. |

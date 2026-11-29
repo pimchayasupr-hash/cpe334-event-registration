@@ -4,7 +4,7 @@
 - **Theme:** Theme 3 — Event Registration and Attendance System
 - **Chosen Context:** Faculty and University Academic Workshops & Seminars
 - **Repository:** `https://github.com/pimchayasupr-hash/cpe334-event-registration`
-- **Baseline Commit (`staging`):** `ae56db0` (PR #45)
+- **Baseline Commit (`staging`):** `6eecb57` (PR #51; Sprint 2 `F-05`–`F-07` complete)
 - **Team Members:**
   1. Pimchaya Suprateravarnit (`67070505223`, GitHub: `pimchayasupr-hash`)
   2. Suphattra Kongsiriphat (`67070505228`, GitHub: `supa-gif173`)
@@ -54,11 +54,11 @@ The **Faculty Event Registration and Attendance System** provides an end-to-end 
 
 ## 4. Sprint 2 & Sprint 3 Functional Requirements (`FR-07` to `FR-11`)
 
-| ID | One-Line Requirement Summary | Actor(s) | Allocated Sprint | Current Status (`staging` `ae56db0`) |
+| ID | One-Line Requirement Summary | Actor(s) | Allocated Sprint | Current Status (`staging` `6eecb57`) |
 |---|---|---|---|---|
 | **FR-07** | **Registration Cancellation:** Allow a `PARTICIPANT` to cancel their own `ACTIVE` registration (`POST /api/registrations/:id/cancel` -> `CANCELLED`) before the event starts (and before `registrationDeadline` if configured), releasing the seat back to available capacity and allowing re-registration (`AD-05`). | `PARTICIPANT` | Sprint 2 (`F-05`) | **Implemented & Tested** (`ae56db0`, PR #45) |
 | **FR-08** | **Registration Deadline Enforcement:** Allow an `ORGANIZER` to set an optional `registrationDeadline` (`<= startAt`) on an event and reject new registrations or cancellations submitted after that deadline (`409 Conflict`). | `ORGANIZER`, `PARTICIPANT` | Sprint 2 (`F-06`) | **Implemented & Tested** (`ae56db0`, PR #45) |
-| **FR-09** | **Event Details Editing, Closing, and Filtering:** Allow an `ORGANIZER` to edit event details (`PATCH /api/events/:id`) or close registration (`POST /api/events/:id/close` -> `CLOSED`), and allow users to search/filter published events by category (`WORKSHOP`, `SEMINAR`), keyword, and availability. | `ORGANIZER`, `PARTICIPANT` | Sprint 2 (`F-07`) | **Contract Only** (`f-07-event-edit-close-filter.md`, PR #43; not yet implemented) |
+| **FR-09** | **Event Details Editing, Closing, and Filtering:** Allow an `ORGANIZER` to edit event details (`PATCH /api/events/:id`) or close registration (`POST /api/events/:id/close` -> `CLOSED`), and allow users to search/filter published events by category (`WORKSHOP`, `SEMINAR`), keyword, and availability. | `ORGANIZER`, `PARTICIPANT` | Sprint 2 (`F-07`) | **Implemented & Tested** (`6eecb57`, PR #51) |
 | **FR-10** | **Participant Check-In and Attendance Recording:** Allow an `ORGANIZER` to record attendance (`PRESENT` / `ABSENT`) for `ACTIVE` registrants of their own owned `PUBLISHED`/`CLOSED` event (`PATCH /api/events/:id/registrations/:regId/attendance`). | `ORGANIZER` | Sprint 3 (`F-08`) | **Contract Only** (`f-08-attendance-checkin.md`, PR #43; not yet implemented) |
 | **FR-11** | **Event Attendance Summary Report:** Provide an `ORGANIZER` with an aggregate summary (`GET /api/events/:id/summary`) for each owned event showing capacity, active/cancelled counts, `PRESENT`/`ABSENT`/`UNMARKED` counts, and `attendanceRate` (`presentCount / activeRegistrationsCount`). | `ORGANIZER` | Sprint 3 (`F-09`) | **Contract Only** (`f-09-attendance-summary.md`, PR #43; not yet implemented) |
 

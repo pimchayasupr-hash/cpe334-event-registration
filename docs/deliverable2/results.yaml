@@ -16,7 +16,7 @@ metadata:
     - name: "Suphattra Kongsiriphat"
       student_id: "67070505228"
       github: "@supa-gif173"
-  submitted_staging_commit: "ae56db0"
+  submitted_staging_commit: "6eecb57"
   deployed_main_commit: "e6aad26"
   deployed_tag: "v1.0.0-sprint1 (2d36196)"
   deployed_url: "https://sdb3eb069-4d7hbszvwq-as.a.run.app"
@@ -73,11 +73,11 @@ part_b:
       accepted_release: "staging ae56db0 (PR #45, reviewed by @supa-gif173)"
     - id: "F-07"
       name: "Event Editing, Closing & Catalog Search/Filtering"
-      ac_range: "AC-F07-01..AC-F07-06 (0/6 implemented)"
-      dev_status: "Contract Only (PR #43, commit 4fc935e)"
-      checks_run: "None (not yet implemented)"
-      result: "NOT RUN (Contract Only)"
-      accepted_release: "Contract accepted on staging 7a2f85c (PR #43)"
+      ac_range: "AC-F07-01..AC-F07-06 (6/6)"
+      dev_status: "Implemented (PR #51, commit 148624c)"
+      checks_run: "server/tests/f07-event-edit-close-filter.test.ts (5/5), client/src/App.test.tsx TEST-F07-06 (1/1), full regression (49/49 server, 7/7 client)"
+      result: "PASS (6/6)"
+      accepted_release: "staging 6eecb57 (PR #51, reviewed by @supa-gif173)"
   issue_pr_chains:
     - chain: "Issue #42 -> PR #43 (docs/42-d2-contracts -> staging 7a2f85c)"
       scope: "Sprint 2 (F-05..F-07) & Sprint 3 (F-08..F-09) pre-implementation contracts"
@@ -85,6 +85,9 @@ part_b:
     - chain: "Issue #44 -> PR #45 (feat/44-f05-f06-deadline-cancel -> staging ae56db0)"
       scope: "RED (572ee1f) -> GREEN (8be2a89) for F-06 + F-05 + AD-05 partial unique index migration"
       reviewer_comment: "Merged by teammate into staging (PR #45, 2026-11-29T04:01:11Z); [รอคัดลอกข้อความรีวิวจริงจาก GitHub PR #45]"
+    - chain: "Issue #50 -> PR #51 (feat/50-f07-event-edit-close-filter -> staging 6eecb57)"
+      scope: "RED (f931d08) -> GREEN (148624c) for F-07 event edit, CLOSED status migration, and catalog search/filter"
+      reviewer_comment: "Merged by teammate into staging (PR #51, 2026-11-29T04:39:44Z); [รอคัดลอกข้อความรีวิวจริงจาก GitHub PR #51]"
   screenshots:
     - id: "D2-EXEC-01"
       title: "Persisted Data Retrieval (My Registrations / Deadline Display)"
@@ -114,14 +117,9 @@ part_c:
       tested: "No (0/3 run)"
       accepted: "Contract only (7a2f85c)"
   remaining_plan_before_dec13:
-    - item: "F-07 (AC-F07-01..06)"
-      owner: "Pimchaya (Author) / Suphattra (Reviewer)"
-      dependency: "staging ae56db0 (PR #45)"
-      next_action: "RED tests -> additive EventStatus.CLOSED migration -> GREEN implementation -> PR to staging"
-      target_date: "2026-12-03"
     - item: "F-08 (AC-F08-01..06)"
       owner: "Pimchaya (Author) / Suphattra (Reviewer)"
-      dependency: "F-07 (CLOSED status)"
+      dependency: "staging 6eecb57 (F-07 CLOSED status complete)"
       next_action: "RED tests -> additive AttendanceStatus migration -> GREEN check-in API/UI -> PR to staging"
       target_date: "2026-12-06"
     - item: "F-09 (AC-F09-01..04)"
@@ -137,7 +135,7 @@ part_c:
 
 part_e:
   live_smoke_on_main: "Cloud Run Service sdb3eb069, Revision sdb3eb069-00002-mct (commit e6aad26, Deploy demo run 45018492877): /api/health 200, /api/ready 200, / 200, /api/events 401 unauthenticated."
-  staging_deploy_status: "Sprint 2 increment (F-05 + F-06, staging ae56db0) verified locally on PostgreSQL 16; not yet released to main (e6aad26) to keep Lab 6 partner UAT baseline stable."
+  staging_deploy_status: "Sprint 2 complete (F-05, F-06, F-07 on staging 6eecb57) verified locally on PostgreSQL 16 (49 server + 7 client tests); not yet released to main (e6aad26) to keep Lab 6 partner UAT baseline stable."
 
 ai_use:
   declaration: "[รอผู้ใช้ยืนยันเครื่องมือ AI ทั้งหมดที่ใช้จริงและงานที่แต่ละตัวทำ]"

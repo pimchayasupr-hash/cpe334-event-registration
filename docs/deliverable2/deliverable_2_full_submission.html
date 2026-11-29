@@ -28,7 +28,7 @@
 </style>
 </head>
 <body>
-<div class="draft-banner"><strong>Status: Draft — ยังไม่พร้อมส่ง</strong> (เหลือช่องรอข้อมูลจริง 12 ช่อง; แถบนี้จะหายไปอัตโนมัติเมื่อกรอกข้อมูลครบและผ่านการตรวจสอบ)</div>
+<div class="draft-banner"><strong>Status: Draft — ยังไม่พร้อมส่ง</strong> (เหลือช่องรอข้อมูลจริง 13 ช่อง; แถบนี้จะหายไปอัตโนมัติเมื่อกรอกข้อมูลครบและผ่านการตรวจสอบ)</div>
 
       <div class="doc-header">
         <div class="course-tag">CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)</div>
@@ -37,7 +37,7 @@
           <div><strong>Team:</strong> ยอดนักบิด (sec131)</div>
           <div><strong>Theme:</strong> Theme 3 — Event Registration and Attendance System (KMUTT Faculty Workshops & Seminars)</div>
           <div><strong>Repository:</strong> https://github.com/pimchayasupr-hash/cpe334-event-registration</div>
-          <div><strong>Submitted Staging Commit:</strong> <code>ae56db0</code></div>
+          <div><strong>Submitted Staging Commit:</strong> <code>6eecb57</code></div>
           <div><strong>Deployed Main Commit / Tag:</strong> <code>e6aad26</code> / <code>v1.0.0-sprint1 (2d36196)</code></div>
           <div><strong>Live Cloud Run URL & Revision:</strong> https://sdb3eb069-4d7hbszvwq-as.a.run.app (<code>sdb3eb069-00002-mct</code>, run <code>45018492877</code>)</div>
         </div>
@@ -56,13 +56,13 @@
 <tbody>
 <tr><td><strong>Part A</strong></td><td>Sprint 1 Verification & Defect/Change Register (Lab 5–7)</td><td>p. 2</td><td><code>LAB5-*</code>, <code>LAB6-*</code>, <code>LAB7-*</code></td></tr>
 <tr><td><strong>Part B</strong></td><td>Sprint 2 Contracts, Completion, TDD Evidence & Screenshots</td><td>p. 2</td><td><code>F-05</code>, <code>F-06</code>, <code>F-07</code>, <code>D2-EXEC-*</code></td></tr>
-<tr><td><strong>Part C</strong></td><td>Sprint 3 Contracts, Current Status & Remaining Plan (Before 13 Dec)</td><td>p. 21</td><td><code>F-08</code>, <code>F-09</code></td></tr>
-<tr><td><strong>Part D</strong></td><td>Current SRS, Feature Inventory, System SDS & Traceability Matrix</td><td>p. 30</td><td><code>FR-01</code>–<code>11</code>, <code>BR-01</code>–<code>07</code>, <code>NFR-01</code>–<code>05</code></td></tr>
-<tr><td><strong>Part E</strong></td><td>Build, Regression, Deployment Summary, Setup & Readiness Plan</td><td>p. 56</td><td><code>44 server + 6 client</code></td></tr>
-<tr><td><strong>Version</strong></td><td>Version Traceability Table</td><td>p. 56</td><td>—</td></tr>
-<tr><td><strong>Contrib</strong></td><td>Team Contribution Table (GitHub History)</td><td>p. 56</td><td>—</td></tr>
-<tr><td><strong>AI-Use</strong></td><td>AI-Use Declaration</td><td>p. 56</td><td>—</td></tr>
-<tr><td><strong>Limits</strong></td><td>Known Limitations & Unresolved Gaps</td><td>p. 57</td><td>—</td></tr>
+<tr><td><strong>Part C</strong></td><td>Sprint 3 Contracts, Current Status & Remaining Plan (Before 13 Dec)</td><td>p. 22</td><td><code>F-08</code>, <code>F-09</code></td></tr>
+<tr><td><strong>Part D</strong></td><td>Current SRS, Feature Inventory, System SDS & Traceability Matrix</td><td>p. 31</td><td><code>FR-01</code>–<code>11</code>, <code>BR-01</code>–<code>07</code>, <code>NFR-01</code>–<code>05</code></td></tr>
+<tr><td><strong>Part E</strong></td><td>Build, Regression, Deployment Summary, Setup & Readiness Plan</td><td>p. 57</td><td><code>49 server + 7 client</code></td></tr>
+<tr><td><strong>Version</strong></td><td>Version Traceability Table</td><td>p. 57</td><td>—</td></tr>
+<tr><td><strong>Contrib</strong></td><td>Team Contribution Table (GitHub History)</td><td>p. 58</td><td>—</td></tr>
+<tr><td><strong>AI-Use</strong></td><td>AI-Use Declaration</td><td>p. 58</td><td>—</td></tr>
+<tr><td><strong>Limits</strong></td><td>Known Limitations & Unresolved Gaps</td><td>p. 58</td><td>—</td></tr>
 </tbody>
 </table>
 <div style="page-break-before: always;"></div>
@@ -93,7 +93,7 @@
 <tbody>
 <tr><td><strong>F-05</strong> (Participant Registration Cancellation & Seat Release)</td><td>AC-F05-01..AC-F05-07 (7/7)</td><td>Implemented (PR #45, commit 8be2a89)</td><td>server/tests/f05-cancellation.test.ts (6/6), client/src/App.test.tsx TEST-F05-07 (1/1), PG16 migration</td><td>PASS (7/7)</td><td>staging ae56db0 (PR #45, reviewed by @supa-gif173)</td></tr>
 <tr><td><strong>F-06</strong> (Event Registration Deadline Enforcement)</td><td>AC-F06-01..AC-F06-06 (6/6)</td><td>Implemented (PR #45, commit 8be2a89)</td><td>server/tests/f06-deadline.test.ts (5/5), full server regression (44/44)</td><td>PASS (5/5)</td><td>staging ae56db0 (PR #45, reviewed by @supa-gif173)</td></tr>
-<tr><td><strong>F-07</strong> (Event Editing, Closing & Catalog Search/Filtering)</td><td>AC-F07-01..AC-F07-06 (0/6 implemented)</td><td>Contract Only (PR #43, commit 4fc935e)</td><td>None (not yet implemented)</td><td>NOT RUN (Contract Only)</td><td>Contract accepted on staging 7a2f85c (PR #43)</td></tr>
+<tr><td><strong>F-07</strong> (Event Editing, Closing & Catalog Search/Filtering)</td><td>AC-F07-01..AC-F07-06 (6/6)</td><td>Implemented (PR #51, commit 148624c)</td><td>server/tests/f07-event-edit-close-filter.test.ts (5/5), client/src/App.test.tsx TEST-F07-06 (1/1), full regression (49/49 server, 7/7 client)</td><td>PASS (6/6)</td><td>staging 6eecb57 (PR #51, reviewed by @supa-gif173)</td></tr>
 </tbody>
 </table>
 <h3>B.2 Issue-to-PR Chains & Teammate Reviews</h3>
@@ -102,6 +102,8 @@
 <li><strong>Reviewer Comment:</strong> Merged by teammate into staging (PR #43, 2026-11-29); [รอคัดลอกข้อความรีวิวจริงจาก GitHub PR #43]</li>
 <li><strong>Issue #44 -&gt; PR #45 (feat/44-f05-f06-deadline-cancel -&gt; staging ae56db0):</strong> RED (572ee1f) -&gt; GREEN (8be2a89) for F-06 + F-05 + AD-05 partial unique index migration</li>
 <li><strong>Reviewer Comment:</strong> Merged by teammate into staging (PR #45, 2026-11-29T04:01:11Z); [รอคัดลอกข้อความรีวิวจริงจาก GitHub PR #45]</li>
+<li><strong>Issue #50 -&gt; PR #51 (feat/50-f07-event-edit-close-filter -&gt; staging 6eecb57):</strong> RED (f931d08) -&gt; GREEN (148624c) for F-07 event edit, CLOSED status migration, and catalog search/filter</li>
+<li><strong>Reviewer Comment:</strong> Merged by teammate into staging (PR #51, 2026-11-29T04:39:44Z); [รอคัดลอกข้อความรีวิวจริงจาก GitHub PR #51]</li>
 </ul>
 <h3>B.3 Sample Automated Tests (Domain/Concurrency & Authorization)</h3>
 <pre><code>// Excerpt from server/tests/f05-cancellation.test.ts (TEST-F05-05 & TEST-F05-06)
@@ -196,15 +198,7 @@
 
 </code></pre>
 <h4>F-05 & F-06 GREEN Evidence (<code>8be2a89</code>)</h4>
-<pre><code>&gt; cpe334-event-registration-client@1.0.0 build
-&gt; tsc && vite build
-
-vite v5.4.21 building for production...
-transforming...
-✓ 33 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.62 kB │ gzip:  0.42 kB
+<pre><code>dist/index.html                   0.62 kB │ gzip:  0.42 kB
 dist/assets/index-R3GSpWex.css    6.64 kB │ gzip:  1.98 kB
 dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
 ✓ built in 294ms
@@ -222,6 +216,44 @@ dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
       Tests  6 passed (6)
    Start at  10:06:54
    Duration  262ms (transform 44ms, setup 0ms, collect 54ms, tests 4ms, environment 0ms, prepare 117ms)
+
+</code></pre>
+<h4>F-07 RED -&gt; GREEN Evidence (<code>f931d08</code> -&gt; <code>148624c</code>)</h4>
+<pre><code>    310|     expect(byCat.status).toBe(200);
+    311|     expect(byCat.body.events.map((e: any) =&gt; e.title)).toEqual([
+       |                                                        ^
+    312|       'Cloud Architecture Seminar',
+    313|       'Kubernetes Seminar',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  11:24:35
+   Duration  1.28s (transform 50ms, setup 0ms, collect 667ms, tests 479ms, environment 0ms, prepare 53ms)
+
+
+---
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.62 kB │ gzip:  0.42 kB
+dist/assets/index-R3GSpWex.css    6.64 kB │ gzip:  1.98 kB
+dist/assets/index-zRg1EWsw.js   162.91 kB │ gzip: 50.74 kB
+✓ built in 271ms
+
+&gt; cpe334-event-registration-client@1.0.0 test
+&gt; vitest run
+
+
+ RUN  v2.1.9 /Users/pimchayasuprateravarnit/.gemini/antigravity/brain/2142eda8-78c4-4949-a95e-7c1231b17241/scratch/f07-wt/client
+
+ ✓ src/demoLogin.test.ts (3 tests) 1ms
+ ✓ src/App.test.tsx (4 tests) 4ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  11:30:33
+   Duration  212ms (transform 32ms, setup 0ms, collect 40ms, tests 5ms, environment 0ms, prepare 107ms)
 
 </code></pre>
 <h3>B.5 Program Screenshots & API Evidence</h3>
@@ -654,8 +686,7 @@ dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
 <tr><th>Item / Feature</th><th>Owner</th><th>Dependency</th><th>Next Action</th><th>Target Date</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>F-07 (AC-F07-01..06)</strong></td><td>Pimchaya (Author) / Suphattra (Reviewer)</td><td>staging ae56db0 (PR #45)</td><td>RED tests -&gt; additive EventStatus.CLOSED migration -&gt; GREEN implementation -&gt; PR to staging</td><td>2026-12-03</td></tr>
-<tr><td><strong>F-08 (AC-F08-01..06)</strong></td><td>Pimchaya (Author) / Suphattra (Reviewer)</td><td>F-07 (CLOSED status)</td><td>RED tests -&gt; additive AttendanceStatus migration -&gt; GREEN check-in API/UI -&gt; PR to staging</td><td>2026-12-06</td></tr>
+<tr><td><strong>F-08 (AC-F08-01..06)</strong></td><td>Pimchaya (Author) / Suphattra (Reviewer)</td><td>staging 6eecb57 (F-07 CLOSED status complete)</td><td>RED tests -&gt; additive AttendanceStatus migration -&gt; GREEN check-in API/UI -&gt; PR to staging</td><td>2026-12-06</td></tr>
 <tr><td><strong>F-09 (AC-F09-01..04)</strong></td><td>Pimchaya (Author) / Suphattra (Reviewer)</td><td>F-08 (AttendanceStatus data)</td><td>RED tests -&gt; GREEN GET /api/events/:id/summary + UI cards -&gt; PR to staging</td><td>2026-12-09</td></tr>
 <tr><td><strong>Final Release & Cloud Redeploy</strong></td><td>Pimchaya & Suphattra</td><td>F-07, F-08, F-09, Lab 7 PR #47 merged to staging</td><td>Full regression + staging -&gt; main Release PR + Cloud Run deploy & smoke check</td><td>2026-12-12</td></tr>
 </tbody>
@@ -911,7 +942,7 @@ dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
 <li><strong>Theme:</strong> Theme 3 — Event Registration and Attendance System</li>
 <li><strong>Chosen Context:</strong> Faculty and University Academic Workshops & Seminars</li>
 <li><strong>Repository:</strong> <code>https://github.com/pimchayasupr-hash/cpe334-event-registration</code></li>
-<li><strong>Baseline Commit (<code>staging</code>):</strong> <code>ae56db0</code> (PR #45)</li>
+<li><strong>Baseline Commit (<code>staging</code>):</strong> <code>6eecb57</code> (PR #51; Sprint 2 <code>F-05</code>–<code>F-07</code> complete)</li>
 <li><strong>Team Members:</strong></li>
 <li>Pimchaya Suprateravarnit (<code>67070505223</code>, GitHub: <code>pimchayasupr-hash</code>)</li>
 <li>Suphattra Kongsiriphat (<code>67070505228</code>, GitHub: <code>supa-gif173</code>)</li>
@@ -964,12 +995,12 @@ dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
 <h3>4. Sprint 2 & Sprint 3 Functional Requirements (<code>FR-07</code> to <code>FR-11</code>)</h3>
 <table>
 <thead>
-<tr><th>ID</th><th>One-Line Requirement Summary</th><th>Actor(s)</th><th>Allocated Sprint</th><th>Current Status (<code>staging</code> <code>ae56db0</code>)</th></tr>
+<tr><th>ID</th><th>One-Line Requirement Summary</th><th>Actor(s)</th><th>Allocated Sprint</th><th>Current Status (<code>staging</code> <code>6eecb57</code>)</th></tr>
 </thead>
 <tbody>
 <tr><td><strong>FR-07</strong></td><td><strong>Registration Cancellation:</strong> Allow a <code>PARTICIPANT</code> to cancel their own <code>ACTIVE</code> registration (<code>POST /api/registrations/:id/cancel</code> -&gt; <code>CANCELLED</code>) before the event starts (and before <code>registrationDeadline</code> if configured), releasing the seat back to available capacity and allowing re-registration (<code>AD-05</code>).</td><td><code>PARTICIPANT</code></td><td>Sprint 2 (<code>F-05</code>)</td><td><strong>Implemented & Tested</strong> (<code>ae56db0</code>, PR #45)</td></tr>
 <tr><td><strong>FR-08</strong></td><td><strong>Registration Deadline Enforcement:</strong> Allow an <code>ORGANIZER</code> to set an optional <code>registrationDeadline</code> (<code>&lt;= startAt</code>) on an event and reject new registrations or cancellations submitted after that deadline (<code>409 Conflict</code>).</td><td><code>ORGANIZER</code>, <code>PARTICIPANT</code></td><td>Sprint 2 (<code>F-06</code>)</td><td><strong>Implemented & Tested</strong> (<code>ae56db0</code>, PR #45)</td></tr>
-<tr><td><strong>FR-09</strong></td><td><strong>Event Details Editing, Closing, and Filtering:</strong> Allow an <code>ORGANIZER</code> to edit event details (<code>PATCH /api/events/:id</code>) or close registration (<code>POST /api/events/:id/close</code> -&gt; <code>CLOSED</code>), and allow users to search/filter published events by category (<code>WORKSHOP</code>, <code>SEMINAR</code>), keyword, and availability.</td><td><code>ORGANIZER</code>, <code>PARTICIPANT</code></td><td>Sprint 2 (<code>F-07</code>)</td><td><strong>Contract Only</strong> (<code>f-07-event-edit-close-filter.md</code>, PR #43; not yet implemented)</td></tr>
+<tr><td><strong>FR-09</strong></td><td><strong>Event Details Editing, Closing, and Filtering:</strong> Allow an <code>ORGANIZER</code> to edit event details (<code>PATCH /api/events/:id</code>) or close registration (<code>POST /api/events/:id/close</code> -&gt; <code>CLOSED</code>), and allow users to search/filter published events by category (<code>WORKSHOP</code>, <code>SEMINAR</code>), keyword, and availability.</td><td><code>ORGANIZER</code>, <code>PARTICIPANT</code></td><td>Sprint 2 (<code>F-07</code>)</td><td><strong>Implemented & Tested</strong> (<code>6eecb57</code>, PR #51)</td></tr>
 <tr><td><strong>FR-10</strong></td><td><strong>Participant Check-In and Attendance Recording:</strong> Allow an <code>ORGANIZER</code> to record attendance (<code>PRESENT</code> / <code>ABSENT</code>) for <code>ACTIVE</code> registrants of their own owned <code>PUBLISHED</code>/<code>CLOSED</code> event (<code>PATCH /api/events/:id/registrations/:regId/attendance</code>).</td><td><code>ORGANIZER</code></td><td>Sprint 3 (<code>F-08</code>)</td><td><strong>Contract Only</strong> (<code>f-08-attendance-checkin.md</code>, PR #43; not yet implemented)</td></tr>
 <tr><td><strong>FR-11</strong></td><td><strong>Event Attendance Summary Report:</strong> Provide an <code>ORGANIZER</code> with an aggregate summary (<code>GET /api/events/:id/summary</code>) for each owned event showing capacity, active/cancelled counts, <code>PRESENT</code>/<code>ABSENT</code>/<code>UNMARKED</code> counts, and <code>attendanceRate</code> (<code>presentCount / activeRegistrationsCount</code>).</td><td><code>ORGANIZER</code></td><td>Sprint 3 (<code>F-09</code>)</td><td><strong>Contract Only</strong> (<code>f-09-attendance-summary.md</code>, PR #43; not yet implemented)</td></tr>
 </tbody>
@@ -1041,7 +1072,7 @@ dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
 <tr><td><strong>F-04</strong></td><td><strong>Organizer Event Registrant Roster, Ownership Enforcement, and Runtime Readiness Probes:</strong> <code>ORGANIZER</code> retrieves the registrant roster (<code>GET /api/events/:id/registrations</code>) strictly for events where <code>organizerId == currentUser.id</code>; exposes <code>GET /api/health</code> and <code>GET /api/ready</code> (<code>503</code> when DB unreachable).</td><td><code>FR-06</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-01</code>, <code>NFR-02</code>, <code>NFR-04</code>, <code>NFR-05</code></td><td><code>F-01</code>, <code>F-02</code>, <code>F-03</code></td><td><strong>Sprint 1</strong></td><td><code>docs/sprints/sprint-1/f-04-organizer-roster.md</code></td></tr>
 <tr><td><strong>F-05</strong></td><td><strong>Participant Registration Cancellation and Seat Release:</strong> <code>PARTICIPANT</code> cancels their own <code>ACTIVE</code> registration (<code>POST /api/registrations/:id/cancel</code> -&gt; <code>CANCELLED</code>) before <code>startAt</code> and <code>registrationDeadline</code>, releasing the seat back to <code>remainingSeats</code> and migrating uniqueness to partial unique index <code>WHERE status = 'ACTIVE'</code> (<code>AD-05</code>).</td><td><code>FR-07</code>, <code>FR-08</code>, <code>BR-04</code>, <code>BR-05</code>, <code>BR-06</code>, <code>BR-07</code>, <code>AD-05</code></td><td><code>F-03</code></td><td><strong>Sprint 2</strong></td><td><strong>Implemented & Tested (<code>staging</code> <code>ae56db0</code>)</strong> — <code>docs/sprints/sprint-2/f-05-registration-cancellation.md</code></td></tr>
 <tr><td><strong>F-06</strong></td><td><strong>Event Registration Deadline Enforcement:</strong> <code>ORGANIZER</code> configures optional <code>registrationDeadline</code> (<code>&lt;= startAt</code>); backend enforces future deadline on publish (<code>400</code>) and rejects new registrations and cancellations after <code>now &gt; registrationDeadline</code> (<code>409</code>).</td><td><code>FR-08</code>, <code>FR-07</code>, <code>BR-02</code>, <code>BR-06</code>, <code>BR-07</code></td><td><code>F-02</code>, <code>F-03</code>, <code>F-05</code></td><td><strong>Sprint 2</strong></td><td><strong>Implemented & Tested (<code>staging</code> <code>ae56db0</code>)</strong> — <code>docs/sprints/sprint-2/f-06-registration-deadline.md</code></td></tr>
-<tr><td><strong>F-07</strong></td><td><strong>Event Editing, Registration Closing, and Catalog Search/Filtering:</strong> <code>ORGANIZER</code> edits event metadata (<code>PATCH /api/events/:id</code>) or manually closes registration (<code>CLOSED</code>), and users filter/search <code>PUBLISHED</code> events by category (<code>WORKSHOP</code>, <code>SEMINAR</code>), keyword, and seat availability.</td><td><code>FR-09</code>, <code>BR-01</code>, <code>BR-02</code>, <code>BR-03</code>, <code>BR-06</code>, <code>BR-07</code></td><td><code>F-02</code></td><td><strong>Sprint 2</strong></td><td><strong>Contract Only (Not Implemented)</strong> — <code>docs/sprints/sprint-2/f-07-event-edit-close-filter.md</code></td></tr>
+<tr><td><strong>F-07</strong></td><td><strong>Event Editing, Registration Closing, and Catalog Search/Filtering:</strong> <code>ORGANIZER</code> edits event metadata (<code>PATCH /api/events/:id</code>) or manually closes registration (<code>POST /api/events/:id/close</code> -&gt; <code>CLOSED</code>), and users filter/search non-draft events by category (<code>WORKSHOP</code>, <code>SEMINAR</code>), keyword (<code>q</code>), and seat availability (<code>availableOnly=true</code>).</td><td><code>FR-09</code>, <code>BR-01</code>, <code>BR-02</code>, <code>BR-03</code>, <code>BR-06</code>, <code>BR-07</code></td><td><code>F-02</code></td><td><strong>Sprint 2</strong></td><td><strong>Implemented & Tested (<code>staging</code> <code>6eecb57</code>, PR #51)</strong> — <code>docs/sprints/sprint-2/f-07-event-edit-close-filter.md</code></td></tr>
 <tr><td><strong>F-08</strong></td><td><strong>Participant On-Site Check-In and Attendance Recording:</strong> <code>ORGANIZER</code> marks <code>ACTIVE</code> registrants of their own event as <code>PRESENT</code> or <code>ABSENT</code> (<code>PATCH /api/events/:id/registrations/:regId/attendance</code>) with timestamped audit fields.</td><td><code>FR-10</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-04</code></td><td><code>F-03</code>, <code>F-04</code></td><td><strong>Sprint 3</strong></td><td><strong>Contract Only (Not Implemented)</strong> — <code>docs/sprints/sprint-3/f-08-attendance-checkin.md</code></td></tr>
 <tr><td><strong>F-09</strong></td><td><strong>Event Attendance Summary and Participation Rate Reporting:</strong> <code>ORGANIZER</code> views an aggregate summary (<code>GET /api/events/:id/summary</code>) for each owned event showing total capacity, active/cancelled counts, <code>PRESENT</code>/<code>ABSENT</code>/<code>UNMARKED</code> counts, and attendance rate (<code>presentCount / activeRegistrationsCount</code>).</td><td><code>FR-11</code>, <code>BR-06</code>, <code>BR-07</code></td><td><code>F-04</code>, <code>F-05</code>, <code>F-08</code></td><td><strong>Sprint 3</strong></td><td><strong>Contract Only (Not Implemented)</strong> — <code>docs/sprints/sprint-3/f-09-attendance-summary.md</code></td></tr>
 </tbody>
@@ -1063,7 +1094,7 @@ dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
 <li><strong>Team Members:</strong></li>
 <li>Suphattra Kongsiriphat (<code>67070505228</code>, GitHub: <code>supa-gif173</code>) — Primary Author (Part C)</li>
 <li>Pimchaya Suprateravarnit (<code>67070505223</code>, GitHub: <code>pimchayasupr-hash</code>) — Contributor & Reviewer</li>
-<li><strong>Target Release:</strong> Deliverable 2 (<code>staging</code> <code>ae56db0</code>: Sprint 1 <code>F-01</code>–<code>F-04</code> + Sprint 2 <code>F-05</code>–<code>F-06</code> implemented; <code>F-07</code>–<code>F-09</code> contract baseline)</li>
+<li><strong>Target Release:</strong> Deliverable 2 (<code>staging</code> <code>6eecb57</code>: Sprint 1 <code>F-01</code>–<code>F-04</code> + Sprint 2 <code>F-05</code>–<code>F-07</code> implemented & tested; Sprint 3 <code>F-08</code>–<code>F-09</code> contract baseline)</li>
 <li><strong>Document Version:</strong> <code>v2.0</code></li>
 </ul>
 <hr/>
@@ -1153,7 +1184,7 @@ dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
         datetime endAt "not null, endAt &gt; startAt"
         datetime registrationDeadline "nullable (F-06)"
         int capacity "not null, 1 &lt;= capacity &lt;= 500"
-        enum status "DRAFT | PUBLISHED, default DRAFT"
+        enum status "DRAFT | PUBLISHED | CLOSED, default DRAFT (F-07)"
         uuid organizerId FK "references USER(id) ON DELETE RESTRICT"
         datetime createdAt "default now"
         datetime updatedAt "auto-updated"
@@ -1198,7 +1229,7 @@ dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
 <li><code>endAt</code> (<code>Timestamp(3)</code>, Not Null): Must satisfy <code>endAt &gt; startAt</code> (<code>BR-02</code>).</li>
 <li><code>registrationDeadline</code> (<code>Timestamp(3)</code>, Nullable — added in <code>F-06</code>): Optional cutoff (<code>registrationDeadline &lt;= startAt</code>).</li>
 <li><code>capacity</code> (<code>Int</code>, Not Null): Database check constraint <code>1 &lt;= capacity &lt;= 500</code> (<code>BR-01</code>).</li>
-<li><code>status</code> (<code>EventStatus</code> Enum, Not Null, Default <code>'DRAFT'</code>): <code>'DRAFT'</code>, <code>'PUBLISHED'</code> (Sprint 2 <code>F-07</code> contract plans <code>'CLOSED'</code>).</li>
+<li><code>status</code> (<code>EventStatus</code> Enum, Not Null, Default <code>'DRAFT'</code>): <code>'DRAFT'</code>, <code>'PUBLISHED'</code>, <code>'CLOSED'</code> (added in Sprint 2 <code>F-07</code>, migration <code>20261129010000_f07_event_closed</code>).</li>
 <li><code>organizerId</code> (<code>UUID</code>, Foreign Key -&gt; <code>User.id</code> <code>ON DELETE RESTRICT</code>, Indexed, Not Null): Enforces event ownership (<code>BR-07</code>).</li>
 <li><code>createdAt</code> (<code>Timestamp(3)</code>, Default <code>now()</code>), <code>updatedAt</code> (<code>Timestamp(3)</code>, <code>@updatedAt</code>).</li>
 </ul>
@@ -1301,10 +1332,12 @@ dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
 <tr><td><strong>Login</strong> (<code>/api/auth/login</code>)</td><td><code>POST</code></td><td>ALLOW</td><td>ALLOW</td><td>ALLOW</td><td>Public authentication gateway.</td></tr>
 <tr><td><strong>Current User</strong> (<code>/api/auth/me</code>)</td><td><code>GET</code></td><td>401</td><td>ALLOW</td><td>ALLOW</td><td>Returns profile of active <code>sid</code> session.</td></tr>
 <tr><td><strong>Logout</strong> (<code>/api/auth/logout</code>)</td><td><code>POST</code></td><td>401</td><td>ALLOW</td><td>ALLOW</td><td>Invalidates caller's session in DB.</td></tr>
-<tr><td><strong>List Published Events</strong> (<code>/api/events</code>)</td><td><code>GET</code></td><td>401</td><td>ALLOW</td><td>ALLOW</td><td>Filtered strictly to <code>status = 'PUBLISHED'</code>.</td></tr>
+<tr><td><strong>List Events</strong> (<code>/api/events</code>)</td><td><code>GET</code></td><td>401</td><td>ALLOW</td><td>ALLOW</td><td>Filters <code>PUBLISHED</code>/<code>CLOSED</code> (<code>DRAFT</code> excluded); supports <code>?category=</code>, <code>?q=</code>, <code>?availableOnly=true</code> (<code>F-07</code>).</td></tr>
 <tr><td><strong>Get Event Details</strong> (<code>/api/events/:id</code>)</td><td><code>GET</code></td><td>401</td><td>ALLOW*</td><td>ALLOW*</td><td>*404 if <code>DRAFT</code> unless caller is owning <code>ORGANIZER</code>.</td></tr>
 <tr><td><strong>Create Event</strong> (<code>/api/events</code>)</td><td><code>POST</code></td><td>401</td><td>403</td><td>ALLOW</td><td>Always created as <code>DRAFT</code> with <code>organizerId = currentUser.id</code>.</td></tr>
+<tr><td><strong>Edit Event</strong> (<code>/api/events/:id</code>)</td><td><code>PATCH</code></td><td>401</td><td>403</td><td>ALLOW*</td><td>*403 unless <code>event.organizerId === currentUser.id</code>; <code>409</code> if <code>CLOSED</code> or <code>capacity &lt; activeCount</code> (<code>F-07</code>).</td></tr>
 <tr><td><strong>Publish Event</strong> (<code>/api/events/:id/publish</code>)</td><td><code>POST</code></td><td>401</td><td>403</td><td>ALLOW*</td><td>*403 unless <code>event.organizerId === currentUser.id</code>.</td></tr>
+<tr><td><strong>Close Event</strong> (<code>/api/events/:id/close</code>)</td><td><code>POST</code></td><td>401</td><td>403</td><td>ALLOW*</td><td>*403 unless <code>event.organizerId === currentUser.id</code>; transitions <code>PUBLISHED -&gt; CLOSED</code> (<code>F-07</code>).</td></tr>
 <tr><td><strong>Update Capacity</strong> (<code>/api/events/:id/capacity</code>)</td><td><code>PATCH</code></td><td>401</td><td>403</td><td>ALLOW*</td><td>*403 unless <code>event.organizerId === currentUser.id</code>.</td></tr>
 <tr><td><strong>Organizer Events</strong> (<code>/api/organizer/events</code>)</td><td><code>GET</code></td><td>401</td><td>403</td><td>ALLOW</td><td>Scoped strictly to <code>organizerId === currentUser.id</code>.</td></tr>
 <tr><td><strong>Register for Event</strong> (<code>/api/events/:id/registrations</code>)</td><td><code>POST</code></td><td>401</td><td>ALLOW</td><td>403</td><td>Enforces <code>PUBLISHED</code>, before <code>registrationDeadline</code> & <code>startAt</code>, <code>active &lt; cap</code>, no duplicate <code>ACTIVE</code>.</td></tr>
@@ -1428,7 +1461,7 @@ await prisma.$transaction(async (tx) =&gt; {
 <ul>
 <li><strong>Course:</strong> CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)</li>
 <li><strong>Theme:</strong> Theme 3 — Event Registration and Attendance System (Faculty Workshops & Seminars)</li>
-<li><strong>Baseline Commit (<code>staging</code>):</strong> <code>ae56db0</code> (PR #45)</li>
+<li><strong>Baseline Commit (<code>staging</code>):</strong> <code>6eecb57</code> (PR #51; Sprint 1 <code>F-01</code>–<code>F-04</code> + Sprint 2 <code>F-05</code>–<code>F-07</code> complete)</li>
 <li><strong>Truthfulness Rule:</strong> Every planned item below explicitly separates <strong>implemented & verified</strong> behavior (<code>PASS</code> on observed test output) from <strong>contract-only / not yet implemented</strong> items (<code>NOT IMPLEMENTED / NOT RUN</code>).</li>
 </ul>
 <hr/>
@@ -1446,12 +1479,12 @@ await prisma.$transaction(async (tx) =&gt; {
 <tr><td><strong>FR-06</strong></td><td><code>F-04</code> (Pimchaya & Suphattra)</td><td>Sprint 1</td><td><code>AC-F04-01</code>, <code>02</code> (Implemented)</td><td><code>TEST-F04-01</code>, <code>06</code></td><td><code>server/tests/roster-and-health.test.ts</code> (5 tests)</td><td><strong>PASS</strong> (<code>5/5</code>)</td><td><code>e6aad26</code> / <code>ae56db0</code></td></tr>
 <tr><td><strong>FR-07</strong></td><td><code>F-05</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 2</td><td><code>AC-F05-01</code>–<code>07</code> (Implemented)</td><td><code>TEST-F05-01</code>–<code>07</code></td><td><code>server/tests/f05-cancellation.test.ts</code> (6 tests), <code>client/src/App.test.tsx</code> (<code>TEST-F05-07</code>)</td><td><strong>PASS</strong> (<code>7/7</code>)</td><td><code>ae56db0</code> (PR #45)</td></tr>
 <tr><td><strong>FR-08</strong></td><td><code>F-06</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 2</td><td><code>AC-F06-01</code>–<code>06</code> (Implemented)</td><td><code>TEST-F06-01</code>–<code>05</code></td><td><code>server/tests/f06-deadline.test.ts</code> (5 tests)</td><td><strong>PASS</strong> (<code>5/5</code>)</td><td><code>ae56db0</code> (PR #45)</td></tr>
-<tr><td><strong>FR-09</strong></td><td><code>F-07</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 2</td><td><code>AC-F07-01</code>–<code>06</code> (<strong>Not Implemented</strong> — Contract Only)</td><td><code>TEST-F07-01</code>–<code>06</code></td><td>Not yet created (<code>docs/sprints/sprint-2/f-07-event-edit-close-filter.md</code>)</td><td><strong>NOT RUN (Contract Only)</strong></td><td>Planned (before 13 Dec)</td></tr>
+<tr><td><strong>FR-09</strong></td><td><code>F-07</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 2</td><td><code>AC-F07-01</code>–<code>06</code> (Implemented)</td><td><code>TEST-F07-01</code>–<code>06</code></td><td><code>server/tests/f07-event-edit-close-filter.test.ts</code> (5 tests), <code>client/src/App.test.tsx</code> (<code>TEST-F07-06</code>)</td><td><strong>PASS</strong> (<code>6/6</code>)</td><td><code>6eecb57</code> (PR #51)</td></tr>
 <tr><td><strong>FR-10</strong></td><td><code>F-08</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 3</td><td><code>AC-F08-01</code>–<code>06</code> (<strong>Not Implemented</strong> — Contract Only)</td><td><code>TEST-F08-01</code>–<code>05</code></td><td>Not yet created (<code>docs/sprints/sprint-3/f-08-attendance-checkin.md</code>)</td><td><strong>NOT RUN (Contract Only)</strong></td><td>Planned (Sprint 3)</td></tr>
 <tr><td><strong>FR-11</strong></td><td><code>F-09</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 3</td><td><code>AC-F09-01</code>–<code>04</code> (<strong>Not Implemented</strong> — Contract Only)</td><td><code>TEST-F09-01</code>–<code>03</code></td><td>Not yet created (<code>docs/sprints/sprint-3/f-09-attendance-summary.md</code>)</td><td><strong>NOT RUN (Contract Only)</strong></td><td>Planned (Sprint 3)</td></tr>
-<tr><td><strong>BR-01</strong></td><td><code>F-02</code> (extended in <code>F-07</code> contract)</td><td>Sprint 1</td><td><code>AC-F02-01</code>, <code>02</code>, <code>06</code> (Implemented)</td><td><code>TEST-F02-01</code>, <code>03</code>, <code>05</code></td><td><code>server/tests/events.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
-<tr><td><strong>BR-02</strong></td><td><code>F-02</code>, <code>F-06</code></td><td>Sprint 1 & 2</td><td><code>AC-F02-02</code>–<code>04</code>, <code>AC-F06-02</code>–<code>03</code> (Implemented)</td><td><code>TEST-F02-01</code>–<code>03</code>, <code>TEST-F06-01</code>–<code>02</code></td><td><code>server/tests/events.test.ts</code>, <code>server/tests/f06-deadline.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
-<tr><td><strong>BR-03</strong></td><td><code>F-02</code>, <code>F-03</code></td><td>Sprint 1</td><td><code>AC-F02-05</code>, <code>AC-F03-05</code> (Implemented)</td><td><code>TEST-F02-04</code>, <code>TEST-F03-05</code></td><td><code>server/tests/events.test.ts</code>, <code>server/tests/registrations.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>BR-01</strong></td><td><code>F-02</code>, <code>F-07</code></td><td>Sprint 1 & 2</td><td><code>AC-F02-01</code>, <code>02</code>, <code>06</code>, <code>AC-F07-02</code> (Implemented)</td><td><code>TEST-F02-01</code>, <code>03</code>, <code>05</code>, <code>TEST-F07-02</code></td><td><code>server/tests/events.test.ts</code>, <code>f07-event-edit-close-filter.test.ts</code></td><td><strong>PASS</strong></td><td><code>6eecb57</code></td></tr>
+<tr><td><strong>BR-02</strong></td><td><code>F-02</code>, <code>F-06</code>, <code>F-07</code></td><td>Sprint 1 & 2</td><td><code>AC-F02-02</code>–<code>04</code>, <code>AC-F06-02</code>–<code>03</code>, <code>AC-F07-02</code> (Implemented)</td><td><code>TEST-F02-01</code>–<code>03</code>, <code>TEST-F06-01</code>–<code>02</code>, <code>TEST-F07-02</code></td><td><code>server/tests/events.test.ts</code>, <code>f06-deadline.test.ts</code>, <code>f07-event-edit-close-filter.test.ts</code></td><td><strong>PASS</strong></td><td><code>6eecb57</code></td></tr>
+<tr><td><strong>BR-03</strong></td><td><code>F-02</code>, <code>F-03</code>, <code>F-07</code></td><td>Sprint 1 & 2</td><td><code>AC-F02-05</code>, <code>AC-F03-05</code>, <code>AC-F07-03</code>, <code>06</code> (Implemented)</td><td><code>TEST-F02-04</code>, <code>TEST-F03-05</code>, <code>TEST-F07-03</code>, <code>05</code></td><td><code>server/tests/events.test.ts</code>, <code>registrations.test.ts</code>, <code>f07-event-edit-close-filter.test.ts</code></td><td><strong>PASS</strong></td><td><code>6eecb57</code></td></tr>
 <tr><td><strong>BR-04</strong></td><td><code>F-03</code>, <code>F-05</code></td><td>Sprint 1 & 2</td><td><code>AC-F03-03</code>, <code>04</code>, <code>AC-F05-05</code> (Implemented)</td><td><code>TEST-F03-03</code>, <code>04</code>, <code>TEST-F05-05</code></td><td><code>server/tests/registrations.test.ts</code>, <code>server/tests/f05-cancellation.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
 <tr><td><strong>BR-05</strong></td><td><code>F-03</code>, <code>F-05</code> (<code>AD-05</code> partial index)</td><td>Sprint 1 & 2</td><td><code>AC-F03-02</code>, <code>AC-F05-04</code> (Implemented)</td><td><code>TEST-F03-02</code>, <code>TEST-F05-04</code></td><td><code>server/tests/registrations.test.ts</code>, <code>server/tests/f05-cancellation.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
 <tr><td><strong>BR-06</strong></td><td><code>F-02</code>–<code>F-06</code> (planned <code>F-07</code>–<code>F-09</code>)</td><td>Sprint 1 & 2</td><td><code>AC-F02-07</code>, <code>AC-F03-07</code>, <code>AC-F04-04</code>, <code>AC-F05-06</code></td><td><code>TEST-F02-06</code>, <code>03-06</code>, <code>04-03</code>, <code>05-06</code></td><td><code>server/tests/*.test.ts</code></td><td><strong>PASS</strong> (<code>F-01</code>–<code>F-06</code>)</td><td><code>ae56db0</code></td></tr>
@@ -1464,25 +1497,24 @@ await prisma.$transaction(async (tx) =&gt; {
 </tbody>
 </table>
 <hr/>
-<h3>2. Explicit Coverage Gaps & Unimplemented Scope (<code>staging</code> <code>ae56db0</code>)</h3>
+<h3>2. Explicit Coverage Gaps & Unimplemented Scope (<code>staging</code> <code>6eecb57</code>)</h3>
 <ul>
-<li><strong><code>F-07</code> (Sprint 2 — <code>FR-09</code>):</strong> Contract and STS are complete (<code>docs/sprints/sprint-2/f-07-event-edit-close-filter.md</code>), but <code>PATCH /api/events/:id</code>, <code>POST /api/events/:id/close</code>, <code>EventStatus.CLOSED</code>, and <code>GET /api/events</code> search/filter are <strong>not yet implemented or tested</strong>.</li>
 <li><strong><code>F-08</code> & <code>F-09</code> (Sprint 3 — <code>FR-10</code>, <code>FR-11</code>):</strong> Contracts and STS are complete (<code>docs/sprints/sprint-3/f-08-attendance-checkin.md</code>, <code>f-09-attendance-summary.md</code>), but check-in (<code>AttendanceStatus</code>) and attendance summary endpoints/UI are <strong>not yet implemented or tested</strong> (scheduled before Final Delivery on 13 Dec 2026).</li>
-<li><strong>Production Deployment of Sprint 2 (<code>F-05</code>, <code>F-06</code>):</strong> Verified on <code>staging</code> (<code>ae56db0</code>) against local PostgreSQL 16; <strong><code>main</code> (<code>e6aad26</code>) has not yet been updated via a Release PR</strong> because Lab 6 partner UAT targets <code>e6aad26</code>.</li>
+<li><strong>Production Deployment of Sprint 2 (<code>F-05</code>, <code>F-06</code>, <code>F-07</code>):</strong> Verified on <code>staging</code> (<code>6eecb57</code>) against local PostgreSQL 16 (<code>49</code> server + <code>7</code> client tests); <strong><code>main</code> (<code>e6aad26</code>) has not yet been updated via a Release PR</strong> because Lab 6 partner UAT targets <code>e6aad26</code>.</li>
 </ul>
 <hr/>
 <h2>Part E — Build, Regression, Deployment & Setup Summary</h2>
-<h3>E.1 Build, Regression & Cross-Feature Verification (<code>staging</code> <code>ae56db0</code>)</h3>
+<h3>E.1 Build, Regression & Cross-Feature Verification (<code>staging</code> <code>6eecb57</code>)</h3>
 <ul>
 <li><strong>Command:</strong> <code>cd server && npm run build && npm test && cd ../client && npm run build && npm test</code></li>
-<li><strong>Server Result:</strong> <code>7 passed (7)</code>, <code>44 passed (44)</code>, <code>0 failed</code>, <code>0 skipped</code> (33 Sprint 1 regression tests + 5 <code>F-06</code> tests + 6 <code>F-05</code> tests)</li>
-<li><strong>Client Result:</strong> <code>2 passed (2)</code>, <code>6 passed (6)</code>, <code>0 failed</code>, <code>0 skipped</code> + <code>vite build</code> succeeded</li>
-<li><strong>Cross-Feature Regression Checked:</strong> Cancellation seat release under <code>FOR UPDATE</code> (<code>TEST-F05-05</code>), re-registration under <code>AD-05</code> partial index (<code>TEST-F05-04</code>), organizer roster exclusion of <code>CANCELLED</code> rows (<code>TEST-F05-01</code>), and deadline enforcement across register & cancel (<code>TEST-F06-03</code>, <code>TEST-F06-04</code>).</li>
+<li><strong>Server Result:</strong> <code>8 passed (8)</code>, <code>49 passed (49)</code>, <code>0 failed</code>, <code>0 skipped</code> (33 Sprint 1 regression tests + 5 <code>F-06</code> + 6 <code>F-05</code> + 5 <code>F-07</code> tests)</li>
+<li><strong>Client Result:</strong> <code>2 passed (2)</code>, <code>7 passed (7)</code>, <code>0 failed</code>, <code>0 skipped</code> + <code>vite build</code> succeeded</li>
+<li><strong>Cross-Feature Regression Checked:</strong> Cancellation seat release under <code>FOR UPDATE</code> (<code>TEST-F05-05</code>), re-registration under <code>AD-05</code> partial index (<code>TEST-F05-04</code>), organizer roster exclusion of <code>CANCELLED</code> rows (<code>TEST-F05-01</code>), deadline enforcement across register & cancel (<code>TEST-F06-03</code>, <code>TEST-F06-04</code>), and <code>CLOSED</code> event rejection on register/edit/re-close while preserving <code>DRAFT</code> invisibility (<code>TEST-F07-03</code>, <code>TEST-F07-05</code>).</li>
 </ul>
 <h3>E.2 Cloud Run Deployment & Smoke Status</h3>
 <ul>
 <li><strong>Production (<code>main</code>):</strong> Cloud Run Service sdb3eb069, Revision sdb3eb069-00002-mct (commit e6aad26, Deploy demo run 45018492877): /api/health 200, /api/ready 200, / 200, /api/events 401 unauthenticated.</li>
-<li><strong>Staging (<code>staging</code>):</strong> Sprint 2 increment (F-05 + F-06, staging ae56db0) verified locally on PostgreSQL 16; not yet released to main (e6aad26) to keep Lab 6 partner UAT baseline stable.</li>
+<li><strong>Staging (<code>staging</code>):</strong> Sprint 2 complete (F-05, F-06, F-07 on staging 6eecb57) verified locally on PostgreSQL 16 (49 server + 7 client tests); not yet released to main (e6aad26) to keep Lab 6 partner UAT baseline stable.</li>
 </ul>
 <h3>E.3 Reproducible Setup & Operations Summary</h3>
 <ul>
@@ -1502,6 +1534,7 @@ await prisma.$transaction(async (tx) =&gt; {
 <tr><td>Lab 5 Live Deploy</td><td><code>e6aad26</code> (PR #40)</td><td><code>main</code></td><td><code>sdb3eb069-00002-mct</code> (Deploy run <code>45018492877</code>)</td></tr>
 <tr><td>D2 Contracts</td><td><code>4fc935e</code> / <code>7a2f85c</code> (PR #43)</td><td><code>staging</code></td><td>Approved Sprint 2 & 3 contracts (<code>F-05</code>–<code>F-09</code>)</td></tr>
 <tr><td>D2 Code Increment 1</td><td><code>572ee1f</code> (RED) -&gt; <code>8be2a89</code> (GREEN) -&gt; <code>ae56db0</code> (PR #45)</td><td><code>staging</code></td><td><code>F-06</code> + <code>F-05</code> + <code>AD-05</code> partial unique index</td></tr>
+<tr><td>D2 Code Increment 2</td><td><code>f931d08</code> (RED) -&gt; <code>148624c</code> (GREEN) -&gt; <code>6eecb57</code> (PR #51)</td><td><code>staging</code></td><td><code>F-07</code> event edit, <code>CLOSED</code> status, search/filter (Sprint 2 100%)</td></tr>
 </tbody>
 </table>
 <h3>Team Contribution Table</h3>
@@ -1510,8 +1543,8 @@ await prisma.$transaction(async (tx) =&gt; {
 <tr><th>Member</th><th>Authored</th><th>Reviewed / Merged</th></tr>
 </thead>
 <tbody>
-<tr><td>Pimchaya Suprateravarnit (<code>@pimchayasupr-hash</code>)</td><td>PRs #2–#14, #24–#26, #32–#34, #36, #37, #40, #43, #45, #48</td><td>Approved PRs #16–#18, #38, #39</td></tr>
-<tr><td>Suphattra Kongsiriphat (<code>@supa-gif173</code>)</td><td>PRs #16–#19, #38, #39, #47 (Lab 7)</td><td>Approved & Merged PRs #43, #45 (D2)</td></tr>
+<tr><td>Pimchaya Suprateravarnit (<code>@pimchayasupr-hash</code>)</td><td>PRs #2–#14, #24–#26, #32–#34, #36, #37, #40, #43, #45, #49, #51</td><td>Approved PRs #16–#18, #38, #39</td></tr>
+<tr><td>Suphattra Kongsiriphat (<code>@supa-gif173</code>)</td><td>PRs #16–#19, #38, #39, #47 (Lab 7)</td><td>Approved & Merged PRs #43, #45, #51 (D2)</td></tr>
 </tbody>
 </table>
 <h3>AI-Use Declaration</h3>
@@ -1521,8 +1554,8 @@ await prisma.$transaction(async (tx) =&gt; {
 </ul>
 <h3>Known Limitations</h3>
 <ul>
-<li><strong>Unimplemented Planned Features:</strong> <code>F-07</code> (Sprint 2) and <code>F-08</code>–<code>F-09</code> (Sprint 3) have approved contracts (<code>PR #43</code>) but are <strong>not yet implemented or tested</strong> on <code>staging</code> (<code>ae56db0</code>).</li>
-<li><strong>Staging vs. Main Separation:</strong> Sprint 2 (<code>F-05</code>, <code>F-06</code>) is merged on <code>staging</code> (<code>ae56db0</code>) and verified on local PostgreSQL 16, while <code>main</code> remains at <code>e6aad26</code> until Lab 6 UAT completes and a Release PR is approved.</li>
+<li><strong>Unimplemented Planned Features:</strong> <code>F-08</code>–<code>F-09</code> (Sprint 3) have approved contracts (<code>PR #43</code>) but are <strong>not yet implemented or tested</strong> on <code>staging</code> (<code>6eecb57</code>); Sprint 2 (<code>F-05</code>–<code>F-07</code>) is complete on <code>staging</code>.</li>
+<li><strong>Staging vs. Main Separation:</strong> Sprint 2 (<code>F-05</code>, <code>F-06</code>, <code>F-07</code>) is merged on <code>staging</code> (<code>6eecb57</code>) and verified on local PostgreSQL 16, while <code>main</code> remains at <code>e6aad26</code> until Lab 6 UAT completes and a Release PR is approved.</li>
 <li><strong>Pending External Inputs:</strong> Real browser screenshots (<code>D2-EXEC-01</code>..<code>03</code>), Lab 6 incoming partner UAT result, and Lab 7 PR #47 merge remain open and are marked with <code>[รอ...]</code> honestly.</li>
 </ul>
 </body>

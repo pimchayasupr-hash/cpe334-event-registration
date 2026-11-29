@@ -305,7 +305,7 @@ ${studentsMd}
 | **Part B** | Sprint 2 Contracts, Completion, TDD Evidence & Screenshots | p. ${toc['Part B']} | \`F-05\`, \`F-06\`, \`F-07\`, \`D2-EXEC-*\` |
 | **Part C** | Sprint 3 Contracts, Current Status & Remaining Plan (Before 13 Dec) | p. ${toc['Part C']} | \`F-08\`, \`F-09\` |
 | **Part D** | Current SRS, Feature Inventory, System SDS & Traceability Matrix | p. ${toc['Part D']} | \`FR-01\`–\`11\`, \`BR-01\`–\`07\`, \`NFR-01\`–\`05\` |
-| **Part E** | Build, Regression, Deployment Summary, Setup & Readiness Plan | p. ${toc['Part E']} | \`44 server + 6 client\` |
+| **Part E** | Build, Regression, Deployment Summary, Setup & Readiness Plan | p. ${toc['Part E']} | \`49 server + 7 client\` |
 | **Version** | Version Traceability Table | p. ${toc.Version} | — |
 | **Contrib** | Team Contribution Table (GitHub History) | p. ${toc.Contrib} | — |
 | **AI-Use** | AI-Use Declaration | p. ${toc['AI-Use']} | — |
@@ -354,7 +354,14 @@ ${readRel('docs/evidence/f-05-red.txt').split('\n').slice(-22).join('\n')}
 
 ### F-05 & F-06 GREEN Evidence (\`8be2a89\`)
 \`\`\`text
-${readRel('docs/evidence/f-05-green.txt').split('\n').slice(-28).join('\n')}
+${readRel('docs/evidence/f-05-green.txt').split('\n').slice(-20).join('\n')}
+\`\`\`
+
+### F-07 RED -> GREEN Evidence (\`f931d08\` -> \`148624c\`)
+\`\`\`text
+${readRel('docs/evidence/f-07-red.txt').split('\n').slice(-14).join('\n')}
+---
+${readRel('docs/evidence/f-07-green.txt').split('\n').slice(-22).join('\n')}
 \`\`\`
 
 ## B.5 Program Screenshots & API Evidence
@@ -421,9 +428,9 @@ ${readRel('docs/traceability.md')}
 
 ## E.1 Build, Regression & Cross-Feature Verification (\`staging\` \`${m.submitted_staging_commit}\`)
 - **Command:** \`cd server && npm run build && npm test && cd ../client && npm run build && npm test\`
-- **Server Result:** \`7 passed (7)\`, \`44 passed (44)\`, \`0 failed\`, \`0 skipped\` (33 Sprint 1 regression tests + 5 \`F-06\` tests + 6 \`F-05\` tests)
-- **Client Result:** \`2 passed (2)\`, \`6 passed (6)\`, \`0 failed\`, \`0 skipped\` + \`vite build\` succeeded
-- **Cross-Feature Regression Checked:** Cancellation seat release under \`FOR UPDATE\` (\`TEST-F05-05\`), re-registration under \`AD-05\` partial index (\`TEST-F05-04\`), organizer roster exclusion of \`CANCELLED\` rows (\`TEST-F05-01\`), and deadline enforcement across register & cancel (\`TEST-F06-03\`, \`TEST-F06-04\`).
+- **Server Result:** \`8 passed (8)\`, \`49 passed (49)\`, \`0 failed\`, \`0 skipped\` (33 Sprint 1 regression tests + 5 \`F-06\` + 6 \`F-05\` + 5 \`F-07\` tests)
+- **Client Result:** \`2 passed (2)\`, \`7 passed (7)\`, \`0 failed\`, \`0 skipped\` + \`vite build\` succeeded
+- **Cross-Feature Regression Checked:** Cancellation seat release under \`FOR UPDATE\` (\`TEST-F05-05\`), re-registration under \`AD-05\` partial index (\`TEST-F05-04\`), organizer roster exclusion of \`CANCELLED\` rows (\`TEST-F05-01\`), deadline enforcement across register & cancel (\`TEST-F06-03\`, \`TEST-F06-04\`), and \`CLOSED\` event rejection on register/edit/re-close while preserving \`DRAFT\` invisibility (\`TEST-F07-03\`, \`TEST-F07-05\`).
 
 ## E.2 Cloud Run Deployment & Smoke Status
 - **Production (\`main\`):** ${data.part_e?.live_smoke_on_main}
@@ -445,13 +452,14 @@ ${readRel('docs/traceability.md')}
 | Lab 5 Live Deploy | \`e6aad26\` (PR #40) | \`main\` | \`sdb3eb069-00002-mct\` (Deploy run \`45018492877\`) |
 | D2 Contracts | \`4fc935e\` / \`7a2f85c\` (PR #43) | \`staging\` | Approved Sprint 2 & 3 contracts (\`F-05\`–\`F-09\`) |
 | D2 Code Increment 1 | \`572ee1f\` (RED) -> \`8be2a89\` (GREEN) -> \`ae56db0\` (PR #45) | \`staging\` | \`F-06\` + \`F-05\` + \`AD-05\` partial unique index |
+| D2 Code Increment 2 | \`f931d08\` (RED) -> \`148624c\` (GREEN) -> \`6eecb57\` (PR #51) | \`staging\` | \`F-07\` event edit, \`CLOSED\` status, search/filter (Sprint 2 100%) |
 
 ## Team Contribution Table
 
 | Member | Authored | Reviewed / Merged |
 |---|---|---|
-| Pimchaya Suprateravarnit (\`@pimchayasupr-hash\`) | PRs #2–#14, #24–#26, #32–#34, #36, #37, #40, #43, #45, #48 | Approved PRs #16–#18, #38, #39 |
-| Suphattra Kongsiriphat (\`@supa-gif173\`) | PRs #16–#19, #38, #39, #47 (Lab 7) | Approved & Merged PRs #43, #45 (D2) |
+| Pimchaya Suprateravarnit (\`@pimchayasupr-hash\`) | PRs #2–#14, #24–#26, #32–#34, #36, #37, #40, #43, #45, #49, #51 | Approved PRs #16–#18, #38, #39 |
+| Suphattra Kongsiriphat (\`@supa-gif173\`) | PRs #16–#19, #38, #39, #47 (Lab 7) | Approved & Merged PRs #43, #45, #51 (D2) |
 
 ## AI-Use Declaration
 
@@ -460,8 +468,8 @@ ${readRel('docs/traceability.md')}
 
 ## Known Limitations
 
-1. **Unimplemented Planned Features:** \`F-07\` (Sprint 2) and \`F-08\`–\`F-09\` (Sprint 3) have approved contracts (\`PR #43\`) but are **not yet implemented or tested** on \`staging\` (\`ae56db0\`).
-2. **Staging vs. Main Separation:** Sprint 2 (\`F-05\`, \`F-06\`) is merged on \`staging\` (\`ae56db0\`) and verified on local PostgreSQL 16, while \`main\` remains at \`e6aad26\` until Lab 6 UAT completes and a Release PR is approved.
+1. **Unimplemented Planned Features:** \`F-08\`–\`F-09\` (Sprint 3) have approved contracts (\`PR #43\`) but are **not yet implemented or tested** on \`staging\` (\`6eecb57\`); Sprint 2 (\`F-05\`–\`F-07\`) is complete on \`staging\`.
+2. **Staging vs. Main Separation:** Sprint 2 (\`F-05\`, \`F-06\`, \`F-07\`) is merged on \`staging\` (\`6eecb57\`) and verified on local PostgreSQL 16, while \`main\` remains at \`e6aad26\` until Lab 6 UAT completes and a Release PR is approved.
 3. **Pending External Inputs:** Real browser screenshots (\`D2-EXEC-01\`..\`03\`), Lab 6 incoming partner UAT result, and Lab 7 PR #47 merge remain open and are marked with \`[รอ...]\` honestly.
 `,
   };
