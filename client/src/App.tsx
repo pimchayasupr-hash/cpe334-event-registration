@@ -447,6 +447,15 @@ export function App() {
                           />
                         </div>
 
+                        {evt.scheduleConflict && (
+                          <div
+                            className="alert alert-error"
+                            style={{ marginTop: '0.75rem', padding: '0.5rem 0.75rem', fontSize: '0.8rem' }}
+                          >
+                            ⚠️ Schedule conflict with: <strong>{evt.scheduleConflict.title}</strong>
+                          </div>
+                        )}
+
                         <div style={{ marginTop: 'auto', paddingTop: '1rem' }}>
                           {evt.status === 'PUBLISHED' ? (
                             <button
