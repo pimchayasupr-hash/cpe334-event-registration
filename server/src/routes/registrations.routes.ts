@@ -21,6 +21,28 @@ class NotFoundError extends Error {
   }
 }
 
+interface ConflictingEventPayload {
+  id: string;
+  title: string;
+  startAt: string;
+  endAt: string;
+}
+
+class ScheduleConflictError extends Error {
+  public readonly conflictingEvent: ConflictingEventPayload;
+
+  constructor(event: { id: string; title: string; startAt: Date; endAt: Date }) {
+    super('Schedule conflict with an existing active registration');
+    this.name = 'ScheduleConflictError';
+    this.conflictingEvent = {
+      id: event.id,
+      title: event.title,
+      startAt: event.startAt.toISOString(),
+      endAt: event.endAt.toISOString(),
+    };
+  }
+}
+
 // POST /api/events/:id/registrations (and alias /events/:id/register) - Register for an event (PARTICIPANT only)
 const registerHandler = async (req: AuthenticatedRequest, res: Response) => {
   const { id } = req.params;
@@ -28,9 +50,16 @@ const registerHandler = async (req: AuthenticatedRequest, res: Response) => {
 
   try {
     const registration = await prisma.$transaction(async (tx) => {
-      // 1. Acquire exclusive row-level lock on the target Event row
-      const events = await tx.$queryRaw<Array<{ id: string; status: string; capacity: number }>>`
-        SELECT id, status, capacity FROM "Event" WHERE id = ${id}::uuid FOR UPDATE
+      // 1. Acquire exclusive row-level lock on the User row FIRST (User -> Event lock hierarchy)
+      await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT id FROM "User" WHERE id = ${userId}::uuid FOR UPDATE
+      `;
+
+      // 2. Acquire exclusive row-level lock on the target Event row SECOND
+      const events = await tx.$queryRaw<
+        Array<{ id: string; status: string; capacity: number; startAt: Date; endAt: Date }>
+      >`
+        SELECT id, status, capacity, "startAt", "endAt" FROM "Event" WHERE id = ${id}::uuid FOR UPDATE
       `;
 
       const event = events[0];
@@ -43,7 +72,7 @@ const registerHandler = async (req: AuthenticatedRequest, res: Response) => {
         throw new NotFoundError('Event not available for registration');
       }
 
-      // BR-05: Check for duplicate registration
+      // BR-05 (v1.0 preserved): Check for duplicate registration
       const existing = await tx.registration.findUnique({
         where: {
           eventId_userId: { eventId: id, userId },
@@ -52,6 +81,29 @@ const registerHandler = async (req: AuthenticatedRequest, res: Response) => {
 
       if (existing) {
         throw new ConflictError('Already registered for this event');
+      }
+
+      // BR-05 (v2.0): Check for half-open [startAt, endAt) schedule overlap with existing ACTIVE registrations
+      const conflictingReg = await tx.registration.findFirst({
+        where: {
+          userId,
+          status: RegistrationStatus.ACTIVE,
+          eventId: { not: id },
+          event: {
+            startAt: { lt: event.endAt },
+            endAt: { gt: event.startAt },
+          },
+        },
+        include: {
+          event: {
+            select: { id: true, title: true, startAt: true, endAt: true },
+          },
+        },
+        orderBy: { event: { startAt: 'asc' } },
+      });
+
+      if (conflictingReg) {
+        throw new ScheduleConflictError(conflictingReg.event);
       }
 
       // BR-04: Count active registrations inside the lock boundary
@@ -64,7 +116,7 @@ const registerHandler = async (req: AuthenticatedRequest, res: Response) => {
         throw new ConflictError('Event is at full capacity');
       }
 
-      // 5. Insert new ACTIVE registration
+      // 7. Insert new ACTIVE registration
       return await tx.registration.create({
         data: {
           eventId: id,
@@ -86,6 +138,13 @@ const registerHandler = async (req: AuthenticatedRequest, res: Response) => {
   } catch (err: any) {
     if (err instanceof NotFoundError) {
       return res.status(404).json({ error: err.message });
+    }
+    if (err instanceof ScheduleConflictError) {
+      return res.status(409).json({
+        error: err.message,
+        code: 'SCHEDULE_CONFLICT',
+        conflictingEvent: err.conflictingEvent,
+      });
     }
     if (err instanceof ConflictError) {
       return res.status(409).json({ error: err.message });

@@ -21,8 +21,48 @@ eventsRouter.get('/', requireAuth, async (req: AuthenticatedRequest, res: Respon
     },
   });
 
+  const activeRegistrations =
+    req.user!.role === Role.PARTICIPANT
+      ? await prisma.registration.findMany({
+          where: {
+            userId: req.user!.id,
+            status: RegistrationStatus.ACTIVE,
+          },
+          include: {
+            event: {
+              select: { id: true, title: true, startAt: true, endAt: true },
+            },
+          },
+          orderBy: { event: { startAt: 'asc' } },
+        })
+      : [];
+
   const formattedEvents = events.map((e) => {
     const activeCount = e._count.registrations;
+    let scheduleConflict: {
+      eventId: string;
+      title: string;
+      startAt: string;
+      endAt: string;
+    } | null = null;
+
+    if (req.user!.role === Role.PARTICIPANT) {
+      const conflict = activeRegistrations.find(
+        (r) =>
+          r.eventId !== e.id &&
+          r.event.startAt.getTime() < e.endAt.getTime() &&
+          r.event.endAt.getTime() > e.startAt.getTime()
+      );
+      if (conflict) {
+        scheduleConflict = {
+          eventId: conflict.event.id,
+          title: conflict.event.title,
+          startAt: conflict.event.startAt.toISOString(),
+          endAt: conflict.event.endAt.toISOString(),
+        };
+      }
+    }
+
     return {
       id: e.id,
       title: e.title,
@@ -35,6 +75,7 @@ eventsRouter.get('/', requireAuth, async (req: AuthenticatedRequest, res: Respon
       status: e.status,
       activeRegistrationsCount: activeCount,
       remainingSeats: Math.max(0, e.capacity - activeCount),
+      scheduleConflict,
     };
   });
 

@@ -9,6 +9,13 @@ export interface User {
 
 export type EventStatus = 'DRAFT' | 'PUBLISHED' | 'CANCELLED';
 
+export interface ScheduleConflict {
+  eventId: string;
+  title: string;
+  startAt: string;
+  endAt: string;
+}
+
 export interface EventItem {
   id: string;
   title: string;
@@ -26,6 +33,7 @@ export interface EventItem {
   };
   activeRegistrations?: number;
   remainingSeats?: number;
+  scheduleConflict?: ScheduleConflict | null;
   _count?: {
     registrations: number;
   };
