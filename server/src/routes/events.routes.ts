@@ -7,10 +7,42 @@ import { requireRole } from '../middleware/role.middleware.js';
 
 export const eventsRouter = Router();
 
-// GET /api/events - List PUBLISHED events
+function parseValidCapacity(raw: unknown): number | null {
+  const parsed = Number(raw);
+  if (!Number.isInteger(parsed) || parsed < 1 || parsed > 500) {
+    return null;
+  }
+  return parsed;
+}
+
+// GET /api/events - List PUBLISHED (and CLOSED) events with optional search/filter (F-07)
 eventsRouter.get('/', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
+  const { category, q, availableOnly } = req.query;
+
+  if (category !== undefined && category !== '') {
+    if (category !== EventCategory.WORKSHOP && category !== EventCategory.SEMINAR) {
+      return res.status(400).json({ error: 'Invalid category filter: must be WORKSHOP or SEMINAR' });
+    }
+  }
+
+  const keyword = typeof q === 'string' ? q.trim() : '';
+
+  const where: any = {
+    status: { in: [EventStatus.PUBLISHED, EventStatus.CLOSED] },
+  };
+  if (category === EventCategory.WORKSHOP || category === EventCategory.SEMINAR) {
+    where.category = category;
+  }
+  if (keyword) {
+    where.OR = [
+      { title: { contains: keyword, mode: 'insensitive' } },
+      { description: { contains: keyword, mode: 'insensitive' } },
+      { location: { contains: keyword, mode: 'insensitive' } },
+    ];
+  }
+
   const events = await prisma.event.findMany({
-    where: { status: EventStatus.PUBLISHED },
+    where,
     orderBy: { startAt: 'asc' },
     include: {
       _count: {
@@ -21,7 +53,8 @@ eventsRouter.get('/', requireAuth, async (req: AuthenticatedRequest, res: Respon
     },
   });
 
-  const formattedEvents = events.map((e) => {
+  const now = Date.now();
+  let formattedEvents = events.map((e) => {
     const activeCount = e._count.registrations;
     return {
       id: e.id,
@@ -38,6 +71,15 @@ eventsRouter.get('/', requireAuth, async (req: AuthenticatedRequest, res: Respon
       remainingSeats: Math.max(0, e.capacity - activeCount),
     };
   });
+
+  if (availableOnly === 'true') {
+    formattedEvents = formattedEvents.filter(
+      (e) =>
+        e.status === EventStatus.PUBLISHED &&
+        e.remainingSeats > 0 &&
+        (!e.registrationDeadline || now <= new Date(e.registrationDeadline).getTime())
+    );
+  }
 
   return res.status(200).json({ events: formattedEvents });
 });
@@ -242,8 +284,8 @@ eventsRouter.patch('/:id/capacity', requireAuth, requireRole(Role.ORGANIZER), as
   const { id } = req.params;
   const { capacity } = req.body || {};
 
-  const parsedCapacity = Number(capacity);
-  if (!Number.isInteger(parsedCapacity) || parsedCapacity < 1 || parsedCapacity > 500) {
+  const parsedCapacity = parseValidCapacity(capacity);
+  if (parsedCapacity === null) {
     return res.status(400).json({ error: 'Capacity must be an integer between 1 and 500' });
   }
 
@@ -284,6 +326,150 @@ eventsRouter.patch('/:id/capacity', requireAuth, requireRole(Role.ORGANIZER), as
       capacity: updated.capacity,
       activeRegistrationsCount: activeCount,
       remainingSeats: Math.max(0, updated.capacity - activeCount),
+    },
+  });
+});
+
+// PATCH /api/events/:id - Edit DRAFT or PUBLISHED event details (F-07)
+eventsRouter.patch('/:id', requireAuth, requireRole(Role.ORGANIZER), async (req: AuthenticatedRequest, res: Response) => {
+  const { id } = req.params;
+  const body = req.body || {};
+  const updatableKeys = ['title', 'description', 'category', 'location', 'startAt', 'endAt', 'capacity', 'registrationDeadline'];
+  if (!updatableKeys.some((k) => body[k] !== undefined)) {
+    return res.status(400).json({ error: 'At least one updatable field is required' });
+  }
+
+  const event = await prisma.event.findUnique({
+    where: { id },
+    include: {
+      _count: {
+        select: {
+          registrations: { where: { status: RegistrationStatus.ACTIVE } },
+        },
+      },
+    },
+  });
+
+  if (!event) {
+    return res.status(404).json({ error: 'Event not found' });
+  }
+
+  if (event.organizerId !== req.user!.id) {
+    return res.status(403).json({ error: 'Forbidden: you do not own this event' });
+  }
+
+  if (event.status === EventStatus.CLOSED) {
+    return res.status(409).json({ error: 'Closed events cannot be edited' });
+  }
+
+  const nextTitle = body.title !== undefined ? String(body.title).trim() : event.title;
+  const nextDescription = body.description !== undefined ? String(body.description).trim() : event.description;
+  const nextLocation = body.location !== undefined ? String(body.location).trim() : event.location;
+  if (!nextTitle || !nextDescription || !nextLocation) {
+    return res.status(400).json({ error: 'Title, description, and location cannot be empty' });
+  }
+
+  const nextCategory = body.category !== undefined ? body.category : event.category;
+  if (nextCategory !== EventCategory.WORKSHOP && nextCategory !== EventCategory.SEMINAR) {
+    return res.status(400).json({ error: 'Invalid category: must be WORKSHOP or SEMINAR' });
+  }
+
+  const nextStart = body.startAt !== undefined ? new Date(body.startAt) : event.startAt;
+  const nextEnd = body.endAt !== undefined ? new Date(body.endAt) : event.endAt;
+  if (isNaN(nextStart.getTime()) || isNaN(nextEnd.getTime()) || nextEnd.getTime() <= nextStart.getTime()) {
+    return res.status(400).json({ error: 'Invalid dates: endAt must be later than startAt' });
+  }
+
+  if (event.status === EventStatus.PUBLISHED && nextStart.getTime() <= Date.now()) {
+    return res.status(400).json({ error: 'Published event startAt must remain in the future' });
+  }
+
+  let nextDeadline: Date | null = event.registrationDeadline;
+  if (body.registrationDeadline !== undefined) {
+    if (body.registrationDeadline === null || body.registrationDeadline === '') {
+      nextDeadline = null;
+    } else {
+      nextDeadline = new Date(body.registrationDeadline);
+      if (isNaN(nextDeadline.getTime())) {
+        return res.status(400).json({ error: 'Invalid registrationDeadline date' });
+      }
+    }
+  }
+  if (nextDeadline && nextDeadline.getTime() > nextStart.getTime()) {
+    return res.status(400).json({ error: 'registrationDeadline must be on or before startAt' });
+  }
+
+  const nextCapacity = body.capacity !== undefined ? parseValidCapacity(body.capacity) : event.capacity;
+  if (nextCapacity === null) {
+    return res.status(400).json({ error: 'Capacity must be an integer between 1 and 500' });
+  }
+
+  const activeCount = event._count.registrations;
+  if (nextCapacity < activeCount) {
+    return res.status(409).json({
+      error: `Capacity cannot be reduced below current active registrations (${activeCount})`,
+    });
+  }
+
+  const updated = await prisma.event.update({
+    where: { id },
+    data: {
+      title: nextTitle,
+      description: nextDescription,
+      category: nextCategory,
+      location: nextLocation,
+      startAt: nextStart,
+      endAt: nextEnd,
+      registrationDeadline: nextDeadline,
+      capacity: nextCapacity,
+    },
+  });
+
+  return res.status(200).json({
+    event: {
+      id: updated.id,
+      title: updated.title,
+      description: updated.description,
+      category: updated.category,
+      location: updated.location,
+      startAt: updated.startAt.toISOString(),
+      endAt: updated.endAt.toISOString(),
+      registrationDeadline: updated.registrationDeadline ? updated.registrationDeadline.toISOString() : null,
+      capacity: updated.capacity,
+      status: updated.status,
+      activeRegistrationsCount: activeCount,
+      remainingSeats: Math.max(0, updated.capacity - activeCount),
+    },
+  });
+});
+
+// POST /api/events/:id/close - Close PUBLISHED event registration (F-07)
+eventsRouter.post('/:id/close', requireAuth, requireRole(Role.ORGANIZER), async (req: AuthenticatedRequest, res: Response) => {
+  const { id } = req.params;
+
+  const event = await prisma.event.findUnique({ where: { id } });
+  if (!event) {
+    return res.status(404).json({ error: 'Event not found' });
+  }
+
+  if (event.organizerId !== req.user!.id) {
+    return res.status(403).json({ error: 'Forbidden: you do not own this event' });
+  }
+
+  if (event.status !== EventStatus.PUBLISHED) {
+    return res.status(409).json({ error: 'Only PUBLISHED events can be closed' });
+  }
+
+  const updated = await prisma.event.update({
+    where: { id },
+    data: { status: EventStatus.CLOSED },
+  });
+
+  return res.status(200).json({
+    event: {
+      id: updated.id,
+      title: updated.title,
+      status: updated.status,
     },
   });
 });

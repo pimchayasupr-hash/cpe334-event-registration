@@ -7,7 +7,7 @@ export interface User {
   role: Role;
 }
 
-export type EventStatus = 'DRAFT' | 'PUBLISHED' | 'CANCELLED';
+export type EventStatus = 'DRAFT' | 'PUBLISHED' | 'CLOSED' | 'CANCELLED';
 
 export interface EventItem {
   id: string;
