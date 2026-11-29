@@ -305,7 +305,7 @@ ${studentsMd}
 | **Part B** | Sprint 2 Contracts, Completion, TDD Evidence & Screenshots | p. ${toc['Part B']} | \`F-05\`, \`F-06\`, \`F-07\`, \`D2-EXEC-*\` |
 | **Part C** | Sprint 3 Contracts, Current Status & Remaining Plan (Before 13 Dec) | p. ${toc['Part C']} | \`F-08\`, \`F-09\` |
 | **Part D** | Current SRS, Feature Inventory, System SDS & Traceability Matrix | p. ${toc['Part D']} | \`FR-01\`–\`11\`, \`BR-01\`–\`07\`, \`NFR-01\`–\`05\` |
-| **Part E** | Build, Regression, Deployment Summary, Setup & Readiness Plan | p. ${toc['Part E']} | \`49 server + 7 client\` |
+| **Part E** | Build, Regression, Deployment Summary, Setup & Readiness Plan | p. ${toc['Part E']} | \`53 server + 7 client\` |
 | **Version** | Version Traceability Table | p. ${toc.Version} | — |
 | **Contrib** | Team Contribution Table (GitHub History) | p. ${toc.Contrib} | — |
 | **AI-Use** | AI-Use Declaration | p. ${toc['AI-Use']} | — |
@@ -428,9 +428,9 @@ ${readRel('docs/traceability.md')}
 
 ## E.1 Build, Regression & Cross-Feature Verification (\`staging\` \`${m.submitted_staging_commit}\`)
 - **Command:** \`cd server && npm run build && npm test && cd ../client && npm run build && npm test\`
-- **Server Result:** \`8 passed (8)\`, \`49 passed (49)\`, \`0 failed\`, \`0 skipped\` (33 Sprint 1 regression tests + 5 \`F-06\` + 6 \`F-05\` + 5 \`F-07\` tests)
+- **Server Result:** \`8 passed (8)\`, \`53 passed (53)\`, \`0 failed\`, \`0 skipped\` (33 Sprint 1 regression tests + 4 Lab 7 \`BR-05 v2.0\` + 5 \`F-06\` + 6 \`F-05\` + 5 \`F-07\` tests)
 - **Client Result:** \`2 passed (2)\`, \`7 passed (7)\`, \`0 failed\`, \`0 skipped\` + \`vite build\` succeeded
-- **Cross-Feature Regression Checked:** Cancellation seat release under \`FOR UPDATE\` (\`TEST-F05-05\`), re-registration under \`AD-05\` partial index (\`TEST-F05-04\`), organizer roster exclusion of \`CANCELLED\` rows (\`TEST-F05-01\`), deadline enforcement across register & cancel (\`TEST-F06-03\`, \`TEST-F06-04\`), and \`CLOSED\` event rejection on register/edit/re-close while preserving \`DRAFT\` invisibility (\`TEST-F07-03\`, \`TEST-F07-05\`).
+- **Cross-Feature Regression Checked:** Cancellation seat release under \`FOR UPDATE\` (\`TEST-F05-05\`), re-registration under \`AD-05\` partial index (\`TEST-F05-04\`), organizer roster exclusion of \`CANCELLED\` rows (\`TEST-F05-01\`), deadline enforcement across register & cancel (\`TEST-F06-03\`, \`TEST-F06-04\`), \`CLOSED\` event rejection on register/edit/re-close while preserving \`DRAFT\` invisibility (\`TEST-F07-03\`, \`TEST-F07-05\`), and \`BR-05 v2.0\` schedule-overlap serialization (\`TEST-F03-08..11\`).
 
 ## E.2 Cloud Run Deployment & Smoke Status
 - **Production (\`main\`):** ${data.part_e?.live_smoke_on_main}
@@ -453,13 +453,15 @@ ${readRel('docs/traceability.md')}
 | D2 Contracts | \`4fc935e\` / \`7a2f85c\` (PR #43) | \`staging\` | Approved Sprint 2 & 3 contracts (\`F-05\`–\`F-09\`) |
 | D2 Code Increment 1 | \`572ee1f\` (RED) -> \`8be2a89\` (GREEN) -> \`ae56db0\` (PR #45) | \`staging\` | \`F-06\` + \`F-05\` + \`AD-05\` partial unique index |
 | D2 Code Increment 2 | \`f931d08\` (RED) -> \`148624c\` (GREEN) -> \`6eecb57\` (PR #51) | \`staging\` | \`F-07\` event edit, \`CLOSED\` status, search/filter (Sprint 2 100%) |
+| Lab 7 CR (\`BR-05 v2.0\`) | \`9a4f282\` (PR #47) | \`staging\` | Schedule-overlap prevention (\`[startAt, endAt)\`, \`User->Event\` lock) |
+| D2 Part D + Bundler | \`063d9e5\` (PR #49) | \`staging\` | Part D baseline docs + automated PDF generator |
 
 ## Team Contribution Table
 
 | Member | Authored | Reviewed / Merged |
 |---|---|---|
-| Pimchaya Suprateravarnit (\`@pimchayasupr-hash\`) | PRs #2–#14, #24–#26, #32–#34, #36, #37, #40, #43, #45, #49, #51 | Approved PRs #16–#18, #38, #39 |
-| Suphattra Kongsiriphat (\`@supa-gif173\`) | PRs #16–#19, #38, #39, #47 (Lab 7) | Approved & Merged PRs #43, #45, #51 (D2) |
+| Pimchaya Suprateravarnit (\`@pimchayasupr-hash\`) | PRs #2–#14, #24–#26, #32–#34, #36, #37, #40, #43, #45, #49, #51 | Approved PRs #16–#18, #38, #39, #47; Merged PR #49 |
+| Suphattra Kongsiriphat (\`@supa-gif173\`) | PRs #16–#19, #38, #39, #47 (Lab 7) | Approved & Merged PRs #43, #45, #51; Approved PR #49 |
 
 ## AI-Use Declaration
 
@@ -468,9 +470,9 @@ ${readRel('docs/traceability.md')}
 
 ## Known Limitations
 
-1. **Unimplemented Planned Features:** \`F-08\`–\`F-09\` (Sprint 3) have approved contracts (\`PR #43\`) but are **not yet implemented or tested** on \`staging\` (\`6eecb57\`); Sprint 2 (\`F-05\`–\`F-07\`) is complete on \`staging\`.
-2. **Staging vs. Main Separation:** Sprint 2 (\`F-05\`, \`F-06\`, \`F-07\`) is merged on \`staging\` (\`6eecb57\`) and verified on local PostgreSQL 16, while \`main\` remains at \`e6aad26\` until Lab 6 UAT completes and a Release PR is approved.
-3. **Pending External Inputs:** Real browser screenshots (\`D2-EXEC-01\`..\`03\`), Lab 6 incoming partner UAT result, and Lab 7 PR #47 merge remain open and are marked with \`[รอ...]\` honestly.
+1. **Unimplemented Planned Features:** \`F-08\`–\`F-09\` (Sprint 3) have approved contracts (\`PR #43\`) but are **not yet implemented or tested** on \`staging\` (\`063d9e5\`); Sprint 2 (\`F-05\`–\`F-07\`) and Lab 7 (\`BR-05 v2.0\`) are complete on \`staging\`.
+2. **Staging vs. Main Separation:** Sprint 2 (\`F-05\`, \`F-06\`, \`F-07\`) and Lab 7 (\`BR-05 v2.0\`) are merged on \`staging\` (\`063d9e5\`) and verified on local PostgreSQL 16 (\`53 server + 7 client tests\`), while \`main\` remains at \`e6aad26\` until Lab 6 UAT completes and a Release PR is approved.
+3. **Runtime Scope of Live Evidence (\`D2-EXEC-01\`–\`03\`) & Open External Dependencies:** Screenshots \`d2-exec-01.png\`–\`d2-exec-03.png\` were captured against \`staging\` (\`063d9e5\`) running locally with PostgreSQL 16 (\`http://localhost:3080\`) because Cloud Run \`main\` (\`e6aad26\`) does not yet include Sprint 2. Lab 6 incoming partner UAT from Team "พวกพี่ชอบบิด" and Lab 5 resubmission confirmation remain open external items.
 `,
   };
 }
@@ -569,8 +571,12 @@ function main() {
   const yamlPath = path.join(d2Dir, 'results.yaml');
   const data = parseYaml(fs.readFileSync(yamlPath, 'utf8'));
 
-  // Count [รอ...] placeholders across results.yaml
-  const rawYaml = fs.readFileSync(yamlPath, 'utf8');
+  // Count [รอ...] placeholders across non-comment lines of results.yaml
+  const rawYaml = fs
+    .readFileSync(yamlPath, 'utf8')
+    .split('\n')
+    .filter((l) => !l.trim().startsWith('#'))
+    .join('\n');
   const missingMatches = rawYaml.match(/\[รอ[^\]]*\]/g) || [];
   const missingCount = missingMatches.length;
 
