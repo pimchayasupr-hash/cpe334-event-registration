@@ -7,8 +7,8 @@
 - **Team Members:**
   1. Suphattra Kongsiriphat (`67070505228`, GitHub: `supa-gif173`) — Primary Author (Part C)
   2. Pimchaya Suprateravarnit (`67070505223`, GitHub: `pimchayasupr-hash`) — Contributor & Reviewer
-- **Target Release:** Deliverable 2 (`staging` `6eecb57`: Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-07` implemented & tested; Sprint 3 `F-08`–`F-09` contract baseline)
-- **Document Version:** `v2.0`
+- **Target Release:** Deliverable 2 (`staging` `9a4f282`: Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-07` implemented & tested; Sprint 3 `F-08`–`F-09` contract baseline; Lab 7 `BR-05 v2.0` Maintenance CR merged)
+- **Document Version:** `v2.0` (Lab 7 CR: `BR-05 v2.0` — Schedule-Overlap Prevention; supersedes `v1.0`)
 
 ---
 

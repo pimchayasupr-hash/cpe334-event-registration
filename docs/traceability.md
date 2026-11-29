@@ -26,7 +26,7 @@
 | **BR-02** | `F-02`, `F-06`, `F-07` | Sprint 1 & 2 | `AC-F02-02`–`04`, `AC-F06-02`–`03`, `AC-F07-02` (Implemented) | `TEST-F02-01`–`03`, `TEST-F06-01`–`02`, `TEST-F07-02` | `server/tests/events.test.ts`, `f06-deadline.test.ts`, `f07-event-edit-close-filter.test.ts` | **PASS** | `6eecb57` |
 | **BR-03** | `F-02`, `F-03`, `F-07` | Sprint 1 & 2 | `AC-F02-05`, `AC-F03-05`, `AC-F07-03`, `06` (Implemented) | `TEST-F02-04`, `TEST-F03-05`, `TEST-F07-03`, `05` | `server/tests/events.test.ts`, `registrations.test.ts`, `f07-event-edit-close-filter.test.ts` | **PASS** | `6eecb57` |
 | **BR-04** | `F-03`, `F-05` | Sprint 1 & 2 | `AC-F03-03`, `04`, `AC-F05-05` (Implemented) | `TEST-F03-03`, `04`, `TEST-F05-05` | `server/tests/registrations.test.ts`, `server/tests/f05-cancellation.test.ts` | **PASS** | `ae56db0` |
-| **BR-05** | `F-03`, `F-05` (`AD-05` partial index) | Sprint 1 & 2 | `AC-F03-02`, `AC-F05-04` (Implemented) | `TEST-F03-02`, `TEST-F05-04` | `server/tests/registrations.test.ts`, `server/tests/f05-cancellation.test.ts` | **PASS** | `ae56db0` |
+| **BR-05 (v2.0)** | `F-03`, `F-05` (`AD-05` partial index; Lab 7 CR: half-open `[startAt, endAt)` overlap prevention, `User→Event` lock ordering) | Sprint 1 & 2 & Lab 7 | `AC-F03-02`, `AC-F05-04`, `AC-F03-08`–`AC-F03-11` (Implemented) | `TEST-F03-02`, `TEST-F05-04`, `TEST-F03-08`–`TEST-F03-11` | `server/tests/registrations.test.ts`, `server/tests/f05-cancellation.test.ts` | **PASS** | `ae56db0` / `9a4f282` (Lab 7) |
 | **BR-06** | `F-02`–`F-06` (planned `F-07`–`F-09`) | Sprint 1 & 2 | `AC-F02-07`, `AC-F03-07`, `AC-F04-04`, `AC-F05-06` | `TEST-F02-06`, `03-06`, `04-03`, `05-06` | `server/tests/*.test.ts` | **PASS** (`F-01`–`F-06`) | `ae56db0` |
 | **BR-07** | `F-02`–`F-06` (planned `F-07`–`F-09`) | Sprint 1 & 2 | `AC-F02-08`, `AC-F03-06`, `AC-F04-03`, `AC-F05-06` | `TEST-F02-07`, `03-06`, `04-02`, `05-06` | `server/tests/*.test.ts` | **PASS** (`F-01`–`F-06`) | `ae56db0` |
 | **NFR-01** | `F-01`, `F-04` (Auth & Seed) | Sprint 1 | `AC-F01-01`, `AC-F04-01`, zero secrets | `TEST-F01-01`, `02`, `TEST-F04-01`, `seed-config.test.ts` | `server/tests/auth.test.ts`, `seed-config.test.ts` (9 tests) + `grep` | **PASS** | `e6aad26` / `ae56db0` |
@@ -37,7 +37,8 @@
 
 ---
 
-## 2. Explicit Coverage Gaps & Unimplemented Scope (`staging` `6eecb57`)
+## 2. Explicit Coverage Gaps & Unimplemented Scope (`staging` `9a4f282`)
 
 1. **`F-08` & `F-09` (Sprint 3 — `FR-10`, `FR-11`):** Contracts and STS are complete (`docs/sprints/sprint-3/f-08-attendance-checkin.md`, `f-09-attendance-summary.md`), but check-in (`AttendanceStatus`) and attendance summary endpoints/UI are **not yet implemented or tested** (scheduled before Final Delivery on 13 Dec 2026).
-2. **Production Deployment of Sprint 2 (`F-05`, `F-06`, `F-07`):** Verified on `staging` (`6eecb57`) against local PostgreSQL 16 (`49` server + `7` client tests); **`main` (`e6aad26`) has not yet been updated via a Release PR** because Lab 6 partner UAT targets `e6aad26`.
+2. **Production Deployment of Sprint 2 (`F-05`, `F-06`, `F-07`):** Verified on `staging` (`9a4f282`) against local PostgreSQL 16 (`49` server + `7` client tests); **`main` (`e6aad26`) has not yet been updated via a Release PR** because Lab 6 partner UAT targets `e6aad26`.
+3. **Lab 7 Maintenance Change (`CR-BR05-v2.0`, 2026-11-29):** `BR-05` updated to `v2.0` (Schedule-Overlap Prevention using half-open `[startAt, endAt)` intervals, `409 SCHEDULE_CONFLICT`, `User→Event` lock ordering, and `scheduleConflict` indicator on `GET /api/events`). Added `AC-F03-08`–`AC-F03-11` and `TEST-F03-08`–`TEST-F03-11`; no Prisma schema migration required (see `docs/labs/lab07/impact-analysis.md`). Merged via PR #47 into `staging` (`9a4f282`).
