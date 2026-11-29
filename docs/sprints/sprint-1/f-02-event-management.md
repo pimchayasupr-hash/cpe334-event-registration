@@ -2,9 +2,9 @@
 
 - **Feature ID:** `F-02`
 - **Feature Name:** Event Creation, Separate Publication, Discovery, and Capacity Management
-- **Target Sprint:** Sprint 1 (Deliverable 1 Baseline)
-- **Linked Requirements:** `FR-02`, `FR-03`, `BR-01`, `BR-02`, `BR-03`, `BR-06`, `BR-07`, `NFR-04`, `AD-01`–`AD-04`
-- **Contract Version:** `v1.0` (Pre-implementation specification)
+- **Target Sprint:** Sprint 1 (Deliverable 1 Baseline) + Lab 7 CR (`BR-05 v2.0` alignment)
+- **Linked Requirements:** `FR-02`, `FR-03`, `BR-01`, `BR-02`, `BR-03`, `BR-05` (`v2.0`), `BR-06`, `BR-07`, `NFR-04`, `AD-01`–`AD-04`
+- **Contract Version:** `v1.1` (Lab 7 CR: `BR-05 v2.0` alignment for `GET /api/events` `scheduleConflict`; supersedes `v1.0`)
 
 ---
 
@@ -16,7 +16,7 @@
 2. **Publish Event (`POST /api/events/:id/publish`):** The owning `ORGANIZER` transitions a `DRAFT` event to `PUBLISHED`. The backend enforces ownership (`event.organizerId == currentUser.id`, `BR-07`), verifies `event.status == 'DRAFT'`, and verifies `event.startAt > now` relative to the server clock (`BR-02`, `AD-03`).
 3. **Update Event Capacity (`PATCH /api/events/:id/capacity`):** The owning `ORGANIZER` updates `capacity` (`1 <= newCapacity <= 500`) inside a database transaction that verifies `newCapacity >= activeRegistrationsCount` (`BR-01`, `AD-04`).
 4. **Discover Events (`GET /api/events`, `GET /api/events/:id`, `GET /api/organizer/events`):**
-   - `GET /api/events` lists only `PUBLISHED` events ordered by `startAt ASC`, including computed `activeRegistrationsCount` and `remainingSeats = capacity - activeRegistrationsCount` (`FR-03`, `BR-03`).
+   - `GET /api/events` lists only `PUBLISHED` events ordered by `startAt ASC`, including computed `activeRegistrationsCount`, `remainingSeats = capacity - activeRegistrationsCount`, and `scheduleConflict` (`null` or `{ eventId, title, startAt, endAt }` for authenticated `PARTICIPANT`s when an `ACTIVE` registration overlaps `[startAt, endAt)` per `BR-05 v2.0` / `AC-F03-11`; always `null` for `ORGANIZER`s) (`FR-03`, `BR-03`).
    - `GET /api/events/:id` returns details of a `PUBLISHED` event (or a `DRAFT` event only if requested by its owning `ORGANIZER`; otherwise `404 Not Found`).
    - `GET /api/organizer/events` returns all `DRAFT` and `PUBLISHED` events where `organizerId == currentUser.id`.
 
@@ -40,7 +40,7 @@
 | `POST /api/events` | `ORGANIZER` | `{ title, description, category, location, startAt, endAt, capacity }` | `201 Created`<br>`{ "event": { id, title, ..., status: "DRAFT", capacity, organizerId } }` | `400` invalid fields/bounds<br>`401` unauthenticated<br>`403` `PARTICIPANT` role |
 | `POST /api/events/:id/publish` | `ORGANIZER` (Owner only) | None | `200 OK`<br>`{ "event": { id, ..., status: "PUBLISHED" } }` | `400` `startAt <= now` or already published<br>`401` / `403` non-owner or wrong role<br>`404` not found |
 | `PATCH /api/events/:id/capacity` | `ORGANIZER` (Owner only) | `{ "capacity": number }` | `200 OK`<br>`{ "event": { id, ..., capacity, activeRegistrationsCount, remainingSeats } }` | `400` out of `1..500`<br>`403` non-owner/role<br>`404` not found<br>`409` `capacity < activeCount` |
-| `GET /api/events` | Authenticated (`ORGANIZER`, `PARTICIPANT`) | None | `200 OK`<br>`{ "events": [ { id, title, category, location, startAt, endAt, capacity, status: "PUBLISHED", activeRegistrationsCount, remainingSeats } ] }` | `401` unauthenticated |
+| `GET /api/events` | Authenticated (`ORGANIZER`, `PARTICIPANT`) | None | `200 OK`<br>`{ "events": [ { id, title, category, location, startAt, endAt, capacity, status: "PUBLISHED", activeRegistrationsCount, remainingSeats, scheduleConflict } ] }` *(where `scheduleConflict` is `null \| { eventId, title, startAt, endAt }` for `PARTICIPANT`, `null` for `ORGANIZER`)* | `401` unauthenticated |
 | `GET /api/events/:id` | Authenticated | None | `200 OK`<br>`{ "event": { ... } }` | `401` unauthenticated<br>`404` not found or non-owner `DRAFT` |
 | `GET /api/organizer/events` | `ORGANIZER` | None | `200 OK`<br>`{ "events": [ ...owned DRAFT & PUBLISHED events ] }` | `401` unauthenticated<br>`403` `PARTICIPANT` role |
 
@@ -105,3 +105,4 @@
 | Version | Date | Author | Summary of Change |
 |---|---|---|---|
 | `v1.0` | 2026-11-09 | Pimchaya Suprateravarnit & Suphattra Kongsiriphat | Initial pre-implementation contract for `F-02: Event Creation, Publication, and Capacity Management`. |
+| `v1.1` | 2026-11-29 | Pimchaya Suprateravarnit & Suphattra Kongsiriphat | **Lab 7 CR (`BR-05 v2.0` alignment):** Added `scheduleConflict` field to `GET /api/events` (`FR-03`, `AC-F03-11`). |

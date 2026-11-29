@@ -26,7 +26,11 @@ export function App() {
   const [newEventLocation, setNewEventLocation] = useState('');
   const [newEventStartAt, setNewEventStartAt] = useState('');
   const [newEventEndAt, setNewEventEndAt] = useState('');
+  const [newEventDeadline, setNewEventDeadline] = useState('');
   const [newEventCapacity, setNewEventCapacity] = useState<number>(30);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('');
+  const [availableOnlyFilter, setAvailableOnlyFilter] = useState(false);
 
   const [showRosterModal, setShowRosterModal] = useState<boolean>(false);
   const [rosterData, setRosterData] = useState<RosterResponse | null>(null);
@@ -52,9 +56,18 @@ export function App() {
     }
   };
 
-  const refreshEvents = async () => {
+  const refreshEvents = async (overrideFilters?: {
+    category?: string;
+    q?: string;
+    availableOnly?: boolean;
+  }) => {
     try {
-      const data = await api.getEvents();
+      const f = overrideFilters || {
+        category: categoryFilter || undefined,
+        q: searchQuery.trim() || undefined,
+        availableOnly: availableOnlyFilter || undefined,
+      };
+      const data = await api.getEvents(f);
       setEvents(data);
     } catch (err: any) {
       console.error('Failed to load events:', err);
@@ -170,6 +183,7 @@ export function App() {
         startAt: new Date(newEventStartAt).toISOString(),
         endAt: new Date(newEventEndAt).toISOString(),
         capacity: Number(newEventCapacity),
+        registrationDeadline: newEventDeadline ? new Date(newEventDeadline).toISOString() : null,
       });
       setSuccessMsg('Event created as DRAFT!');
       setShowCreateModal(false);
@@ -178,6 +192,7 @@ export function App() {
       setNewEventLocation('');
       setNewEventStartAt('');
       setNewEventEndAt('');
+      setNewEventDeadline('');
       await refreshEvents();
     } catch (err: any) {
       setErrorMsg(err.message);
@@ -207,12 +222,12 @@ export function App() {
     }
   };
 
-  const handleCancelEvent = async (eventId: string) => {
-    if (!window.confirm('Are you sure you want to CANCEL this event?')) return;
+  const handleCloseEvent = async (eventId: string) => {
+    if (!window.confirm('Are you sure you want to close registration for this event?')) return;
     setErrorMsg(null);
     try {
-      await api.cancelEvent(eventId);
-      setSuccessMsg('Event has been cancelled.');
+      await api.closeEvent(eventId);
+      setSuccessMsg('Event registration closed.');
       await refreshEvents();
     } catch (err: any) {
       setErrorMsg(err.message);
@@ -336,6 +351,41 @@ export function App() {
               </div>
             </div>
 
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1.25rem', alignItems: 'center' }}>
+              <input
+                type="text"
+                className="form-input"
+                style={{ maxWidth: '260px' }}
+                placeholder="Search title, location..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              <select
+                className="form-input"
+                style={{ maxWidth: '180px' }}
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+              >
+                <option value="">All Categories</option>
+                <option value="WORKSHOP">WORKSHOP</option>
+                <option value="SEMINAR">SEMINAR</option>
+              </select>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.9rem' }}>
+                <input
+                  type="checkbox"
+                  checked={availableOnlyFilter}
+                  onChange={(e) => setAvailableOnlyFilter(e.target.checked)}
+                />
+                Available Seats Only
+              </label>
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={() => refreshEvents()}
+              >
+                Apply Filter
+              </button>
+            </div>
+
             {loading ? (
               <p>Loading events...</p>
             ) : events.length === 0 ? (
@@ -345,11 +395,14 @@ export function App() {
             ) : (
               <div className="grid-cards">
                 {events
-                  .filter((e) => e.status === 'PUBLISHED' || currentUser?.role === 'ORGANIZER')
+                  .filter((e) => e.status === 'PUBLISHED' || e.status === 'CLOSED' || currentUser?.role === 'ORGANIZER')
                   .map((evt) => {
-                    const activeCount = evt.activeRegistrations ?? evt._count?.registrations ?? 0;
-                    const seatsLeft = Math.max(0, evt.capacity - activeCount);
+                    const activeCount = evt.activeRegistrationsCount ?? evt.activeRegistrations ?? evt._count?.registrations ?? 0;
+                    const seatsLeft = evt.remainingSeats ?? Math.max(0, evt.capacity - activeCount);
                     const isFull = seatsLeft === 0;
+                    const isDeadlinePassed = Boolean(
+                      evt.registrationDeadline && Date.now() > new Date(evt.registrationDeadline).getTime()
+                    );
                     const fillPercent = Math.min(100, Math.round((activeCount / evt.capacity) * 100));
 
                     return (
@@ -370,6 +423,12 @@ export function App() {
                             <span>📅 Date:</span>
                             <span>{new Date(evt.startAt).toLocaleString()}</span>
                           </div>
+                          {evt.registrationDeadline && (
+                            <div className="card-meta-row">
+                              <span>⏳ Deadline:</span>
+                              <span>{new Date(evt.registrationDeadline).toLocaleString()}</span>
+                            </div>
+                          )}
                           <div className="card-meta-row">
                             <span>🎟️ Seats:</span>
                             <span>
@@ -388,15 +447,24 @@ export function App() {
                           />
                         </div>
 
+                        {evt.scheduleConflict && (
+                          <div
+                            className="alert alert-error"
+                            style={{ marginTop: '0.75rem', padding: '0.5rem 0.75rem', fontSize: '0.8rem' }}
+                          >
+                            ⚠️ Schedule conflict with: <strong>{evt.scheduleConflict.title}</strong>
+                          </div>
+                        )}
+
                         <div style={{ marginTop: 'auto', paddingTop: '1rem' }}>
                           {evt.status === 'PUBLISHED' ? (
                             <button
                               className="btn btn-primary"
                               style={{ width: '100%' }}
-                              disabled={isFull}
+                              disabled={isFull || isDeadlinePassed}
                               onClick={() => handleRegister(evt.id)}
                             >
-                              {isFull ? 'Sold Out' : 'Register Now'}
+                              {isDeadlinePassed ? 'Deadline Passed' : isFull ? 'Sold Out' : 'Register Now'}
                             </button>
                           ) : (
                             <button className="btn btn-secondary" style={{ width: '100%' }} disabled>
@@ -452,14 +520,17 @@ export function App() {
                           </span>
                         </td>
                         <td>
-                          {reg.status === 'CONFIRMED' && (
-                            <button
-                              className="btn btn-danger btn-sm"
-                              onClick={() => handleCancelRegistration(reg.id)}
-                            >
-                              Cancel Booking
-                            </button>
-                          )}
+                          {(reg.status === 'ACTIVE' || reg.status === 'CONFIRMED') &&
+                            Date.now() < new Date(reg.event.startAt).getTime() &&
+                            (!reg.event.registrationDeadline ||
+                              Date.now() <= new Date(reg.event.registrationDeadline).getTime()) && (
+                              <button
+                                className="btn btn-danger btn-sm"
+                                onClick={() => handleCancelRegistration(reg.id)}
+                              >
+                                Cancel Registration
+                              </button>
+                            )}
                         </td>
                       </tr>
                     ))}
@@ -569,12 +640,12 @@ export function App() {
                             >
                               Roster
                             </button>
-                            {evt.status !== 'CANCELLED' && (
+                            {evt.status === 'PUBLISHED' && (
                               <button
                                 className="btn btn-danger btn-sm"
-                                onClick={() => handleCancelEvent(evt.id)}
+                                onClick={() => handleCloseEvent(evt.id)}
                               >
-                                Cancel
+                                Close
                               </button>
                             )}
                           </div>
@@ -699,6 +770,15 @@ export function App() {
                     onChange={(e) => setNewEventEndAt(e.target.value)}
                   />
                 </div>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Registration Deadline (optional)</label>
+                <input
+                  type="datetime-local"
+                  className="form-input"
+                  value={newEventDeadline}
+                  onChange={(e) => setNewEventDeadline(e.target.value)}
+                />
               </div>
               <div className="form-group">
                 <label className="form-label">Initial Capacity</label>

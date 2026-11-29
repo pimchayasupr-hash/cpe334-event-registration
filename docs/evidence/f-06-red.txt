@@ -1,0 +1,119 @@
+# Command: cd server && npx vitest run tests/f06-deadline.test.ts
+# Phase: RED (before implementation)
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/pimchayasuprateravarnit/.gemini/antigravity/brain/2142eda8-78c4-4949-a95e-7c1231b17241/scratch/d2-wt/server
+
+ × tests/f06-deadline.test.ts > F-06: Event Registration Deadline Enforcement > TEST-F06-01: accepts optional/valid registrationDeadline <= startAt and rejects > startAt or invalid date with 400
+   → expected undefined to be '2026-12-01T01:59:39.330Z' // Object.is equality
+ × tests/f06-deadline.test.ts > F-06: Event Registration Deadline Enforcement > TEST-F06-02: rejects publishing DRAFT event when registrationDeadline <= now even if startAt > now
+   → expected 200 to be 400 // Object.is equality
+ × tests/f06-deadline.test.ts > F-06: Event Registration Deadline Enforcement > TEST-F06-03: rejects registration with 409 Conflict after registrationDeadline passes 514ms
+   → expected 201 to be 409 // Object.is equality
+ × tests/f06-deadline.test.ts > F-06: Event Registration Deadline Enforcement > TEST-F06-04: rejects cancellation with 409 Conflict after registrationDeadline passes 651ms
+   → expected 404 to be 409 // Object.is equality
+ × tests/f06-deadline.test.ts > F-06: Event Registration Deadline Enforcement > TEST-F06-05: allows registration and cancellation before registrationDeadline passes
+   → expected 404 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/f06-deadline.test.ts > F-06: Event Registration Deadline Enforcement > TEST-F06-01: accepts optional/valid registrationDeadline <= startAt and rejects > startAt or invalid date with 400
+AssertionError: expected undefined to be '2026-12-01T01:59:39.330Z' // Object.is equality
+
+- Expected: 
+"2026-12-01T01:59:39.330Z"
+
++ Received: 
+undefined
+
+ ❯ tests/f06-deadline.test.ts:62:50
+     60|       });
+     61|     expect(resA.status).toBe(201);
+     62|     expect(resA.body.event.registrationDeadline).toBe(beforeStart);
+       |                                                  ^
+     63| 
+     64|     // (b) valid deadline === startAt
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/f06-deadline.test.ts > F-06: Event Registration Deadline Enforcement > TEST-F06-02: rejects publishing DRAFT event when registrationDeadline <= now even if startAt > now
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ tests/f06-deadline.test.ts:154:27
+    152|       .post(`/api/events/${createRes.body.event.id}/publish`)
+    153|       .set('Cookie', [`sid=${organizerSid}`]);
+    154|     expect(pubRes.status).toBe(400);
+       |                           ^
+    155| 
+    156|     const dbEvent = await prisma.event.findUnique({ where: { id: creat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/f06-deadline.test.ts > F-06: Event Registration Deadline Enforcement > TEST-F06-03: rejects registration with 409 Conflict after registrationDeadline passes
+AssertionError: expected 201 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 201
+
+ ❯ tests/f06-deadline.test.ts:191:27
+    189|       .post(`/api/events/${eventId}/registrations`)
+    190|       .set('Cookie', [`sid=${participantSid}`]);
+    191|     expect(regRes.status).toBe(409);
+       |                           ^
+    192| 
+    193|     const count = await prisma.registration.count({ where: { eventId }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/f06-deadline.test.ts > F-06: Event Registration Deadline Enforcement > TEST-F06-04: rejects cancellation with 409 Conflict after registrationDeadline passes
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/f06-deadline.test.ts:231:30
+    229|       .post(`/api/registrations/${regId}/cancel`)
+    230|       .set('Cookie', [`sid=${participantSid}`]);
+    231|     expect(cancelRes.status).toBe(409);
+       |                              ^
+    232| 
+    233|     const dbReg = await prisma.registration.findUnique({ where: { id: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/f06-deadline.test.ts > F-06: Event Registration Deadline Enforcement > TEST-F06-05: allows registration and cancellation before registrationDeadline passes
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f06-deadline.test.ts:268:30
+    266|       .post(`/api/registrations/${regRes.body.registration.id}/cancel`)
+    267|       .set('Cookie', [`sid=${participantSid}`]);
+    268|     expect(cancelRes.status).toBe(200);
+       |                              ^
+    269|     expect(cancelRes.body.registration.status).toBe('CANCELLED');
+    270|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  09:59:38
+   Duration  1.87s (transform 45ms, setup 0ms, collect 208ms, tests 1.53s, environment 0ms, prepare 48ms)
+
