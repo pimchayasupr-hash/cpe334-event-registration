@@ -69,7 +69,6 @@ eventsRouter.get('/', requireAuth, async (req: AuthenticatedRequest, res: Respon
         })
       : [];
 
-  const formattedEvents = events.map((e) => {
   const now = Date.now();
   let formattedEvents = events.map((e) => {
     const activeCount = e._count.registrations;
