@@ -55,6 +55,7 @@ export const api = {
     endAt: string;
     capacity: number;
     category?: string;
+    registrationDeadline?: string | null;
   }): Promise<EventItem> {
     const payload = {
       ...eventData,
@@ -133,9 +134,9 @@ export const api = {
     return Array.isArray(res) ? res : res.registrations || [];
   },
 
-  async cancelRegistration(registrationId: string): Promise<{ message: string }> {
-    return fetchJSON<{ message: string }>(`/registrations/${registrationId}`, {
-      method: 'DELETE',
+  async cancelRegistration(registrationId: string): Promise<{ registration: RegistrationItem }> {
+    return fetchJSON<{ registration: RegistrationItem }>(`/registrations/${registrationId}/cancel`, {
+      method: 'POST',
     });
   },
 };

@@ -26,6 +26,7 @@ export function App() {
   const [newEventLocation, setNewEventLocation] = useState('');
   const [newEventStartAt, setNewEventStartAt] = useState('');
   const [newEventEndAt, setNewEventEndAt] = useState('');
+  const [newEventDeadline, setNewEventDeadline] = useState('');
   const [newEventCapacity, setNewEventCapacity] = useState<number>(30);
 
   const [showRosterModal, setShowRosterModal] = useState<boolean>(false);
@@ -170,6 +171,7 @@ export function App() {
         startAt: new Date(newEventStartAt).toISOString(),
         endAt: new Date(newEventEndAt).toISOString(),
         capacity: Number(newEventCapacity),
+        registrationDeadline: newEventDeadline ? new Date(newEventDeadline).toISOString() : null,
       });
       setSuccessMsg('Event created as DRAFT!');
       setShowCreateModal(false);
@@ -178,6 +180,7 @@ export function App() {
       setNewEventLocation('');
       setNewEventStartAt('');
       setNewEventEndAt('');
+      setNewEventDeadline('');
       await refreshEvents();
     } catch (err: any) {
       setErrorMsg(err.message);
@@ -347,9 +350,12 @@ export function App() {
                 {events
                   .filter((e) => e.status === 'PUBLISHED' || currentUser?.role === 'ORGANIZER')
                   .map((evt) => {
-                    const activeCount = evt.activeRegistrations ?? evt._count?.registrations ?? 0;
-                    const seatsLeft = Math.max(0, evt.capacity - activeCount);
+                    const activeCount = evt.activeRegistrationsCount ?? evt.activeRegistrations ?? evt._count?.registrations ?? 0;
+                    const seatsLeft = evt.remainingSeats ?? Math.max(0, evt.capacity - activeCount);
                     const isFull = seatsLeft === 0;
+                    const isDeadlinePassed = Boolean(
+                      evt.registrationDeadline && Date.now() > new Date(evt.registrationDeadline).getTime()
+                    );
                     const fillPercent = Math.min(100, Math.round((activeCount / evt.capacity) * 100));
 
                     return (
@@ -370,6 +376,12 @@ export function App() {
                             <span>📅 Date:</span>
                             <span>{new Date(evt.startAt).toLocaleString()}</span>
                           </div>
+                          {evt.registrationDeadline && (
+                            <div className="card-meta-row">
+                              <span>⏳ Deadline:</span>
+                              <span>{new Date(evt.registrationDeadline).toLocaleString()}</span>
+                            </div>
+                          )}
                           <div className="card-meta-row">
                             <span>🎟️ Seats:</span>
                             <span>
@@ -393,10 +405,10 @@ export function App() {
                             <button
                               className="btn btn-primary"
                               style={{ width: '100%' }}
-                              disabled={isFull}
+                              disabled={isFull || isDeadlinePassed}
                               onClick={() => handleRegister(evt.id)}
                             >
-                              {isFull ? 'Sold Out' : 'Register Now'}
+                              {isDeadlinePassed ? 'Deadline Passed' : isFull ? 'Sold Out' : 'Register Now'}
                             </button>
                           ) : (
                             <button className="btn btn-secondary" style={{ width: '100%' }} disabled>
@@ -452,14 +464,17 @@ export function App() {
                           </span>
                         </td>
                         <td>
-                          {reg.status === 'CONFIRMED' && (
-                            <button
-                              className="btn btn-danger btn-sm"
-                              onClick={() => handleCancelRegistration(reg.id)}
-                            >
-                              Cancel Booking
-                            </button>
-                          )}
+                          {(reg.status === 'ACTIVE' || reg.status === 'CONFIRMED') &&
+                            Date.now() < new Date(reg.event.startAt).getTime() &&
+                            (!reg.event.registrationDeadline ||
+                              Date.now() <= new Date(reg.event.registrationDeadline).getTime()) && (
+                              <button
+                                className="btn btn-danger btn-sm"
+                                onClick={() => handleCancelRegistration(reg.id)}
+                              >
+                                Cancel Registration
+                              </button>
+                            )}
                         </td>
                       </tr>
                     ))}
@@ -699,6 +714,15 @@ export function App() {
                     onChange={(e) => setNewEventEndAt(e.target.value)}
                   />
                 </div>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Registration Deadline (optional)</label>
+                <input
+                  type="datetime-local"
+                  className="form-input"
+                  value={newEventDeadline}
+                  onChange={(e) => setNewEventDeadline(e.target.value)}
+                />
               </div>
               <div className="form-group">
                 <label className="form-label">Initial Capacity</label>

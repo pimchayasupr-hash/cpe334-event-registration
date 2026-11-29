@@ -1,0 +1,140 @@
+# Command: cd server && npx vitest run tests/f05-cancellation.test.ts
+# Phase: RED (before implementation)
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/pimchayasuprateravarnit/.gemini/antigravity/brain/2142eda8-78c4-4949-a95e-7c1231b17241/scratch/d2-wt/server
+
+ × tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-01: cancels ACTIVE registration, restores remainingSeats, updates roster and /registrations/me
+   → expected 404 to be 200 // Object.is equality
+ × tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-02: rejects double cancellation with 409 Conflict without double-restoring seats
+   → expected 404 to be 200 // Object.is equality
+ × tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-03: rejects cancellation after event startAt with 409 Conflict
+   → expected 404 to be 409 // Object.is equality
+ × tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-04: allows re-registration after cancellation (AD-05) while blocking duplicate ACTIVE (BR-05)
+   → expected 404 to be 200 // Object.is equality
+ × tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-05: serializes concurrent registrations for seat released by cancellation
+   → expected 404 to be 200 // Object.is equality
+ × tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-06: blocks non-owner PARTICIPANT (403), ORGANIZER (403), and unauthenticated (401)
+   → expected 404 to be 403 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-01: cancels ACTIVE registration, restores remainingSeats, updates roster and /registrations/me
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f05-cancellation.test.ts:86:30
+     84|       .post(`/api/registrations/${regId}/cancel`)
+     85|       .set('Cookie', [`sid=${participantASid}`]);
+     86|     expect(cancelRes.status).toBe(200);
+       |                              ^
+     87|     expect(cancelRes.body.registration.status).toBe('CANCELLED');
+     88|     expect(cancelRes.body.registration.cancelledAt).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-02: rejects double cancellation with 409 Conflict without double-restoring seats
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f05-cancellation.test.ts:121:26
+    119|       .post(`/api/registrations/${regId}/cancel`)
+    120|       .set('Cookie', [`sid=${participantASid}`]);
+    121|     expect(first.status).toBe(200);
+       |                          ^
+    122| 
+    123|     const second = await request(app)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-03: rejects cancellation after event startAt with 409 Conflict
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/f05-cancellation.test.ts:155:30
+    153|       .post(`/api/registrations/${reg.id}/cancel`)
+    154|       .set('Cookie', [`sid=${participantASid}`]);
+    155|     expect(cancelRes.status).toBe(409);
+       |                              ^
+    156| 
+    157|     const dbReg = await prisma.registration.findUnique({ where: { id: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-04: allows re-registration after cancellation (AD-05) while blocking duplicate ACTIVE (BR-05)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f05-cancellation.test.ts:170:27
+    168|       .post(`/api/registrations/${reg1.body.registration.id}/cancel`)
+    169|       .set('Cookie', [`sid=${participantASid}`]);
+    170|     expect(cancel.status).toBe(200);
+       |                           ^
+    171| 
+    172|     const rereg = await request(app)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-05: serializes concurrent registrations for seat released by cancellation
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f05-cancellation.test.ts:207:28
+    205|       .post(`/api/registrations/${regA.body.registration.id}/cancel`)
+    206|       .set('Cookie', [`sid=${participantASid}`]);
+    207|     expect(cancelA.status).toBe(200);
+       |                            ^
+    208| 
+    209|     const passwordHash = await bcrypt.hash('Password123!', 10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/f05-cancellation.test.ts > F-05: Participant Registration Cancellation and Seat Release > TEST-F05-06: blocks non-owner PARTICIPANT (403), ORGANIZER (403), and unauthenticated (401)
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/f05-cancellation.test.ts:243:25
+    241|       .post(`/api/registrations/${regId}/cancel`)
+    242|       .set('Cookie', [`sid=${participantBSid}`]);
+    243|     expect(resB.status).toBe(403);
+       |                         ^
+    244| 
+    245|     const resOrg = await request(app)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  09:59:41
+   Duration  745ms (transform 35ms, setup 0ms, collect 95ms, tests 542ms, environment 0ms, prepare 30ms)
+
