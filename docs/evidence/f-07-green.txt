@@ -1,0 +1,59 @@
+# Command: cd server && npm run build && npm test && cd ../client && npm run build && npm test
+# Phase: GREEN (after F-07 implementation & additive migration 20261129010000_f07_event_closed)
+# Timestamp: 2026-11-29T11:30:25+07:00
+
+> cpe334-event-registration-server@1.0.0 build
+> tsc
+
+
+> cpe334-event-registration-server@1.0.0 test
+> vitest run --no-file-parallelism
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/pimchayasuprateravarnit/.gemini/antigravity/brain/2142eda8-78c4-4949-a95e-7c1231b17241/scratch/f07-wt/server
+
+ ✓ tests/f07-event-edit-close-filter.test.ts (5 tests) 525ms
+ ✓ tests/events.test.ts (6 tests) 475ms
+ ✓ tests/f06-deadline.test.ts (5 tests) 1465ms
+   ✓ F-06: Event Registration Deadline Enforcement > TEST-F06-03: rejects registration with 409 Conflict after registrationDeadline passes 492ms
+   ✓ F-06: Event Registration Deadline Enforcement > TEST-F06-04: rejects cancellation with 409 Conflict after registrationDeadline passes 689ms
+ ✓ tests/f05-cancellation.test.ts (6 tests) 619ms
+ ✓ tests/registrations.test.ts (6 tests) 516ms
+ ✓ tests/auth.test.ts (7 tests) 793ms
+ ✓ tests/roster-and-health.test.ts (5 tests) 386ms
+ ✓ tests/seed-config.test.ts (9 tests) 1ms
+
+ Test Files  8 passed (8)
+      Tests  49 passed (49)
+   Start at  11:30:27
+   Duration  5.15s (transform 77ms, setup 0ms, collect 240ms, tests 4.78s, environment 0ms, prepare 44ms)
+
+
+> cpe334-event-registration-client@1.0.0 build
+> tsc && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.62 kB │ gzip:  0.42 kB
+dist/assets/index-R3GSpWex.css    6.64 kB │ gzip:  1.98 kB
+dist/assets/index-zRg1EWsw.js   162.91 kB │ gzip: 50.74 kB
+✓ built in 271ms
+
+> cpe334-event-registration-client@1.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /Users/pimchayasuprateravarnit/.gemini/antigravity/brain/2142eda8-78c4-4949-a95e-7c1231b17241/scratch/f07-wt/client
+
+ ✓ src/demoLogin.test.ts (3 tests) 1ms
+ ✓ src/App.test.tsx (4 tests) 4ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  11:30:33
+   Duration  212ms (transform 32ms, setup 0ms, collect 40ms, tests 5ms, environment 0ms, prepare 107ms)
+
