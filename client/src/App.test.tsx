@@ -73,4 +73,43 @@ describe('Frontend Client Unit Tests', () => {
       expect.objectContaining({ method: 'POST' })
     );
   });
+
+  it('TEST-F08-F09-UI: supports recordAttendance (PATCH) and getEventSummary (GET)', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        registration: {
+          id: 'reg-1',
+          attendanceStatus: 'PRESENT',
+          checkedInAt: '2026-11-30T10:00:00.000Z',
+          checkedInBy: 'org-1',
+        },
+        summary: {
+          eventId: 'evt-1',
+          title: 'Workshop',
+          status: 'PUBLISHED',
+          capacity: 10,
+          remainingSeats: 7,
+          activeRegistrationsCount: 3,
+          cancelledRegistrationsCount: 1,
+          presentCount: 2,
+          absentCount: 1,
+          unmarkedCount: 0,
+          attendanceRate: 66.67,
+        },
+      }),
+    });
+    vi.stubGlobal('fetch', mockFetch);
+
+    const reg = await api.recordAttendance('evt-1', 'reg-1', 'PRESENT');
+    expect(reg.attendanceStatus).toBe('PRESENT');
+    expect(mockFetch).toHaveBeenCalledWith(
+      '/api/events/evt-1/registrations/reg-1/attendance',
+      expect.objectContaining({ method: 'PATCH' })
+    );
+
+    const summary = await api.getEventSummary('evt-1');
+    expect(summary.attendanceRate).toBe(66.67);
+    expect(mockFetch).toHaveBeenCalledWith('/api/events/evt-1/summary', expect.anything());
+  });
 });

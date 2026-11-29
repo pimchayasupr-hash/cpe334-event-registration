@@ -1,4 +1,4 @@
-import { User, EventItem, RegistrationItem, RosterResponse } from './types';
+import { User, EventItem, RegistrationItem, RosterResponse, AttendanceStatus, EventSummary } from './types';
 
 const API_BASE = '/api';
 
@@ -125,12 +125,20 @@ export const api = {
     return this.closeEvent(eventId);
   },
 
-  // Roster (F-04)
+  // Roster (F-04, F-08)
   async getEventRoster(eventId: string): Promise<RosterResponse> {
-    // Aligns with Contract F-04: GET /api/events/:id/registrations
+    // Aligns with Contract F-04 & F-08: GET /api/events/:id/registrations
     const data = await fetchJSON<{
       event: { id: string; title: string; capacity: number; activeRegistrationsCount: number };
-      registrations: Array<{ id: string; status: string; createdAt: string; participant: { id: string; name: string; email: string } }>;
+      registrations: Array<{
+        id: string;
+        status: string;
+        attendanceStatus?: AttendanceStatus;
+        checkedInAt?: string | null;
+        checkedInBy?: string | null;
+        createdAt: string;
+        participant: { id: string; name: string; email: string };
+      }>;
     }>(`/events/${eventId}/registrations`);
 
     const capacity = data.event?.capacity || 0;
@@ -147,10 +155,32 @@ export const api = {
         id: r.id,
         userId: r.participant.id,
         status: (r.status as any) || 'CONFIRMED',
+        attendanceStatus: r.attendanceStatus || 'UNMARKED',
+        checkedInAt: r.checkedInAt || null,
+        checkedInBy: r.checkedInBy || null,
         createdAt: r.createdAt,
         user: r.participant,
       })),
     };
+  },
+
+  async recordAttendance(
+    eventId: string,
+    registrationId: string,
+    attendanceStatus: 'PRESENT' | 'ABSENT'
+  ): Promise<{ id: string; attendanceStatus: AttendanceStatus; checkedInAt: string; checkedInBy: string }> {
+    const res = await fetchJSON<{
+      registration: { id: string; attendanceStatus: AttendanceStatus; checkedInAt: string; checkedInBy: string };
+    }>(`/events/${eventId}/registrations/${registrationId}/attendance`, {
+      method: 'PATCH',
+      body: JSON.stringify({ attendanceStatus }),
+    });
+    return res.registration;
+  },
+
+  async getEventSummary(eventId: string): Promise<EventSummary> {
+    const res = await fetchJSON<{ summary: EventSummary }>(`/events/${eventId}/summary`);
+    return res.summary;
   },
 
   // Registrations (F-03)

@@ -42,6 +42,7 @@ export interface EventItem {
 }
 
 export type RegistrationStatus = 'ACTIVE' | 'CONFIRMED' | 'CANCELLED';
+export type AttendanceStatus = 'UNMARKED' | 'PRESENT' | 'ABSENT';
 
 export interface RegistrationItem {
   id: string;
@@ -57,12 +58,29 @@ export interface RosterAttendee {
   id: string;
   userId: string;
   status: RegistrationStatus;
+  attendanceStatus?: AttendanceStatus;
+  checkedInAt?: string | null;
+  checkedInBy?: string | null;
   createdAt: string;
   user: {
     id: string;
     name: string;
     email: string;
   };
+}
+
+export interface EventSummary {
+  eventId: string;
+  title: string;
+  status: EventStatus;
+  capacity: number;
+  remainingSeats: number;
+  activeRegistrationsCount: number;
+  cancelledRegistrationsCount: number;
+  presentCount: number;
+  absentCount: number;
+  unmarkedCount: number;
+  attendanceRate: number;
 }
 
 export interface RosterResponse {
