@@ -1,9 +1,10 @@
-# Software Requirements Specification (SRS) — Sprint 1 Baseline & Lab 7 CR (`BR-05 v2.0`)
+# Software Requirements Specification (SRS) — Deliverable 2 Current Baseline & Lab 7 CR (`BR-05 v2.0`)
 
 - **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)
 - **Theme:** Theme 3 — Event Registration and Attendance System
 - **Chosen Context:** Faculty and University Academic Workshops & Seminars
 - **Repository:** `https://github.com/pimchayasupr-hash/cpe334-event-registration`
+- **Baseline Commit (`staging`):** `9a4f282` (PR #47 Lab 7 merged; Sprint 2 `F-05`–`F-07` complete + `BR-05 v2.0`)
 - **Document Version:** `v2.0` (Lab 7 CR: `BR-05 v2.0` — Schedule-Overlap Prevention; supersedes `v1.0` Sprint 1 Baseline)
 - **Team Members:**
   1. Pimchaya Suprateravarnit (`67070505223`, GitHub: `pimchayasupr-hash`)
@@ -52,15 +53,15 @@ The **Faculty Event Registration and Attendance System** provides an end-to-end 
 
 ---
 
-## 4. Planned Later-Sprint Functional Requirements (`FR-07` to `FR-11`)
+## 4. Sprint 2 & Sprint 3 Functional Requirements (`FR-07` to `FR-11`)
 
-| ID | One-Line Requirement Summary | Actor(s) | Allocated Sprint |
-|---|---|---|---|
-| **FR-07** | **Registration Cancellation:** Allow a `PARTICIPANT` to cancel their own `ACTIVE` registration (`CANCELLED`) before the event starts, releasing the seat back to available capacity. | `PARTICIPANT` | Sprint 2 |
-| **FR-08** | **Registration Deadline Enforcement:** Allow an `ORGANIZER` to set a `registrationDeadline` on an event and reject new registrations or cancellations submitted after that deadline. | `ORGANIZER`, `PARTICIPANT` | Sprint 2 |
-| **FR-09** | **Event Details Editing, Closing, and Filtering:** Allow an `ORGANIZER` to edit event details or close registration, and allow users to search/filter published events by category (`WORKSHOP`, `SEMINAR`) and availability. | `ORGANIZER`, `PARTICIPANT` | Sprint 2 |
-| **FR-10** | **Participant Check-In and Attendance Recording:** Allow an `ORGANIZER` to record attendance (`PRESENT` / `ABSENT`) for `ACTIVE` registrants of their own event during or after the session. | `ORGANIZER` | Sprint 3 |
-| **FR-11** | **Event Attendance Summary Report:** Provide an `ORGANIZER` with an aggregate summary for each owned event showing total capacity, active registrations, cancellations, checked-in count, and attendance rate. | `ORGANIZER` | Sprint 3 |
+| ID | One-Line Requirement Summary | Actor(s) | Allocated Sprint | Current Status (`staging` `6eecb57`) |
+|---|---|---|---|---|
+| **FR-07** | **Registration Cancellation:** Allow a `PARTICIPANT` to cancel their own `ACTIVE` registration (`POST /api/registrations/:id/cancel` -> `CANCELLED`) before the event starts (and before `registrationDeadline` if configured), releasing the seat back to available capacity and allowing re-registration (`AD-05`). | `PARTICIPANT` | Sprint 2 (`F-05`) | **Implemented & Tested** (`ae56db0`, PR #45) |
+| **FR-08** | **Registration Deadline Enforcement:** Allow an `ORGANIZER` to set an optional `registrationDeadline` (`<= startAt`) on an event and reject new registrations or cancellations submitted after that deadline (`409 Conflict`). | `ORGANIZER`, `PARTICIPANT` | Sprint 2 (`F-06`) | **Implemented & Tested** (`ae56db0`, PR #45) |
+| **FR-09** | **Event Details Editing, Closing, and Filtering:** Allow an `ORGANIZER` to edit event details (`PATCH /api/events/:id`) or close registration (`POST /api/events/:id/close` -> `CLOSED`), and allow users to search/filter published events by category (`WORKSHOP`, `SEMINAR`), keyword, and availability. | `ORGANIZER`, `PARTICIPANT` | Sprint 2 (`F-07`) | **Implemented & Tested** (`6eecb57`, PR #51) |
+| **FR-10** | **Participant Check-In and Attendance Recording:** Allow an `ORGANIZER` to record attendance (`PRESENT` / `ABSENT`) for `ACTIVE` registrants of their own owned `PUBLISHED`/`CLOSED` event (`PATCH /api/events/:id/registrations/:regId/attendance`). | `ORGANIZER` | Sprint 3 (`F-08`) | **Contract Only** (`f-08-attendance-checkin.md`, PR #43; not yet implemented) |
+| **FR-11** | **Event Attendance Summary Report:** Provide an `ORGANIZER` with an aggregate summary (`GET /api/events/:id/summary`) for each owned event showing capacity, active/cancelled counts, `PRESENT`/`ABSENT`/`UNMARKED` counts, and `attendanceRate` (`presentCount / activeRegistrationsCount`). | `ORGANIZER` | Sprint 3 (`F-09`) | **Contract Only** (`f-09-attendance-summary.md`, PR #43; not yet implemented) |
 
 ---
 
@@ -98,7 +99,7 @@ The **Faculty Event Registration and Attendance System** provides an end-to-end 
 | **AD-02** | What are the minimum and maximum allowed capacities for an event? | Event `capacity` must be an integer from **`1` to `500`** (`1 <= capacity <= 500`), matching faculty lab and seminar room sizes and providing clear boundary test values (`0`, `1`, `500`, `501`). | `FR-02`, `BR-01` |
 | **AD-03** | Does an event require dates, and when can it be published? | Every event requires `startAt`, `endAt` (`endAt > startAt`), and `location`. Events are always created as `DRAFT` first (`POST /api/events`) and published via a separate action (`POST /api/events/:id/publish`). At publication time, `startAt` must be in the future (`startAt > now`). | `FR-02`, `BR-02`, `BR-03` |
 | **AD-04** | Can an organizer change an event's capacity after creation or publication? | Yes, an organizer may update the capacity of their own event (`1 <= newCapacity <= 500`), provided `newCapacity` is never less than the current number of `ACTIVE` registrations (`newCapacity >= activeRegistrationsCount`). | `FR-02`, `BR-01`, `BR-07` |
-| **AD-05** | How is duplicate registration prevented now vs. when cancellation is added in Sprint 2? | **Assumption:** Sprint 1 does not include registration cancellation (`FR-07` is in Sprint 2), so every registration created in Sprint 1 remains `ACTIVE` and a composite unique constraint on `(eventId, userId)` suffices in Sprint 1. In Sprint 2, when `CANCELLED` status is introduced, the schema will be migrated to a partial unique index enforcing uniqueness only where `status = 'ACTIVE'` (allowing re-registration after cancellation), and this evolution will be recorded as an approved contract change. | `FR-04`, `FR-07`, `BR-05` |
+| **AD-05** | How is duplicate registration prevented now vs. when cancellation is added in Sprint 2? | **Implemented in Sprint 2 (`ae56db0`):** Sprint 1 used `@@unique([eventId, userId])`. In Sprint 2 (`F-05`, migration `20261129000000_f05_f06_deadline_cancel`), `RegistrationStatus.CANCELLED` was added and the constraint was migrated in SQL to partial unique index `Registration_eventId_userId_active_key ON "Registration"("eventId", "userId") WHERE status = 'ACTIVE'`, allowing re-registration after cancellation while preserving `BR-05`. | `FR-04`, `FR-07`, `BR-05` |
 | **AD-06** | How are user sessions and test credentials managed safely in a public repository? | Sessions use an `httpOnly` cookie storing a random session ID persisted in PostgreSQL with an **8-hour expiry**, deleted on logout. Seed accounts read passwords exclusively from environment variables (`SEED_ORGANIZER_PASSWORD`, `SEED_PARTICIPANT_PASSWORD`) in `.env` (gitignored). | `FR-01`, `NFR-01`, `NFR-02` |
 
 ---
