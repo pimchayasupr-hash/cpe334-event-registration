@@ -71,6 +71,7 @@ eventsRouter.get('/', requireAuth, async (req: AuthenticatedRequest, res: Respon
       location: e.location,
       startAt: e.startAt.toISOString(),
       endAt: e.endAt.toISOString(),
+      registrationDeadline: e.registrationDeadline ? e.registrationDeadline.toISOString() : null,
       capacity: e.capacity,
       status: e.status,
       activeRegistrationsCount: activeCount,
@@ -106,6 +107,7 @@ eventsRouter.get('/organizer/events', requireAuth, requireRole(Role.ORGANIZER), 
       location: e.location,
       startAt: e.startAt.toISOString(),
       endAt: e.endAt.toISOString(),
+      registrationDeadline: e.registrationDeadline ? e.registrationDeadline.toISOString() : null,
       capacity: e.capacity,
       status: e.status,
       activeRegistrationsCount: activeCount,
@@ -118,7 +120,7 @@ eventsRouter.get('/organizer/events', requireAuth, requireRole(Role.ORGANIZER), 
 
 // POST /api/events - Create new DRAFT event (ORGANIZER only)
 eventsRouter.post('/', requireAuth, requireRole(Role.ORGANIZER), async (req: AuthenticatedRequest, res: Response) => {
-  const { title, description, category, location, startAt, endAt, capacity } = req.body || {};
+  const { title, description, category, location, startAt, endAt, capacity, registrationDeadline } = req.body || {};
 
   if (!title || !description || !category || !location || !startAt || !endAt || capacity === undefined) {
     return res.status(400).json({ error: 'All fields are required' });
@@ -142,6 +144,18 @@ eventsRouter.post('/', requireAuth, requireRole(Role.ORGANIZER), async (req: Aut
     return res.status(400).json({ error: 'Invalid dates: endAt must be later than startAt' });
   }
 
+  // Optional registrationDeadline validation (F-06): must be valid and <= startAt
+  let parsedDeadline: Date | null = null;
+  if (registrationDeadline !== undefined && registrationDeadline !== null && registrationDeadline !== '') {
+    parsedDeadline = new Date(registrationDeadline);
+    if (isNaN(parsedDeadline.getTime())) {
+      return res.status(400).json({ error: 'Invalid registrationDeadline date' });
+    }
+    if (parsedDeadline.getTime() > parsedStart.getTime()) {
+      return res.status(400).json({ error: 'registrationDeadline must be on or before startAt' });
+    }
+  }
+
   const newEvent = await prisma.event.create({
     data: {
       title: title.trim(),
@@ -150,6 +164,7 @@ eventsRouter.post('/', requireAuth, requireRole(Role.ORGANIZER), async (req: Aut
       location: location.trim(),
       startAt: parsedStart,
       endAt: parsedEnd,
+      registrationDeadline: parsedDeadline,
       capacity: parsedCapacity,
       status: EventStatus.DRAFT,
       organizerId: req.user!.id,
@@ -165,6 +180,7 @@ eventsRouter.post('/', requireAuth, requireRole(Role.ORGANIZER), async (req: Aut
       location: newEvent.location,
       startAt: newEvent.startAt.toISOString(),
       endAt: newEvent.endAt.toISOString(),
+      registrationDeadline: newEvent.registrationDeadline ? newEvent.registrationDeadline.toISOString() : null,
       capacity: newEvent.capacity,
       status: newEvent.status,
       organizerId: newEvent.organizerId,
@@ -208,6 +224,7 @@ eventsRouter.get('/:id', requireAuth, async (req: AuthenticatedRequest, res: Res
       location: event.location,
       startAt: event.startAt.toISOString(),
       endAt: event.endAt.toISOString(),
+      registrationDeadline: event.registrationDeadline ? event.registrationDeadline.toISOString() : null,
       capacity: event.capacity,
       status: event.status,
       activeRegistrationsCount: activeCount,
@@ -238,6 +255,11 @@ const publishHandler = async (req: AuthenticatedRequest, res: Response) => {
     return res.status(400).json({ error: 'Cannot publish event: startAt must be in the future' });
   }
 
+  // F-06: if registrationDeadline is set, it must also be in the future at publish time
+  if (event.registrationDeadline && event.registrationDeadline.getTime() <= Date.now()) {
+    return res.status(400).json({ error: 'Cannot publish event: registrationDeadline must be in the future' });
+  }
+
   const updated = await prisma.event.update({
     where: { id },
     data: { status: EventStatus.PUBLISHED },
@@ -248,6 +270,7 @@ const publishHandler = async (req: AuthenticatedRequest, res: Response) => {
       id: updated.id,
       status: updated.status,
       title: updated.title,
+      registrationDeadline: updated.registrationDeadline ? updated.registrationDeadline.toISOString() : null,
     },
   });
 };

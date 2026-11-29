@@ -23,6 +23,7 @@ export interface EventItem {
   location: string;
   startAt: string;
   endAt: string;
+  registrationDeadline?: string | null;
   capacity: number;
   status: EventStatus;
   organizerId: string;
@@ -32,6 +33,7 @@ export interface EventItem {
     email: string;
   };
   activeRegistrations?: number;
+  activeRegistrationsCount?: number;
   remainingSeats?: number;
   scheduleConflict?: ScheduleConflict | null;
   _count?: {
@@ -39,7 +41,7 @@ export interface EventItem {
   };
 }
 
-export type RegistrationStatus = 'CONFIRMED' | 'CANCELLED';
+export type RegistrationStatus = 'ACTIVE' | 'CONFIRMED' | 'CANCELLED';
 
 export interface RegistrationItem {
   id: string;
@@ -47,6 +49,7 @@ export interface RegistrationItem {
   userId: string;
   status: RegistrationStatus;
   createdAt: string;
+  cancelledAt?: string | null;
   event: EventItem;
 }
 
