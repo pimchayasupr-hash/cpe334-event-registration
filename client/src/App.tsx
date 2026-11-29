@@ -28,6 +28,9 @@ export function App() {
   const [newEventEndAt, setNewEventEndAt] = useState('');
   const [newEventDeadline, setNewEventDeadline] = useState('');
   const [newEventCapacity, setNewEventCapacity] = useState<number>(30);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('');
+  const [availableOnlyFilter, setAvailableOnlyFilter] = useState(false);
 
   const [showRosterModal, setShowRosterModal] = useState<boolean>(false);
   const [rosterData, setRosterData] = useState<RosterResponse | null>(null);
@@ -53,9 +56,18 @@ export function App() {
     }
   };
 
-  const refreshEvents = async () => {
+  const refreshEvents = async (overrideFilters?: {
+    category?: string;
+    q?: string;
+    availableOnly?: boolean;
+  }) => {
     try {
-      const data = await api.getEvents();
+      const f = overrideFilters || {
+        category: categoryFilter || undefined,
+        q: searchQuery.trim() || undefined,
+        availableOnly: availableOnlyFilter || undefined,
+      };
+      const data = await api.getEvents(f);
       setEvents(data);
     } catch (err: any) {
       console.error('Failed to load events:', err);
@@ -210,12 +222,12 @@ export function App() {
     }
   };
 
-  const handleCancelEvent = async (eventId: string) => {
-    if (!window.confirm('Are you sure you want to CANCEL this event?')) return;
+  const handleCloseEvent = async (eventId: string) => {
+    if (!window.confirm('Are you sure you want to close registration for this event?')) return;
     setErrorMsg(null);
     try {
-      await api.cancelEvent(eventId);
-      setSuccessMsg('Event has been cancelled.');
+      await api.closeEvent(eventId);
+      setSuccessMsg('Event registration closed.');
       await refreshEvents();
     } catch (err: any) {
       setErrorMsg(err.message);
@@ -339,6 +351,41 @@ export function App() {
               </div>
             </div>
 
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1.25rem', alignItems: 'center' }}>
+              <input
+                type="text"
+                className="form-input"
+                style={{ maxWidth: '260px' }}
+                placeholder="Search title, location..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              <select
+                className="form-input"
+                style={{ maxWidth: '180px' }}
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+              >
+                <option value="">All Categories</option>
+                <option value="WORKSHOP">WORKSHOP</option>
+                <option value="SEMINAR">SEMINAR</option>
+              </select>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.9rem' }}>
+                <input
+                  type="checkbox"
+                  checked={availableOnlyFilter}
+                  onChange={(e) => setAvailableOnlyFilter(e.target.checked)}
+                />
+                Available Seats Only
+              </label>
+              <button
+                className="btn btn-secondary btn-sm"
+                onClick={() => refreshEvents()}
+              >
+                Apply Filter
+              </button>
+            </div>
+
             {loading ? (
               <p>Loading events...</p>
             ) : events.length === 0 ? (
@@ -348,7 +395,7 @@ export function App() {
             ) : (
               <div className="grid-cards">
                 {events
-                  .filter((e) => e.status === 'PUBLISHED' || currentUser?.role === 'ORGANIZER')
+                  .filter((e) => e.status === 'PUBLISHED' || e.status === 'CLOSED' || currentUser?.role === 'ORGANIZER')
                   .map((evt) => {
                     const activeCount = evt.activeRegistrationsCount ?? evt.activeRegistrations ?? evt._count?.registrations ?? 0;
                     const seatsLeft = evt.remainingSeats ?? Math.max(0, evt.capacity - activeCount);
@@ -593,12 +640,12 @@ export function App() {
                             >
                               Roster
                             </button>
-                            {evt.status !== 'CANCELLED' && (
+                            {evt.status === 'PUBLISHED' && (
                               <button
                                 className="btn btn-danger btn-sm"
-                                onClick={() => handleCancelEvent(evt.id)}
+                                onClick={() => handleCloseEvent(evt.id)}
                               >
-                                Cancel
+                                Close
                               </button>
                             )}
                           </div>

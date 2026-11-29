@@ -81,7 +81,10 @@ const registerHandler = async (req: AuthenticatedRequest, res: Response) => {
         throw new NotFoundError('Event not found');
       }
 
-      // BR-03: Must be in PUBLISHED status
+      // BR-03 & F-07: Reject DRAFT (404) and CLOSED (409)
+      if (event.status === EventStatus.CLOSED) {
+        throw new ConflictError('Event registration is closed');
+      }
       if (event.status !== EventStatus.PUBLISHED) {
         throw new NotFoundError('Event not available for registration');
       }

@@ -43,4 +43,34 @@ describe('Frontend Client Unit Tests', () => {
       expect.objectContaining({ method: 'POST' })
     );
   });
+
+  it('TEST-F07-06: supports filtered getEvents, updateEvent, and closeEvent', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        events: [],
+        event: { id: 'evt-1', status: 'CLOSED', title: 'Edited' },
+      }),
+    });
+    vi.stubGlobal('fetch', mockFetch);
+
+    await api.getEvents({ category: 'WORKSHOP', q: 'docker', availableOnly: true });
+    expect(mockFetch).toHaveBeenCalledWith(
+      '/api/events?category=WORKSHOP&q=docker&availableOnly=true',
+      expect.anything()
+    );
+
+    await api.updateEvent('evt-1', { title: 'Edited' });
+    expect(mockFetch).toHaveBeenCalledWith(
+      '/api/events/evt-1',
+      expect.objectContaining({ method: 'PATCH' })
+    );
+
+    const closed = await api.closeEvent('evt-1');
+    expect(closed.status).toBe('CLOSED');
+    expect(mockFetch).toHaveBeenCalledWith(
+      '/api/events/evt-1/close',
+      expect.objectContaining({ method: 'POST' })
+    );
+  });
 });
