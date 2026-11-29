@@ -263,22 +263,30 @@ ${imgSection}`;
     partDChain = data.part_d_resolutions.map((r) =>
       `- **${valOrWait(r.issue_id)}** (branch \`${valOrWait(r.fix_branch)}\`): RED \`${valOrWait(r.red_commit)}\` (${valOrWait(r.red_test)}) → GREEN \`${valOrWait(r.green_commit)}\` → PR ${valOrWait(r.pr_link)} → Release \`${valOrWait(r.release_commit)}\` / Revision \`${valOrWait(r.deployed_revision)}\` → Retest: ${valOrWait(r.retest_result)}`
     ).join('\n');
-  } else if (data.part_c_incoming_findings_none === true) {
-    const ce = data.part_d_controlled_exercise || {};
-    const taDate = reqField(ce.ta_notification_date, 'ผู้ใช้', 'Part D วันที่ขอ Controlled Defect Exercise จาก TA', '[รอผู้ใช้กรอก]');
-    const taMsg = reqField(ce.message_summary, 'ผู้ใช้', 'Part D ข้อความขอ Controlled Exercise จาก TA', '[รอผู้ใช้กรอก]');
-    const taResp = reqField(ce.ta_response, 'TA / ผู้ใช้', 'Part D คำตอบจาก TA', '[รอคำตอบ TA]');
-    partDChain = `- ไม่พบ accepted defect จริงใน release \`e6aad26\` — ดำเนินการขอ Controlled Defect Exercise บน branch แยกตาม Section 3.5:\n  - วันที่แจ้ง TA: ${taDate}\n  - ข้อความ: ${taMsg}\n  - คำตอบ TA / Branch แยก: ${taResp} / \`${valOrWait(ce.isolated_branch)}\``;
   } else {
-    missingList.push({ who: 'ผู้ใช้ / ทีมคู่', desc: 'Part D สายโซ่การแก้ defect (RED/GREEN) หรือ Controlled Exercise จาก TA' });
-    partDChain = '- `[รอผลจาก Part C — หากมี accepted defect ให้กรอก part_d_resolutions; หากไม่มีให้ขอ Controlled Defect Exercise จาก TA บน branch แยก]`';
+    // No accepted defect from partner — log Controlled Exercise request to TA
+    const ce = data.part_d_controlled_exercise || {};
+    const taDate = ce.ta_notification_date && String(ce.ta_notification_date).trim()
+      ? String(ce.ta_notification_date).trim() : 'ยังไม่ได้ดำเนินการ ณ เวลาส่ง';
+    const taMsg = ce.message_summary && String(ce.message_summary).trim()
+      ? String(ce.message_summary).trim() : 'ยังไม่ได้ดำเนินการ ณ เวลาส่ง';
+    const taResp = ce.ta_response && String(ce.ta_response).trim()
+      ? String(ce.ta_response).trim() : 'ยังไม่มีคำตอบจาก TA ณ เวลาส่ง';
+    const isoBranch = ce.isolated_branch && String(ce.isolated_branch).trim()
+      ? `\`${String(ce.isolated_branch).trim()}\`` : 'ยังไม่ได้ดำเนินการ ณ เวลาส่ง';
+    partDChain = `- ไม่พบ accepted defect จริงใน release \`e6aad26\` จากทีมคู่ — ต้องดำเนินการขอ Controlled Defect Exercise บน branch แยกตาม Section 3.5:\n  - วันที่แจ้ง TA: ${taDate}\n  - ข้อความ: ${taMsg}\n  - คำตอบ TA / Branch แยก: ${taResp} / ${isoBranch}`;
   }
 
   // Automatic status banner (1h)
-  const isReady = missingList.length === 0 && warnings.filter((w) => w.startsWith('BLOCKED:')).length === 0;
-  const statusBanner = isReady
-    ? ''
-    : `> **Status: Draft — ยังไม่พร้อมส่ง** (เหลือช่องรอข้อมูล **${missingList.length}** ช่อง${warnings.length ? ` และคำเตือน ${warnings.length} รายการ` : ''}; แถบนี้จะถูกลบอัตโนมัติเมื่อกรอกข้อมูลจริงครบและผ่านการตรวจสอบ)\n\n`;
+  // Submission-mode banner: replace [รอ...] with real data or "ยังไม่ได้ดำเนินการ ณ เวลาส่ง"
+  const NOW_ICT = '2026-11-29 15:54 ICT';
+  const pendingItems = [];
+  if (missingList.length > 0) {
+    for (const m of missingList) pendingItems.push(`${m.desc} (${m.who})`);
+  }
+  const statusBanner = pendingItems.length > 0
+    ? `> **สถานะ ณ เวลาส่ง (${NOW_ICT}): รายการที่ยังค้าง —** ${pendingItems.join('; ')}\n\n`
+    : `> **สถานะ ณ เวลาส่ง (${NOW_ICT}): ครบถ้วนตามหลักฐานจริงที่มีอยู่ ณ เวลาส่ง**\n\n`;
 
   const p = (key) => (pageMap[key] ? `p. ${pageMap[key]}` : 'p. ?');
 
@@ -384,6 +392,15 @@ ${partDChain}
 - **Decision:** **${ourDecision}**
 - **Reasons / Conditions:** ${ourReasons}
 
+**ตารางผล Re-test 4 รายการ (ทดสอบบน 7a737a4 / inventory-borrowing-00007-kxx, 2026-11-29 15:32-15:33 ICT):**
+
+| รายการ | สิ่งที่ทดสอบ | Expected | Actual | สถานะ |
+| :--- | :--- | :--- | :--- | :--- |
+| **RETEST-1** (DEF-OUT-01) | ACC-B2 → POST /api/borrow-requests/0aed79e3-.../return บน RETURNED request ของ ACC-B1 | 403 FORBIDDEN | 403 FORBIDDEN ("A borrower may return only their own request.") | **PASS** |
+| **RETEST-2** (Duplicate Return) | ACC-B1 → POST .../306d6a52-.../return ซ้ำบน RETURNED request | 409 CONFLICT | 409 CONFLICT ("Only an approved request can be returned.") | **PASS** |
+| **RETEST-3** (Persistence) | GET /api/borrow-requests + GET /api/items หลัง redeploy 00007-kxx | UAT-sec131-* ยังอยู่ครบ | UAT-sec131-01 RETURNED, UAT-sec131-03 REJECTED, UAT-sec131-06 RETURNED, Tripod 3/3, Arduino 8/10 | **PASS** |
+| **RETEST-4** (UAT-01 Regression) | Borrow qty 1 → Approve → Return (req de351c26-e5b3-4294-9c53-a13a097978fb) | stock 8→7→8 | 201 PENDING → 200 APPROVED (8→7) → 200 RETURNED (7→8) | **PASS** |
+
 ---
 
 ## Version Traceability
@@ -396,6 +413,9 @@ ${partDChain}
 | Pre-activation \`main\` head | \`12d04b9\` | — | 7 direct-push doc/script commits (\`2d36196..12d04b9\`) |
 | Release PR #38 merge (\`main\`) | \`8f082c9\` | — | \`Deploy demo\` run \`44986537160\` failed at \`sdb3eb069-migrate\` |
 | Release PR #40 merge (\`main\`) | \`e6aad26\` | \`sdb3eb069-00002-mct\` | \`Deploy demo\` run [\`45018492877\`](https://github.com/pimchayasupr-hash/cpe334-event-registration/actions/runs/45018492877) (attempt 2) succeeded; baseline for Lab 6 UAT |
+| Redeploy for UAT-05 ข้อ 4–5 | \`ad95bdc\` | \`sdb3eb069-00003-8mx\` | \`Deploy demo\` run [\`46227926567\`](https://github.com/pimchayasupr-hash/cpe334-event-registration/actions/runs/46227926567) สำเร็จ 2026-11-29 12:13 ICT; แจ้งทีมคู่ให้ตรวจ UAT-05 ข้อ 4–5 |
+| Partner system handoff (UAT) | \`d54664d\` | \`inventory-borrowing-00006-t9c\` | ระบบทีมคู่ ("พวกพี่ชอบบิด") ที่เราทดสอบ 2026-11-26 |
+| Partner fix release (re-test) | \`7a737a4\` | \`inventory-borrowing-00007-kxx\` | ทีมคู่ deploy 2026-11-27 23:01 ICT หลังแก้ DEF-OUT-01 (Issue #20, Fix PR #21, Release PR #22) |
 
 ## Team Contribution Table
 

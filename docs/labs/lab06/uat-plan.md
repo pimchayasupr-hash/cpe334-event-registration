@@ -7,7 +7,7 @@
 | Item | Value |
 | :--- | :--- |
 | **Product Team** | ยอดนักบิด (`sec131`) — Pimchaya Suprateravarnit (`@pimchayasupr-hash`), Suphattra Kongsiriphat (`@supa-gif173`) |
-| **UAT Team (Partner)** | พวกพี่ชอบบิด (Team 2) — `[รอผู้ใช้กรอก: ชื่อสมาชิกทีมคู่]` |
+| **UAT Team (Partner)** | พวกพี่ชอบบิด (Team 2) — Natsumi Takagi (67070505202, `@MiMikoChAn913`), Ploychanok Imsuwan (67070505205, `@ploychanokimsu-lgtm`) |
 | **Repository** | `https://github.com/pimchayasupr-hash/cpe334-event-registration` |
 | **Tested Release Tag / Commit** | `e6aad269e7b0f459126004e076f4fc432d1abdd0` (`e6aad26`, merged [PR #40](https://github.com/pimchayasupr-hash/cpe334-event-registration/pull/40), `Deploy demo` run [`45018492877`](https://github.com/pimchayasupr-hash/cpe334-event-registration/actions/runs/45018492877)) |
 | **GCP Cloud Run Revision** | `sdb3eb069-00002-mct` (Service `sdb3eb069`, `cpe-se-course-2026`, `asia-southeast1`) |
@@ -23,8 +23,8 @@ Credentials are **never** stored in this document or Git; they are delivered pri
 | :--- | :--- | :--- | :--- |
 | `ORG-A` | `ORGANIZER` | `organizer@kmutt.ac.th` | Seeded by `prisma/seed.ts`; creates/publishes events & views own roster |
 | `PART-1` | `PARTICIPANT` | `participant@kmutt.ac.th` | Seeded by `prisma/seed.ts`; browses & registers for events |
-| `ORG-B` | `ORGANIZER` | `[รอผู้ใช้กรอก — optional]` | Only if a second organizer is provisioned; otherwise cross-organizer step in `UAT-04` is marked N/A |
-| `PART-2` | `PARTICIPANT` | `[รอผู้ใช้กรอก — optional]` | Only if a second participant is provisioned; otherwise full-capacity test in `UAT-02` uses `capacity=1` filled by `PART-1` + capacity floor check by `ORG-A` |
+| `ORG-B` | `ORGANIZER` | ไม่ได้ provision (N/A) | Only if a second organizer is provisioned; otherwise cross-organizer step in `UAT-04` is marked N/A |
+| `PART-2` | `PARTICIPANT` | ไม่ได้ provision (N/A) | Only if a second participant is provisioned; otherwise full-capacity test in `UAT-02` uses `capacity=1` filled by `PART-1` + capacity floor check by `ORG-A` |
 
 ## 3. Setup, Execution Order & Reset Instructions
 
