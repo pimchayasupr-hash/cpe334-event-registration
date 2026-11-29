@@ -1,0 +1,58 @@
+# Command: cd server && npm run build && npm test && cd ../client && npm run build && npm test
+# Phase: GREEN (after F-06 + F-05 implementation & additive migration 20261129000000_f05_f06_deadline_cancel)
+# Timestamp: 2026-11-29T10:06:46+07:00
+
+> cpe334-event-registration-server@1.0.0 build
+> tsc
+
+
+> cpe334-event-registration-server@1.0.0 test
+> vitest run --no-file-parallelism
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/pimchayasuprateravarnit/.gemini/antigravity/brain/2142eda8-78c4-4949-a95e-7c1231b17241/scratch/d2-wt/server
+
+ ✓ tests/events.test.ts (6 tests) 557ms
+ ✓ tests/f06-deadline.test.ts (5 tests) 1424ms
+   ✓ F-06: Event Registration Deadline Enforcement > TEST-F06-03: rejects registration with 409 Conflict after registrationDeadline passes 494ms
+   ✓ F-06: Event Registration Deadline Enforcement > TEST-F06-04: rejects cancellation with 409 Conflict after registrationDeadline passes 660ms
+ ✓ tests/f05-cancellation.test.ts (6 tests) 627ms
+ ✓ tests/registrations.test.ts (6 tests) 531ms
+ ✓ tests/auth.test.ts (7 tests) 815ms
+ ✓ tests/roster-and-health.test.ts (5 tests) 400ms
+ ✓ tests/seed-config.test.ts (9 tests) 1ms
+
+ Test Files  7 passed (7)
+      Tests  44 passed (44)
+   Start at  10:06:47
+   Duration  4.73s (transform 66ms, setup 0ms, collect 251ms, tests 4.36s, environment 0ms, prepare 43ms)
+
+
+> cpe334-event-registration-client@1.0.0 build
+> tsc && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.62 kB │ gzip:  0.42 kB
+dist/assets/index-R3GSpWex.css    6.64 kB │ gzip:  1.98 kB
+dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
+✓ built in 294ms
+
+> cpe334-event-registration-client@1.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /Users/pimchayasuprateravarnit/.gemini/antigravity/brain/2142eda8-78c4-4949-a95e-7c1231b17241/scratch/d2-wt/client
+
+ ✓ src/demoLogin.test.ts (3 tests) 1ms
+ ✓ src/App.test.tsx (3 tests) 3ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  10:06:54
+   Duration  262ms (transform 44ms, setup 0ms, collect 54ms, tests 4ms, environment 0ms, prepare 117ms)
+
