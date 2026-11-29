@@ -7,8 +7,8 @@
 - **Team Members:**
   1. Suphattra Kongsiriphat (`67070505228`, GitHub: `supa-gif173`) — Primary Author (Part C)
   2. Pimchaya Suprateravarnit (`67070505223`, GitHub: `pimchayasupr-hash`) — Contributor & Reviewer
-- **Target Release:** Sprint 1 Baseline (`Deliverable 1`) & Cloud Deployment (`Lab 5`)
-- **Document Version:** `v1.0`
+- **Target Release:** Deliverable 2 (`staging` `ae56db0`: Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-06` implemented; `F-07`–`F-09` contract baseline)
+- **Document Version:** `v2.0`
 
 ---
 
@@ -101,6 +101,7 @@ erDiagram
         string location "not null"
         datetime startAt "not null"
         datetime endAt "not null, endAt > startAt"
+        datetime registrationDeadline "nullable (F-06)"
         int capacity "not null, 1 <= capacity <= 500"
         enum status "DRAFT | PUBLISHED, default DRAFT"
         uuid organizerId FK "references USER(id) ON DELETE RESTRICT"
@@ -112,8 +113,9 @@ erDiagram
         uuid id PK
         uuid eventId FK "references EVENT(id) ON DELETE CASCADE"
         uuid userId FK "references USER(id) ON DELETE CASCADE"
-        enum status "ACTIVE (Sprint 1), default ACTIVE"
+        enum status "ACTIVE | CANCELLED, default ACTIVE (F-05)"
         datetime createdAt "default now"
+        datetime cancelledAt "nullable (F-05)"
     }
 ```
 
@@ -144,8 +146,9 @@ Stores faculty workshops and seminars managed by organizers.
 - `location` (`VarChar(255)`, Not Null).
 - `startAt` (`Timestamp(3)`, Not Null).
 - `endAt` (`Timestamp(3)`, Not Null): Must satisfy `endAt > startAt` (`BR-02`).
+- `registrationDeadline` (`Timestamp(3)`, Nullable — added in `F-06`): Optional cutoff (`registrationDeadline <= startAt`).
 - `capacity` (`Int`, Not Null): Database check constraint `1 <= capacity <= 500` (`BR-01`).
-- `status` (`EventStatus` Enum, Not Null, Default `'DRAFT'`): `'DRAFT'`, `'PUBLISHED'`.
+- `status` (`EventStatus` Enum, Not Null, Default `'DRAFT'`): `'DRAFT'`, `'PUBLISHED'` (Sprint 2 `F-07` contract plans `'CLOSED'`).
 - `organizerId` (`UUID`, Foreign Key -> `User.id` `ON DELETE RESTRICT`, Indexed, Not Null): Enforces event ownership (`BR-07`).
 - `createdAt` (`Timestamp(3)`, Default `now()`), `updatedAt` (`Timestamp(3)`, `@updatedAt`).
 
@@ -154,9 +157,9 @@ Stores participant bookings for published events.
 - `id` (`UUID`, Primary Key, default `uuid()`).
 - `eventId` (`UUID`, Foreign Key -> `Event.id` `ON DELETE CASCADE`, Indexed, Not Null).
 - `userId` (`UUID`, Foreign Key -> `User.id` `ON DELETE CASCADE`, Indexed, Not Null).
-- `status` (`RegistrationStatus` Enum, Not Null, Default `'ACTIVE'`): `'ACTIVE'` in Sprint 1 (`FR-04`).
-- `createdAt` (`Timestamp(3)`, Default `now()`).
-- **Composite Unique Constraint (`BR-05`, `AD-05`):** `@@unique([eventId, userId])`. Guarantees exactly one active registration per participant per event in Sprint 1.
+- `status` (`RegistrationStatus` Enum, Not Null, Default `'ACTIVE'`): `'ACTIVE'`, `'CANCELLED'` (`F-05`).
+- `createdAt` (`Timestamp(3)`, Default `now()`), `cancelledAt` (`Timestamp(3)`, Nullable — `F-05`).
+- **Partial Unique Index (`BR-05`, `AD-05`):** SQL migration `20261129000000_f05_f06_deadline_cancel` replaces `Registration_eventId_userId_key` with `CREATE UNIQUE INDEX "Registration_eventId_userId_active_key" ON "Registration"("eventId", "userId") WHERE status = 'ACTIVE'`, enforcing at most one `ACTIVE` registration per participant per event while preserving cancellation history and allowing re-registration.
 
 ### 2.3 Database Migrations and Reproducible Seed Strategy
 1. **Prisma Migrations (`prisma migrate`):**
@@ -257,8 +260,9 @@ All error responses adhere to a consistent JSON format:
 | **Publish Event** (`/api/events/:id/publish`) | `POST` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`. |
 | **Update Capacity** (`/api/events/:id/capacity`) | `PATCH` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`. |
 | **Organizer Events** (`/api/organizer/events`) | `GET` | 401 | 403 | ALLOW | Scoped strictly to `organizerId === currentUser.id`. |
-| **Register for Event** (`/api/events/:id/registrations`) | `POST` | 401 | ALLOW | 403 | Enforces `status = 'PUBLISHED'`, active < cap, no duplicate. |
-| **My Registrations** (`/api/registrations/me`) | `GET` | 401 | ALLOW | 403 | Scoped strictly to `userId === currentUser.id`. |
+| **Register for Event** (`/api/events/:id/registrations`) | `POST` | 401 | ALLOW | 403 | Enforces `PUBLISHED`, before `registrationDeadline` & `startAt`, `active < cap`, no duplicate `ACTIVE`. |
+| **Cancel Registration** (`/api/registrations/:id/cancel`) | `POST` | 401 | ALLOW* | 403 | *403 unless `registration.userId === currentUser.id`; enforces `ACTIVE`, before `startAt` & `registrationDeadline` (`F-05`, `F-06`). |
+| **My Registrations** (`/api/registrations/me`) | `GET` | 401 | ALLOW | 403 | Scoped strictly to `userId === currentUser.id` (returns `ACTIVE` & `CANCELLED`). |
 | **Event Registrant Roster** (`/api/events/:id/registrations`) | `GET` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`. |
 | **Liveness Check** (`/api/health`) | `GET` | ALLOW | ALLOW | ALLOW | Unauthenticated probe returning `200 OK`. |
 | **Readiness Check** (`/api/ready`) | `GET` | ALLOW | ALLOW | ALLOW | Unauthenticated probe verifying PostgreSQL connection (`200`/`503`). |
@@ -293,17 +297,26 @@ To prevent overbooking, registration requests run inside an atomic PostgreSQL tr
 // Architectural Implementation Pattern for Concurrency Protection
 await prisma.$transaction(async (tx) => {
   // 1. Acquire exclusive row-level lock on the target Event row
-  const [event] = await tx.$queryRaw<Array<{ id: string; status: string; capacity: number }>>`
-    SELECT id, status, capacity FROM "Event" WHERE id = ${eventId}::uuid FOR UPDATE
+  const [event] = await tx.$queryRaw<Array<{ id: string; status: string; capacity: number; startAt: Date; registrationDeadline: Date | null }>>`
+    SELECT id, status, capacity, "startAt", "registrationDeadline" FROM "Event" WHERE id = ${eventId}::uuid FOR UPDATE
   `;
 
   if (!event || event.status !== 'PUBLISHED') {
     throw new NotFoundOrConflictError('Event not open for registration');
   }
 
-  // 2. Check for duplicate registration by the same participant
-  const existing = await tx.registration.findUnique({
-    where: { eventId_userId: { eventId, userId: currentUser.id } }
+  // F-06: Enforce registrationDeadline and startAt
+  const now = Date.now();
+  if (event.registrationDeadline && now > new Date(event.registrationDeadline).getTime()) {
+    throw new ConflictError('Registration deadline has passed');
+  }
+  if (now >= new Date(event.startAt).getTime()) {
+    throw new ConflictError('Event has already started');
+  }
+
+  // 2. Check for duplicate ACTIVE registration (AD-05 partial unique index allows re-registration after CANCELLED)
+  const existing = await tx.registration.findFirst({
+    where: { eventId, userId: currentUser.id, status: 'ACTIVE' }
   });
   if (existing) {
     throw new DuplicateRegistrationError('Already registered for this event');

@@ -1,4 +1,9 @@
 {
+  "type": "module",
+  "scripts": {
+    "build:d2": "node scripts/bundle_d2.js",
+    "check:d2": "node scripts/bundle_d2.js --check-only"
+  },
   "devDependencies": {
     "docx": "^9.15.3",
     "puppeteer-core": "^25.17.0"

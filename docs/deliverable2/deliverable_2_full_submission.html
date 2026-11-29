@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Deliverable 2 Report</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+  body { font-family: "Sarabun", "TH Sarabun New", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1f2937; }
+  .draft-banner { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 10pt; }
+  .doc-header { border-left: 4px solid #ea580c; padding-left: 12px; margin-bottom: 14px; }
+  .course-tag { color: #ea580c; font-weight: 700; font-size: 9.5pt; }
+  h1 { font-size: 16pt; color: #111827; margin: 14px 0 8px; page-break-after: avoid; }
+  h2 { font-size: 13pt; color: #1e293b; margin: 12px 0 6px; border-bottom: 1px solid #e5e7eb; padding-bottom: 2px; page-break-after: avoid; }
+  h3 { font-size: 11pt; color: #334155; margin: 10px 0 4px; page-break-after: avoid; }
+  .meta-grid { display: grid; grid-template-columns: 1fr; gap: 3px; font-size: 9.5pt; background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9pt; table-layout: fixed; word-wrap: break-word; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 6px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 8.8pt; font-family: ui-monospace, Menlo, monospace; }
+  pre { background: #0f172a; color: #f8fafc; padding: 8px 10px; border-radius: 6px; overflow-x: auto; font-size: 8.2pt; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
+  pre code { background: transparent; padding: 0; color: inherit; }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+  .placeholder-box { border: 1.5px dashed #f59e0b; background: #fffbeb; padding: 10px 12px; border-radius: 6px; margin: 8px 0; color: #92400e; }
+  .shot-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; margin: 10px 0; page-break-inside: avoid; }
+  .shot-card img { max-width: 100%; height: auto; display: block; margin: 6px 0; border: 1px solid #e2e8f0; }
+  .shot-title { font-weight: 700; font-size: 9.5pt; }
+  .shot-caption { font-size: 8.8pt; color: #475569; }
+</style>
+</head>
+<body>
+<div class="draft-banner"><strong>Status: Draft — ยังไม่พร้อมส่ง</strong> (เหลือช่องรอข้อมูลจริง 12 ช่อง; แถบนี้จะหายไปอัตโนมัติเมื่อกรอกข้อมูลครบและผ่านการตรวจสอบ)</div>
+
+      <div class="doc-header">
+        <div class="course-tag">CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)</div>
+        <h1>Project Deliverable 2 — Sprint 2 Increment, Sprint 3 Progress & Baseline Report</h1>
+        <div class="meta-grid">
+          <div><strong>Team:</strong> ยอดนักบิด (sec131)</div>
+          <div><strong>Theme:</strong> Theme 3 — Event Registration and Attendance System (KMUTT Faculty Workshops & Seminars)</div>
+          <div><strong>Repository:</strong> https://github.com/pimchayasupr-hash/cpe334-event-registration</div>
+          <div><strong>Submitted Staging Commit:</strong> <code>ae56db0</code></div>
+          <div><strong>Deployed Main Commit / Tag:</strong> <code>e6aad26</code> / <code>v1.0.0-sprint1 (2d36196)</code></div>
+          <div><strong>Live Cloud Run URL & Revision:</strong> https://sdb3eb069-4d7hbszvwq-as.a.run.app (<code>sdb3eb069-00002-mct</code>, run <code>45018492877</code>)</div>
+        </div>
+      </div>
+    
+<h3>Team & Contents Table</h3>
+<ul>
+<li><strong>Pimchaya Suprateravarnit</strong> — Student ID: <code>67070505223</code> — GitHub: <code>@pimchayasupr-hash</code></li>
+<li><strong>Suphattra Kongsiriphat</strong> — Student ID: <code>67070505228</code> — GitHub: <code>@supa-gif173</code></li>
+</ul>
+<h4>Contents Table (Auto-Generated Page Numbers)</h4>
+<table>
+<thead>
+<tr><th>Section</th><th>Title</th><th>Page</th><th>Evidence IDs</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Part A</strong></td><td>Sprint 1 Verification & Defect/Change Register (Lab 5–7)</td><td>p. 2</td><td><code>LAB5-*</code>, <code>LAB6-*</code>, <code>LAB7-*</code></td></tr>
+<tr><td><strong>Part B</strong></td><td>Sprint 2 Contracts, Completion, TDD Evidence & Screenshots</td><td>p. 2</td><td><code>F-05</code>, <code>F-06</code>, <code>F-07</code>, <code>D2-EXEC-*</code></td></tr>
+<tr><td><strong>Part C</strong></td><td>Sprint 3 Contracts, Current Status & Remaining Plan (Before 13 Dec)</td><td>p. 21</td><td><code>F-08</code>, <code>F-09</code></td></tr>
+<tr><td><strong>Part D</strong></td><td>Current SRS, Feature Inventory, System SDS & Traceability Matrix</td><td>p. 30</td><td><code>FR-01</code>–<code>11</code>, <code>BR-01</code>–<code>07</code>, <code>NFR-01</code>–<code>05</code></td></tr>
+<tr><td><strong>Part E</strong></td><td>Build, Regression, Deployment Summary, Setup & Readiness Plan</td><td>p. 56</td><td><code>44 server + 6 client</code></td></tr>
+<tr><td><strong>Version</strong></td><td>Version Traceability Table</td><td>p. 56</td><td>—</td></tr>
+<tr><td><strong>Contrib</strong></td><td>Team Contribution Table (GitHub History)</td><td>p. 56</td><td>—</td></tr>
+<tr><td><strong>AI-Use</strong></td><td>AI-Use Declaration</td><td>p. 56</td><td>—</td></tr>
+<tr><td><strong>Limits</strong></td><td>Known Limitations & Unresolved Gaps</td><td>p. 57</td><td>—</td></tr>
+</tbody>
+</table>
+<div style="page-break-before: always;"></div>
+<h2>Part A — Sprint 1 Baseline & Defect / Change Register</h2>
+<ul>
+<li><strong>Sprint 1 Baseline Tag / Deployed Release:</strong> <code>v1.0.0-sprint1 (2d36196)</code> / <code>e6aad26</code> (<code>sdb3eb069-00002-mct</code> at https://sdb3eb069-4d7hbszvwq-as.a.run.app)</li>
+<li><strong>Sprint 1 Journey Verification on Submitted Build:</strong> [รอผู้ใช้กรอกผลและภาพการทดสอบ Sprint 1 journey บน build ที่ส่ง (e6aad26 / ae56db0)]</li>
+</ul>
+<h4>Defect & Change Register (Lab 5 – Lab 7)</h4>
+<table>
+<thead>
+<tr><th>ID</th><th>Source</th><th>Requirement</th><th>Decision</th><th>Status</th><th>Fixed Release</th><th>Retest Result</th></tr>
+</thead>
+<tbody>
+<tr><td><code>LAB5-FIG-11-17</code></td><td>Lab 5 Draft PDF Audit</td><td>NFR-04 / NFR-05 (Live UI evidence)</td><td>Excluded non-UI status banners from Lab 6; documented in Known Limitations</td><td>Open (Pending Lab 5 resubmission confirmation)</td><td>N/A (Docs audit)</td><td>[รอผู้ใช้กรอกสถานะการส่งแก้ Lab 5]</td></tr>
+<tr><td><code>LAB5-SEED-SEC</code></td><td>Lab 5 Security Hardening (Issue #27)</td><td>NFR-01 (No hardcoded credentials)</td><td>Accepted & Fixed — fail-closed seed-config.ts & dev-only Quick Demo</td><td>Closed</td><td>PR #32 -&gt; PR #40 (e6aad26)</td><td>PASS (9/9 seed-config.test.ts + Deploy run 45018492877)</td></tr>
+<tr><td><code>LAB6-UAT-IN</code></td><td>Lab 6 Incoming Partner UAT (พวกพี่ชอบบิด Team 2)</td><td>FR-01..FR-06</td><td>[รอผลทดสอบจากทีมคู่]</td><td>Pending Partner UAT</td><td>—</td><td>[รอผลจากทีมคู่]</td></tr>
+<tr><td><code>LAB7-BR05-V2</code></td><td>Lab 7 Sprint 1 Maintenance (Issue #41, PR #47 by @supa-gif173)</td><td>BR-05 v2.0 (Schedule-Overlap Prevention)</td><td>In Progress on separate Lab 7 PR #47 (RED stage)</td><td>Open (PR #47 into staging)</td><td>Pending PR #47 GREEN & merge</td><td>Not yet merged to staging</td></tr>
+</tbody>
+</table>
+<hr/>
+<h2>Part B — Sprint 2 Engineering Contracts, Completion & TDD Evidence</h2>
+<h3>B.1 Sprint 2 Feature Completion Matrix</h3>
+<table>
+<thead>
+<tr><th>Feature</th><th>AC Coverage</th><th>Development Status</th><th>Checks Run</th><th>Result</th><th>Accepted Release</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>F-05</strong> (Participant Registration Cancellation & Seat Release)</td><td>AC-F05-01..AC-F05-07 (7/7)</td><td>Implemented (PR #45, commit 8be2a89)</td><td>server/tests/f05-cancellation.test.ts (6/6), client/src/App.test.tsx TEST-F05-07 (1/1), PG16 migration</td><td>PASS (7/7)</td><td>staging ae56db0 (PR #45, reviewed by @supa-gif173)</td></tr>
+<tr><td><strong>F-06</strong> (Event Registration Deadline Enforcement)</td><td>AC-F06-01..AC-F06-06 (6/6)</td><td>Implemented (PR #45, commit 8be2a89)</td><td>server/tests/f06-deadline.test.ts (5/5), full server regression (44/44)</td><td>PASS (5/5)</td><td>staging ae56db0 (PR #45, reviewed by @supa-gif173)</td></tr>
+<tr><td><strong>F-07</strong> (Event Editing, Closing & Catalog Search/Filtering)</td><td>AC-F07-01..AC-F07-06 (0/6 implemented)</td><td>Contract Only (PR #43, commit 4fc935e)</td><td>None (not yet implemented)</td><td>NOT RUN (Contract Only)</td><td>Contract accepted on staging 7a2f85c (PR #43)</td></tr>
+</tbody>
+</table>
+<h3>B.2 Issue-to-PR Chains & Teammate Reviews</h3>
+<ul>
+<li><strong>Issue #42 -&gt; PR #43 (docs/42-d2-contracts -&gt; staging 7a2f85c):</strong> Sprint 2 (F-05..F-07) & Sprint 3 (F-08..F-09) pre-implementation contracts</li>
+<li><strong>Reviewer Comment:</strong> Merged by teammate into staging (PR #43, 2026-11-29); [รอคัดลอกข้อความรีวิวจริงจาก GitHub PR #43]</li>
+<li><strong>Issue #44 -&gt; PR #45 (feat/44-f05-f06-deadline-cancel -&gt; staging ae56db0):</strong> RED (572ee1f) -&gt; GREEN (8be2a89) for F-06 + F-05 + AD-05 partial unique index migration</li>
+<li><strong>Reviewer Comment:</strong> Merged by teammate into staging (PR #45, 2026-11-29T04:01:11Z); [รอคัดลอกข้อความรีวิวจริงจาก GitHub PR #45]</li>
+</ul>
+<h3>B.3 Sample Automated Tests (Domain/Concurrency & Authorization)</h3>
+<pre><code>// Excerpt from server/tests/f05-cancellation.test.ts (TEST-F05-05 & TEST-F05-06)
+    expect(rereg.status).toBe(201);
+    expect(rereg.body.registration.status).toBe('ACTIVE');
+
+    const dup = await request(app)
+      .post(`/api/events/${futureEventId}/registrations`)
+      .set('Cookie', [`sid=${participantASid}`]);
+    expect(dup.status).toBe(409);
+  });
+
+  it('TEST-F05-05: serializes concurrent registrations for seat released by cancellation', async () =&gt; {
+    const oneSeatEvent = await prisma.event.create({
+      data: {
+        title: 'F05 Concurrency After Cancel',
+        description: '1 seat',
+        category: EventCategory.WORKSHOP,
+        location: 'Lab 1',
+        startAt: new Date(Date.now() + 48 * 3600 * 1000),
+        endAt: new Date(Date.now() + 50 * 3600 * 1000),
+        capacity: 1,
+        status: EventStatus.PUBLISHED,
+        organizerId,
+      },
+    });
+
+    const regA = await request(app)
+      .post(`/api/events/${oneSeatEvent.id}/registrations`)
+      .set('Cookie', [`sid=${participantASid}`]);
+    expect(regA.status).toBe(201);
+
+    const cancelA = await request(app)
+      .post(`/api/registrations/${regA.body.registration.id}/cancel`)
+      .set('Cookie', [`sid=${participantASid}`]);
+    expect(cancelA.status).toBe(200);
+
+    const passwordHash = await bcrypt.hash('Password123!', 10);
+    const sessions: string[] = [participantBSid];
+    for (let i = 1; i &lt;= 4; i++) {
+      const u = await prisma.user.create({
+        data: { email: `racer${i}@kmutt.ac.th`, name: `Racer ${i}`, passwordHash, role: Role.PARTICIPANT },
+      });
+      const sid = crypto.randomBytes(32).toString('hex');
+      await prisma.session.create({
+        data: { id: sid, userId: u.id, expiresAt: new Date(Date.now() + 8 * 3600 * 1000) },
+      });
+      sessions.push(sid);
+    }
+
+    const results = await Promise.all(
+      sessions.map((sid) =&gt;
+        request(app)
+          .post(`/api/events/${oneSeatEvent.id}/registrations`)
+          .set('Cookie', [`sid=${sid}`])
+      )
+    );
+    const statuses = results.map((r) =&gt; r.status);
+    expect(statuses.filter((s) =&gt; s === 201)).toHaveLength(1);
+    expect(statuses.filter((s) =&gt; s === 409)).toHaveLength(4);
+  });
+
+  it('TEST-F05-06: blocks non-owner PARTICIPANT (403), ORGANIZER (403), and unauthenticated (401)', async () =&gt; {
+    const regA = await request(app)
+      .post(`/api/events/${futureEventId}/registrations`)
+      .set('Cookie', [`sid=${participantASid}`]);
+    const regId = regA.body.registration.id;
+
+    const resB = await request(app)</code></pre>
+<h3>B.4 Raw TDD Evidence Logs (RED -&gt; GREEN)</h3>
+<h4>F-05 & F-06 RED Evidence (<code>572ee1f</code>)</h4>
+<pre><code>- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/f05-cancellation.test.ts:243:25
+    241|       .post(`/api/registrations/${regId}/cancel`)
+    242|       .set('Cookie', [`sid=${participantBSid}`]);
+    243|     expect(resB.status).toBe(403);
+       |                         ^
+    244| 
+    245|     const resOrg = await request(app)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  09:59:41
+   Duration  745ms (transform 35ms, setup 0ms, collect 95ms, tests 542ms, environment 0ms, prepare 30ms)
+
+</code></pre>
+<h4>F-05 & F-06 GREEN Evidence (<code>8be2a89</code>)</h4>
+<pre><code>&gt; cpe334-event-registration-client@1.0.0 build
+&gt; tsc && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.62 kB │ gzip:  0.42 kB
+dist/assets/index-R3GSpWex.css    6.64 kB │ gzip:  1.98 kB
+dist/assets/index-Bh2x09uq.js   161.50 kB │ gzip: 50.32 kB
+✓ built in 294ms
+
+&gt; cpe334-event-registration-client@1.0.0 test
+&gt; vitest run
+
+
+ RUN  v2.1.9 /Users/pimchayasuprateravarnit/.gemini/antigravity/brain/2142eda8-78c4-4949-a95e-7c1231b17241/scratch/d2-wt/client
+
+ ✓ src/demoLogin.test.ts (3 tests) 1ms
+ ✓ src/App.test.tsx (3 tests) 3ms
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+   Start at  10:06:54
+   Duration  262ms (transform 44ms, setup 0ms, collect 54ms, tests 4ms, environment 0ms, prepare 117ms)
+
+</code></pre>
+<h3>B.5 Program Screenshots & API Evidence</h3>
+<div class="placeholder-box"><strong>D2-EXEC-01 — Persisted Data Retrieval (My Registrations / Deadline Display):</strong> [รอภาพจริงจากผู้ใช้: D2-EXEC-01 — แสดงข้อมูลที่ดึงจากฐานข้อมูลจริงหลังบันทึก]</div>
+<div class="placeholder-box"><strong>D2-EXEC-02 — Business Rule Rejection (Late Registration / Deadline &gt; StartAt / Already Cancelled 409):</strong> [รอภาพจริงจากผู้ใช้: D2-EXEC-02 — แสดงการปฏิเสธกฎธุรกิจจริงจากระบบ]</div>
+<div class="placeholder-box"><strong>D2-EXEC-03 — API Evidence of Forbidden Operation (403 / 401 via Network or DevTools Console):</strong> [รอภาพจริงจากผู้ใช้: D2-EXEC-03 — แสดงผล API 403/401 ของการดำเนินการต้องห้าม]</div>
+<h3>B.6 Full Sprint 2 Feature Contracts (Verbatim)</h3>
+<h2>Sprint 2 Feature Engineering Contract — F-05: Participant Registration Cancellation and Seat Release</h2>
+<ul>
+<li><strong>Feature ID:</strong> <code>F-05</code></li>
+<li><strong>Feature Name:</strong> Participant Registration Cancellation and Seat Release</li>
+<li><strong>Target Sprint:</strong> Sprint 2 (Deliverable 2)</li>
+<li><strong>Linked Requirements:</strong> <code>FR-07</code>, <code>FR-08</code>, <code>BR-04</code>, <code>BR-05</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code>, <code>NFR-03</code>, <code>NFR-04</code>, <code>AD-05</code></li>
+<li><strong>Linked Issue:</strong> <code>#42</code></li>
+<li><strong>Contract Version:</strong> <code>v1.0</code> (Pre-implementation specification)</li>
+</ul>
+<hr/>
+<h3>1. Feature-Level Software Design Specification (Feature SDS)</h3>
+<h4>1.1 Overview and Workflow</h4>
+<p><code>F-05</code> enables an authenticated <code>PARTICIPANT</code> to cancel their own <code>ACTIVE</code> registration before the event starts (and before <code>registrationDeadline</code> if configured under <code>F-06</code>), releasing the reserved seat back to <code>remainingSeats</code> and allowing re-registration if seats remain (<code>AD-05</code>):</p>
+<ul>
+<li><strong>Cancel Registration (<code>POST /api/registrations/:id/cancel</code>):</strong></li>
+<li>Requires an authenticated <code>PARTICIPANT</code> (<code>BR-06</code>).</li>
+<li>Runs inside an interactive PostgreSQL transaction (<code>prisma.$transaction</code>) that locks the target <code>Event</code> row (<code>SELECT id, status, "startAt", "registrationDeadline" FROM "Event" WHERE id = $1::uuid FOR UPDATE</code>) after locating the <code>Registration</code> row so cancellation and concurrent registration requests are serialized (<code>BR-04</code>, <code>NFR-03</code>).</li>
+<li>Verifies the registration exists (otherwise <code>404 Not Found</code>).</li>
+<li>Verifies strict ownership: <code>registration.userId === currentUser.id</code> (<code>BR-07</code>); if owned by another participant, rejects with <code>403 Forbidden</code> without mutating state.</li>
+<li>Verifies current status is <code>ACTIVE</code>; if already <code>CANCELLED</code>, rejects with <code>409 Conflict</code> (<code>"Registration is already cancelled"</code>).</li>
+<li>Verifies cancellation cutoff (<code>FR-07</code>, <code>FR-08</code>):</li>
+<li>If <code>now &gt;= event.startAt</code>, rejects with <code>409 Conflict</code> (<code>"Cannot cancel registration after event has started"</code>).</li>
+<li>If <code>event.registrationDeadline !== null && now &gt; event.registrationDeadline</code>, rejects with <code>409 Conflict</code> (<code>"Cannot cancel registration after registration deadline"</code>).</li>
+<li>Updates <code>Registration.status = 'CANCELLED'</code> and sets <code>Registration.cancelledAt = now()</code>, committing atomically and returning <code>200 OK</code>.</li>
+<li><strong>Seat Release & Re-Registration (<code>AD-05</code>):</strong></li>
+<li>Because <code>activeRegistrationsCount</code> counts only rows with <code>status = 'ACTIVE'</code>, cancelling immediately increases <code>remainingSeats</code> by <code>1</code> across <code>GET /api/events</code>, <code>GET /api/events/:id</code>, and <code>GET /api/events/:id/registrations</code> (organizer roster excludes <code>CANCELLED</code> rows).</li>
+<li>Replacing the Sprint 1 composite unique constraint <code>@@unique([eventId, userId])</code> with a PostgreSQL partial unique index <code>ON "Registration"("eventId", "userId") WHERE status = 'ACTIVE'</code> (<code>AD-05</code>) allows a participant who cancelled to register again (<code>POST /api/events/:id/registrations</code>) as a new <code>ACTIVE</code> row if seats remain, while still blocking duplicate <code>ACTIVE</code> registrations (<code>BR-05</code>).</li>
+<li><strong>Own Registrations History (<code>GET /api/registrations/me</code>):</strong></li>
+<li>Returns <strong>both <code>ACTIVE</code> and <code>CANCELLED</code></strong> registrations belonging to <code>currentUser.id</code> ordered by <code>createdAt DESC</code>, including <code>status</code> and <code>cancelledAt</code> (<code>string | null</code>), so the participant retains visible cancellation history.</li>
+</ul>
+<h4>1.2 Validation, Boundary Cases, and Permissions</h4>
+<ul>
+<li><strong>Ownership & Role (<code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code>):</strong></li>
+<li>Unauthenticated call → <code>401 Unauthorized</code>.</li>
+<li><code>ORGANIZER</code> calling <code>POST /api/registrations/:id/cancel</code> → <code>403 Forbidden</code>.</li>
+<li><code>Participant B</code> calling <code>POST /api/registrations/:id/cancel</code> on <code>Participant A</code>'s registration → <code>403 Forbidden</code>; <code>Participant A</code>'s registration remains <code>ACTIVE</code>.</li>
+<li><strong>State & Time Boundaries:</strong></li>
+<li>Non-existent registration UUID → <code>404 Not Found</code>.</li>
+<li>Double-cancel (<code>status === 'CANCELLED'</code>) → <code>409 Conflict</code>; <code>remainingSeats</code> does not increment twice.</li>
+<li>Cancel at or after <code>event.startAt</code> (<code>now &gt;= startAt</code>) → <code>409 Conflict</code>; registration stays <code>ACTIVE</code>.</li>
+<li>Cancel after <code>event.registrationDeadline</code> (<code>now &gt; registrationDeadline</code>) → <code>409 Conflict</code>; registration stays <code>ACTIVE</code>.</li>
+<li><strong>Re-Registration & Concurrency (<code>BR-04</code>, <code>BR-05</code>, <code>AD-05</code>):</strong></li>
+<li>After cancelling on a full event (<code>capacity = 1</code>), <code>remainingSeats</code> becomes <code>1</code>; either the same participant or another participant can claim the released seat.</li>
+<li>Competing concurrent registrations for the released final seat remain serialized by <code>SELECT ... FOR UPDATE</code> (<code>NFR-03</code>).</li>
+</ul>
+<hr/>
+<h3>2. UI, API, and Data Specifications</h3>
+<h4>2.1 UI Behavior</h4>
+<ul>
+<li><strong>My Registrations View (<code>/my-registrations</code>):</strong></li>
+<li>Displays both <code>ACTIVE</code> and <code>CANCELLED</code> registrations with distinct status badges.</li>
+<li>Shows a <strong>Cancel Registration</strong> button on <code>ACTIVE</code> registrations whose event has not started (and is before <code>registrationDeadline</code> if set).</li>
+<li>Clicking <strong>Cancel Registration</strong> calls <code>POST /api/registrations/:id/cancel</code>, disables the button while in flight, refreshes registrations and event catalog counts, and renders inline error banners on <code>409</code> failures.</li>
+<li>Updates <code>client/src/api.ts</code> (<code>cancelRegistration</code>) from the unused Sprint 1 <code>DELETE</code> stub to <code>POST /api/registrations/:id/cancel</code>.</li>
+</ul>
+<h4>2.2 API Endpoint Specifications</h4>
+<table>
+<thead>
+<tr><th>Method & Path</th><th>Role / Access</th><th>Request Body</th><th>Success Response</th><th>Error Responses</th></tr>
+</thead>
+<tbody>
+<tr><td><code>POST /api/registrations/:id/cancel</code></td><td><code>PARTICIPANT</code> (Owner only)</td><td>None</td><td><code>200 OK</code>&lt;br&gt;<code>{ "registration": { "id": string, "eventId": string, "userId": string, "status": "CANCELLED", "createdAt": string, "cancelledAt": string } }</code></td><td><code>401</code> unauthenticated&lt;br&gt;<code>403</code> <code>ORGANIZER</code> role or non-owner <code>PARTICIPANT</code>&lt;br&gt;<code>404</code> registration not found&lt;br&gt;<code>409</code> already <code>CANCELLED</code>, <code>now &gt;= startAt</code>, or <code>now &gt; registrationDeadline</code></td></tr>
+<tr><td><code>GET /api/registrations/me</code> <em>(extended)</em></td><td><code>PARTICIPANT</code></td><td>None</td><td><code>200 OK</code>&lt;br&gt;`{ "registrations": [ { "id": string, "eventId": string, "status": "ACTIVE" \</td><td>"CANCELLED", "createdAt": string, "cancelledAt": string \</td><td>null, "event": { ... } } ] }`</td><td><code>401</code> unauthenticated&lt;br&gt;<code>403</code> <code>ORGANIZER</code> role</td></tr>
+</tbody>
+</table>
+<h4>2.3 Data Model and Migration (Additive + <code>AD-05</code> Partial Unique Index)</h4>
+<ul>
+<li><strong>Enum Extension (Additive):</strong> <code>ALTER TYPE "RegistrationStatus" ADD VALUE 'CANCELLED';</code></li>
+<li><strong>Column Addition (Additive, Nullable):</strong> <code>Registration.cancelledAt DateTime?</code> (<code>"cancelledAt" TIMESTAMP(3)</code>).</li>
+<li><strong>Partial Unique Index (<code>AD-05</code>, Same Migration Step):</strong></li>
+<li>Drop Sprint 1 unique index <code>"Registration_eventId_userId_key"</code> and create <code>"Registration_eventId_userId_active_key"</code> in the same SQL migration:</li>
+</ul>
+<pre><code>    DROP INDEX IF EXISTS "Registration_eventId_userId_key";
+    CREATE UNIQUE INDEX "Registration_eventId_userId_active_key"
+      ON "Registration" ("eventId", "userId")
+      WHERE "status" = 'ACTIVE';</code></pre>
+<ul>
+<li>Remove <code>@@unique([eventId, userId])</code> from <code>server/prisma/schema.prisma</code> (documented with inline comment referencing the partial unique index in SQL migration).</li>
+<li>Update <code>server/src/routes/registrations.routes.ts</code> (<code>registerHandler</code>) from <code>findUnique({ where: { eventId_userId } })</code> to <code>findFirst({ where: { eventId: id, userId, status: RegistrationStatus.ACTIVE } })</code>.</li>
+<li><strong>Unchanged Layers:</strong> <code>User</code>, <code>Session</code>, <code>auth.routes.ts</code>, <code>health.routes.ts</code>, and <code>seed.ts</code> require <strong>no changes</strong>.</li>
+</ul>
+<hr/>
+<h3>3. Acceptance Criteria (<code>AC</code>)</h3>
+<table>
+<thead>
+<tr><th>AC ID</th><th>Criterion (Observable Expected Outcome)</th><th>Linked Req</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>AC-F05-01</strong></td><td>Given an authenticated <code>PARTICIPANT</code> holding an <code>ACTIVE</code> registration for a future event (before <code>startAt</code> and before <code>registrationDeadline</code> if set), when <code>POST /api/registrations/:id/cancel</code> is called, then the server responds <code>200 OK</code>, updates <code>status = 'CANCELLED'</code> and non-null <code>cancelledAt</code> in PostgreSQL, increases <code>remainingSeats</code> by <code>1</code>, and removes the participant from the organizer's active roster (<code>GET /api/events/:id/registrations</code>).</td><td><code>FR-07</code>, <code>BR-04</code>, <code>NFR-04</code></td></tr>
+<tr><td><strong>AC-F05-02</strong></td><td>Given a registration that is already <code>CANCELLED</code>, when the owning <code>PARTICIPANT</code> calls <code>POST /api/registrations/:id/cancel</code> again, then the server responds <code>409 Conflict</code> and <code>remainingSeats</code> remains unchanged.</td><td><code>FR-07</code>, <code>BR-04</code></td></tr>
+<tr><td><strong>AC-F05-03</strong></td><td>Given an <code>ACTIVE</code> registration for an event whose <code>startAt &lt;= now</code>, when the owning <code>PARTICIPANT</code> calls <code>POST /api/registrations/:id/cancel</code>, then the server responds <code>409 Conflict</code> and the registration remains <code>ACTIVE</code>.</td><td><code>FR-07</code></td></tr>
+<tr><td><strong>AC-F05-04</strong></td><td>Given a <code>PARTICIPANT</code> who cancelled their registration for a <code>PUBLISHED</code> event with <code>remainingSeats &gt;= 1</code>, when the same <code>PARTICIPANT</code> calls <code>POST /api/events/:id/registrations</code>, then a new <code>ACTIVE</code> registration is created (<code>201 Created</code>), while a subsequent duplicate registration still returns <code>409 Conflict</code> (<code>BR-05</code>).</td><td><code>FR-07</code>, <code>BR-05</code>, <code>AD-05</code></td></tr>
+<tr><td><strong>AC-F05-05</strong></td><td>Given a full <code>PUBLISHED</code> event (<code>capacity = 1</code>) where <code>Participant A</code> cancels their <code>ACTIVE</code> registration, when <code>Participant B</code> (or competing participants concurrently) calls <code>POST /api/events/:id/registrations</code>, then exactly one registration succeeds (<code>201 Created</code>) and <code>activeRegistrationsCount</code> never exceeds <code>capacity</code>.</td><td><code>FR-07</code>, <code>BR-04</code>, <code>NFR-03</code></td></tr>
+<tr><td><strong>AC-F05-06</strong></td><td>Given <code>Participant A</code> and <code>Participant B</code>, when <code>Participant B</code> calls <code>POST /api/registrations/:id/cancel</code> on <code>Participant A</code>'s registration, or an <code>ORGANIZER</code> calls it, or an unauthenticated client calls it, then the server responds <code>403 Forbidden</code> (or <code>401 Unauthorized</code>) and <code>Participant A</code>'s registration remains <code>ACTIVE</code>.</td><td><code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code></td></tr>
+<tr><td><strong>AC-F05-07</strong></td><td>Given a <code>PARTICIPANT</code> with both <code>ACTIVE</code> and <code>CANCELLED</code> registrations, when calling <code>GET /api/registrations/me</code>, then the response returns <code>200 OK</code> including both statuses and <code>cancelledAt</code> (and never exposes another participant's registrations).</td><td><code>FR-05</code>, <code>FR-07</code>, <code>BR-07</code></td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>4. Software Test Specification (<code>STS</code>)</h3>
+<table>
+<thead>
+<tr><th>Test ID</th><th>Linked AC</th><th>Test Level</th><th>Preconditions / Input</th><th>Action</th><th>Expected Result</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>TEST-F05-01</strong></td><td><code>AC-F05-01</code>, <code>AC-F05-07</code></td><td>API/DB Integration</td><td><code>PUBLISHED</code> future event (<code>capacity: 2</code>); <code>Participant A</code> registered (<code>ACTIVE</code>)</td><td>Call <code>POST /api/registrations/:id/cancel</code>, then <code>GET /api/events/:eventId</code>, <code>GET /api/events/:eventId/registrations</code> (as Owner), and <code>GET /api/registrations/me</code></td><td>Cancel returns <code>200</code> (<code>status: "CANCELLED"</code>, non-null <code>cancelledAt</code>); <code>remainingSeats</code> restores from <code>1</code> to <code>2</code>; active roster count becomes <code>0</code>; <code>/registrations/me</code> includes the <code>CANCELLED</code> record</td></tr>
+<tr><td><strong>TEST-F05-02</strong></td><td><code>AC-F05-02</code></td><td>API/DB Integration</td><td>Registration already <code>CANCELLED</code></td><td>Call <code>POST /api/registrations/:id/cancel</code> a second time</td><td>Returns <code>409 Conflict</code>; <code>remainingSeats</code> unchanged</td></tr>
+<tr><td><strong>TEST-F05-03</strong></td><td><code>AC-F05-03</code></td><td>API/DB Integration</td><td><code>PUBLISHED</code> event whose <code>startAt</code> is in the past; <code>Participant A</code> holds <code>ACTIVE</code> registration</td><td>Call <code>POST /api/registrations/:id/cancel</code></td><td>Returns <code>409 Conflict</code>; DB row stays <code>ACTIVE</code> with <code>cancelledAt = null</code></td></tr>
+<tr><td><strong>TEST-F05-04</strong></td><td><code>AC-F05-04</code></td><td>API/DB Integration</td><td><code>Participant A</code> registered then cancelled on <code>Event 1</code> (<code>capacity: 2</code>)</td><td><code>Participant A</code> calls <code>POST /api/events/:id/registrations</code> once, then a second time</td><td>First re-registration returns <code>201 Created</code> (<code>ACTIVE</code>); second attempt returns <code>409 Conflict</code>; DB has 1 <code>CANCELLED</code> row and 1 <code>ACTIVE</code> row</td></tr>
+<tr><td><strong>TEST-F05-05</strong></td><td><code>AC-F05-05</code></td><td>API Concurrency Integration</td><td><code>PUBLISHED</code> event (<code>capacity: 1</code>) filled by <code>Participant A</code></td><td><code>Participant A</code> cancels; then 5 participants (<code>P1..P5</code>) fire <code>POST /api/events/:id/registrations</code> concurrently via <code>Promise.all</code></td><td>Exactly 1 returns <code>201 Created</code>, 4 return <code>409 Conflict</code>; DB has exactly 1 <code>ACTIVE</code> registration</td></tr>
+<tr><td><strong>TEST-F05-06</strong></td><td><code>AC-F05-06</code></td><td>API/DB Integration</td><td><code>Participant A</code> owns <code>ACTIVE</code> registration <code>R1</code>; <code>Participant B</code> and <code>ORGANIZER</code> logged in; unauthenticated client</td><td>Call <code>POST /api/registrations/R1/cancel</code> as <code>Participant B</code>, as <code>ORGANIZER</code>, and without cookie</td><td><code>403</code>, <code>403</code>, and <code>401</code> respectively; <code>R1</code> remains <code>ACTIVE</code> in PostgreSQL</td></tr>
+<tr><td><strong>TEST-F05-07</strong></td><td><code>AC-F05-01</code>, <code>AC-F05-07</code></td><td>UI / Integration</td><td>Logged-in <code>PARTICIPANT</code> on My Registrations screen</td><td>Click <strong>Cancel Registration</strong> on an <code>ACTIVE</code> registration</td><td>Calls <code>POST /api/registrations/:id/cancel</code>, updates badge to <code>CANCELLED</code>, and refreshes available seats</td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>5. Impact on Sprint 1 Behavior & Regression Protection</h3>
+<ul>
+<li><strong>Sprint 1 Behaviors That Must Remain Unchanged:</strong></li>
+<li><code>POST /api/events/:id/registrations</code> continues to enforce <code>BR-03</code> (<code>DRAFT</code> → <code>404</code>), <code>BR-04</code> (full capacity → <code>409</code>, last-seat lock), <code>BR-05</code> (duplicate <code>ACTIVE</code> → <code>409</code>), and <code>BR-06</code> (<code>ORGANIZER</code> → <code>403</code>).</li>
+<li><code>PATCH /api/events/:id/capacity</code> (<code>BR-01</code>) continues to compare <code>newCapacity</code> against <code>ACTIVE</code> registrations only (cancelled registrations do not block capacity reduction).</li>
+<li><code>GET /api/events/:id/registrations</code> (<code>F-04</code>) continues to list only <code>ACTIVE</code> registrants and never exposes <code>passwordHash</code>.</li>
+<li><strong>Protecting Sprint 1 Regression Suites:</strong></li>
+<li><code>server/tests/registrations.test.ts</code> (6 tests including <code>TEST-F03-04</code> concurrency), <code>server/tests/events.test.ts</code> (6 tests), <code>server/tests/roster-and-health.test.ts</code> (5 tests), <code>server/tests/auth.test.ts</code> (7 tests), <code>server/tests/seed-config.test.ts</code> (9 tests), <code>client/src/App.test.tsx</code> (2 tests), <code>client/src/demoLogin.test.ts</code> (3 tests).</li>
+</ul>
+<hr/>
+<h3>6. Definition of Done (DoD) and Revision History</h3>
+<h4>6.1 Definition of Done</h4>
+<ul>
+<li>Pre-implementation contract reviewed and merged into <code>staging</code> prior to implementation.</li>
+<li>Failing tests (<code>TEST-F05-01</code>..<code>TEST-F05-07</code>) committed as a RED commit with raw log saved in <code>docs/evidence/f-05-red.txt</code>.</li>
+<li>Additive SQL migration (with partial unique index replacing <code>Registration_eventId_userId_key</code>) verified on local PostgreSQL containing existing Sprint 1 rows.</li>
+<li>Implementation committed as a separate GREEN commit with full server + client regression suites passing (<code>docs/evidence/f-05-green.txt</code>).</li>
+<li>Reviewed and approved by teammate on GitHub PR into <code>staging</code>.</li>
+</ul>
+<h4>6.2 Contract Revision History</h4>
+<table>
+<thead>
+<tr><th>Version</th><th>Date</th><th>Author</th><th>Summary of Change</th></tr>
+</thead>
+<tbody>
+<tr><td><code>v1.0</code></td><td>2026-11-28</td><td>Pimchaya Suprateravarnit</td><td>Initial pre-implementation contract for <code>F-05: Participant Registration Cancellation and Seat Release</code> (aligned with <code>FR-07</code>, <code>FR-08</code>, and <code>AD-05</code>).</td></tr>
+</tbody>
+</table>
+<hr/>
+<h2>Sprint 2 Feature Engineering Contract — F-06: Event Registration Deadline Enforcement</h2>
+<ul>
+<li><strong>Feature ID:</strong> <code>F-06</code></li>
+<li><strong>Feature Name:</strong> Event Registration Deadline Enforcement</li>
+<li><strong>Target Sprint:</strong> Sprint 2 (Deliverable 2)</li>
+<li><strong>Linked Requirements:</strong> <code>FR-08</code>, <code>FR-07</code>, <code>BR-02</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code>, <code>NFR-04</code></li>
+<li><strong>Linked Issue:</strong> <code>#42</code></li>
+<li><strong>Contract Version:</strong> <code>v1.0</code> (Pre-implementation specification)</li>
+</ul>
+<hr/>
+<h3>1. Feature-Level Software Design Specification (Feature SDS)</h3>
+<h4>1.1 Overview and Workflow</h4>
+<p><code>F-06</code> allows an <code>ORGANIZER</code> to configure an optional <code>registrationDeadline</code> timestamp on an event and enforces that cutoff on the backend for both new registrations and registration cancellations (<code>FR-08</code>):</p>
+<ul>
+<li><strong>Create Draft Event with Optional Deadline (<code>POST /api/events</code>):</strong></li>
+<li><code>registrationDeadline</code> is <strong>optional</strong> (<code>undefined</code> or <code>null</code> means no separate deadline; registration/cancellation remains governed by <code>startAt</code> and <code>status</code>).</li>
+<li>When provided, <code>registrationDeadline</code> must be a valid ISO-8601 timestamp satisfying <code>registrationDeadline &lt;= startAt</code>; otherwise the backend rejects with <code>400 Bad Request</code>.</li>
+<li><strong>Publish Event Deadline Guard (<code>POST /api/events/:id/publish</code>):</strong></li>
+<li>Preserves Sprint 1 <code>BR-02</code> (<code>startAt &gt; now</code>).</li>
+<li>Additionally, if <code>event.registrationDeadline !== null</code>, verifies <code>event.registrationDeadline &gt; now</code> relative to the server clock; if the deadline is already in the past (<code>registrationDeadline &lt;= now</code>), rejects with <code>400 Bad Request</code> and keeps the event in <code>DRAFT</code>.</li>
+<li><strong>Cutoff Enforcement on Registration (<code>POST /api/events/:id/registrations</code>):</strong></li>
+<li>Inside the <code>FOR UPDATE</code> registration transaction, after confirming <code>event.status === 'PUBLISHED'</code>:</li>
+<li>If <code>event.registrationDeadline !== null && now &gt; event.registrationDeadline</code>, rejects with <code>409 Conflict</code> (<code>"Registration deadline has passed"</code>).</li>
+<li>If <code>event.registrationDeadline === null && now &gt;= event.startAt</code>, rejects with <code>409 Conflict</code> (<code>"Event has already started"</code>).</li>
+<li><strong>Cutoff Enforcement on Cancellation (<code>POST /api/registrations/:id/cancel</code>):</strong></li>
+<li>Per <code>FR-08</code> (<code>docs/srs.md:59</code>), if <code>event.registrationDeadline !== null && now &gt; event.registrationDeadline</code>, rejects cancellation with <code>409 Conflict</code> (<code>"Cannot cancel registration after registration deadline"</code>), leaving the registration <code>ACTIVE</code>.</li>
+<li><strong>Visibility of Deadline:</strong></li>
+<li><code>GET /api/events</code>, <code>GET /api/events/:id</code>, <code>GET /api/organizer/events</code>, <code>POST /api/events</code>, and <code>GET /api/registrations/me</code> (event summary) include <code>registrationDeadline: string | null</code>.</li>
+</ul>
+<h4>1.2 Validation, Boundary Cases, and Permissions</h4>
+<ul>
+<li><strong>Optionality & Backward Compatibility:</strong> Omitting <code>registrationDeadline</code> on <code>POST /api/events</code> persists <code>null</code> and succeeds (<code>201 Created</code>), keeping all Sprint 1 clients and tests 100% compatible.</li>
+<li><strong>Temporal Boundary Cases:</strong></li>
+<li><code>registrationDeadline === startAt</code> → <strong>valid</strong> (<code>&lt;=</code>).</li>
+<li><code>registrationDeadline &gt; startAt</code> → <strong><code>400 Bad Request</code></strong>.</li>
+<li>Unparseable date string for <code>registrationDeadline</code> → <strong><code>400 Bad Request</code></strong>.</li>
+<li>Publishing a <code>DRAFT</code> event with <code>startAt &gt; now</code> but <code>registrationDeadline &lt;= now</code> → <strong><code>400 Bad Request</code></strong> (stays <code>DRAFT</code>).</li>
+<li>Registering or cancelling when <code>now &lt;= registrationDeadline</code> → <strong>allowed</strong> (subject to capacity/status).</li>
+<li>Registering or cancelling when <code>now &gt; registrationDeadline</code> → <strong><code>409 Conflict</code></strong>; DB state unchanged.</li>
+<li><strong>Role & Ownership (<code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code>):</strong></li>
+<li>Unauthenticated requests → <code>401 Unauthorized</code>.</li>
+<li>Only <code>ORGANIZER</code> can set <code>registrationDeadline</code> on event creation/edit; <code>PARTICIPANT</code> receives <code>403 Forbidden</code>.</li>
+</ul>
+<hr/>
+<h3>2. UI, API, and Data Specifications</h3>
+<h4>2.1 UI Behavior</h4>
+<ul>
+<li><strong>Organizer Create Event Form (<code>/organizer/events</code>):</strong> Adds an optional <strong>Registration Deadline</strong> datetime input (<code>registrationDeadline</code>); leaving it empty submits <code>null</code>.</li>
+<li><strong>Event Catalog & Detail (<code>/events</code>, <code>/events/:id</code>):</strong> Displays the registration deadline when present; if <code>now &gt; registrationDeadline</code>, displays a <strong>"Deadline Passed"</strong> badge and disables the <strong>Register</strong> button (backend independently enforces <code>409 Conflict</code>).</li>
+<li><strong>My Registrations (<code>/my-registrations</code>):</strong> Shows the deadline and disables <strong>Cancel Registration</strong> when <code>now &gt; registrationDeadline</code> (backend independently enforces <code>409 Conflict</code>).</li>
+</ul>
+<h4>2.2 API Endpoint Specifications</h4>
+<table>
+<thead>
+<tr><th>Method & Path</th><th>Role / Access</th><th>Request Body / Addition</th><th>Success Response</th><th>Error Responses</th></tr>
+</thead>
+<tbody>
+<tr><td><code>POST /api/events</code> <em>(extended)</em></td><td><code>ORGANIZER</code></td><td>Optional `registrationDeadline?: string \</td><td>null`</td><td><code>201 Created</code>&lt;br&gt;`{ "event": { ..., "registrationDeadline": string \</td><td>null } }`</td><td><code>400</code> invalid date or <code>registrationDeadline &gt; startAt</code>&lt;br&gt;<code>401</code> / <code>403</code> auth/role</td></tr>
+<tr><td><code>POST /api/events/:id/publish</code> <em>(extended)</em></td><td><code>ORGANIZER</code> (Owner)</td><td>None</td><td><code>200 OK</code>&lt;br&gt;<code>{ "event": { id, status: "PUBLISHED", title, registrationDeadline } }</code></td><td><code>400</code> <code>startAt &lt;= now</code> or <code>registrationDeadline &lt;= now</code></td></tr>
+<tr><td><code>POST /api/events/:id/registrations</code> <em>(extended)</em></td><td><code>PARTICIPANT</code></td><td>None</td><td><code>201 Created</code> (when before deadline)</td><td><code>409</code> <code>now &gt; registrationDeadline</code> or <code>now &gt;= startAt</code></td></tr>
+<tr><td><code>POST /api/registrations/:id/cancel</code> <em>(extended)</em></td><td><code>PARTICIPANT</code> (Owner)</td><td>None</td><td><code>200 OK</code> (when before deadline)</td><td><code>409</code> <code>now &gt; registrationDeadline</code> or <code>now &gt;= startAt</code></td></tr>
+</tbody>
+</table>
+<h4>2.3 Data Model and Migration (Additive)</h4>
+<ul>
+<li><strong>Column Addition (Additive, Nullable):</strong></li>
+<li><code>Event.registrationDeadline DateTime?</code> (<code>ALTER TABLE "Event" ADD COLUMN "registrationDeadline" TIMESTAMP(3);</code>).</li>
+<li>Existing Sprint 1 <code>Event</code> rows default to <code>NULL</code> with zero data loss or rewrite.</li>
+<li><strong>Unchanged Layers:</strong> <code>User</code>, <code>Session</code>, <code>auth.routes.ts</code>, <code>health.routes.ts</code>, and <code>seed.ts</code> require <strong>no changes</strong>.</li>
+</ul>
+<hr/>
+<h3>3. Acceptance Criteria (<code>AC</code>)</h3>
+<table>
+<thead>
+<tr><th>AC ID</th><th>Criterion (Observable Expected Outcome)</th><th>Linked Req</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>AC-F06-01</strong></td><td>Given an authenticated <code>ORGANIZER</code>, when <code>POST /api/events</code> is called with a valid <code>registrationDeadline &lt;= startAt</code>, then the event is stored in PostgreSQL with <code>registrationDeadline</code> persisted and returned (<code>201 Created</code>); when <code>registrationDeadline</code> is omitted or <code>null</code>, it is stored as <code>null</code> (<code>201 Created</code>).</td><td><code>FR-08</code>, <code>NFR-04</code></td></tr>
+<tr><td><strong>AC-F06-02</strong></td><td>Given an authenticated <code>ORGANIZER</code>, when <code>POST /api/events</code> is called with <code>registrationDeadline &gt; startAt</code> or an invalid date string, then the server responds <code>400 Bad Request</code> and no event is saved.</td><td><code>FR-08</code>, <code>BR-02</code></td></tr>
+<tr><td><strong>AC-F06-03</strong></td><td>Given a <code>DRAFT</code> event with <code>startAt &gt; now</code> and <code>registrationDeadline &lt;= now</code>, when the owning <code>ORGANIZER</code> calls <code>POST /api/events/:id/publish</code>, then the server responds <code>400 Bad Request</code> and the event remains <code>DRAFT</code>.</td><td><code>FR-08</code>, <code>BR-02</code></td></tr>
+<tr><td><strong>AC-F06-04</strong></td><td>Given a <code>PUBLISHED</code> event whose <code>registrationDeadline</code> is in the past (<code>now &gt; registrationDeadline</code>) and has remaining seats, when an authenticated <code>PARTICIPANT</code> calls <code>POST /api/events/:id/registrations</code>, then the server responds <code>409 Conflict</code> and no registration row is created.</td><td><code>FR-08</code></td></tr>
+<tr><td><strong>AC-F06-05</strong></td><td>Given a <code>PUBLISHED</code> event whose <code>registrationDeadline</code> is in the past (<code>now &gt; registrationDeadline</code>), when a <code>PARTICIPANT</code> holding an <code>ACTIVE</code> registration calls <code>POST /api/registrations/:id/cancel</code>, then the server responds <code>409 Conflict</code> and the registration remains <code>ACTIVE</code>.</td><td><code>FR-08</code>, <code>FR-07</code></td></tr>
+<tr><td><strong>AC-F06-06</strong></td><td>Given a <code>PUBLISHED</code> event with <code>registrationDeadline &gt; now</code>, when an authenticated <code>PARTICIPANT</code> registers and subsequently cancels before <code>registrationDeadline</code>, then both operations succeed (<code>201 Created</code> and <code>200 OK</code>).</td><td><code>FR-08</code>, <code>FR-07</code></td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>4. Software Test Specification (<code>STS</code>)</h3>
+<table>
+<thead>
+<tr><th>Test ID</th><th>Linked AC</th><th>Test Level</th><th>Preconditions / Input</th><th>Action</th><th>Expected Result</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>TEST-F06-01</strong></td><td><code>AC-F06-01</code>, <code>AC-F06-02</code></td><td>API/DB Integration</td><td>Logged-in <code>ORGANIZER</code>; payloads with (a) <code>registrationDeadline = startAt - 1h</code>, (b) <code>registrationDeadline = startAt</code>, (c) omitted, (d) <code>registrationDeadline = startAt + 1h</code>, (e) <code>"not-a-date"</code></td><td>Call <code>POST /api/events</code> for each payload</td><td>(a), (b), (c) return <code>201 Created</code> with expected <code>registrationDeadline</code>; (d) and (e) return <code>400 Bad Request</code> with no row inserted</td></tr>
+<tr><td><strong>TEST-F06-02</strong></td><td><code>AC-F06-03</code></td><td>API/DB Integration</td><td><code>DRAFT</code> event owned by <code>ORGANIZER</code> with <code>startAt = now + 2d</code> and <code>registrationDeadline = now - 1h</code></td><td>Call <code>POST /api/events/:id/publish</code></td><td>Returns <code>400 Bad Request</code>; event remains <code>DRAFT</code> in DB</td></tr>
+<tr><td><strong>TEST-F06-03</strong></td><td><code>AC-F06-04</code></td><td>API/DB Integration</td><td><code>PUBLISHED</code> event (<code>capacity: 10</code>, <code>startAt = now + 2d</code>, <code>registrationDeadline = now - 5m</code> seeded in DB); logged-in <code>PARTICIPANT</code></td><td>Call <code>POST /api/events/:id/registrations</code></td><td>Returns <code>409 Conflict</code>; 0 registrations created in DB</td></tr>
+<tr><td><strong>TEST-F06-04</strong></td><td><code>AC-F06-05</code></td><td>API/DB Integration</td><td><code>PUBLISHED</code> event (<code>startAt = now + 2d</code>) where <code>Participant A</code> has an <code>ACTIVE</code> registration, then <code>registrationDeadline</code> is set to <code>now - 5m</code> in DB</td><td><code>Participant A</code> calls <code>POST /api/registrations/:id/cancel</code></td><td>Returns <code>409 Conflict</code>; registration stays <code>ACTIVE</code> in DB</td></tr>
+<tr><td><strong>TEST-F06-05</strong></td><td><code>AC-F06-06</code></td><td>API/DB Integration</td><td><code>PUBLISHED</code> event with <code>registrationDeadline = now + 1d</code> and <code>startAt = now + 2d</code>; logged-in <code>PARTICIPANT</code></td><td>Call <code>POST /api/events/:id/registrations</code> then <code>POST /api/registrations/:id/cancel</code></td><td>Register returns <code>201 Created</code>; cancel returns <code>200 OK</code> (<code>status: "CANCELLED"</code>)</td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>5. Impact on Sprint 1 Behavior & Regression Protection</h3>
+<ul>
+<li><strong>Sprint 1 Behaviors That Must Remain Unchanged:</strong></li>
+<li>Creating an event without <code>registrationDeadline</code> (<code>POST /api/events</code>) continues to return <code>201 Created</code> with <code>status: "DRAFT"</code>.</li>
+<li>Publishing an event with <code>registrationDeadline = null</code> continues to check <code>startAt &gt; now</code> (<code>BR-02</code>) identically to Sprint 1.</li>
+<li>Registering for an event with <code>registrationDeadline = null</code> and future <code>startAt</code> continues to follow all Sprint 1 <code>F-03</code> rules.</li>
+<li><strong>Protecting Sprint 1 Regression Suites:</strong></li>
+<li><code>server/tests/events.test.ts</code> (6 tests), <code>server/tests/registrations.test.ts</code> (6 tests), <code>server/tests/roster-and-health.test.ts</code> (5 tests), <code>server/tests/auth.test.ts</code> (7 tests), <code>server/tests/seed-config.test.ts</code> (9 tests).</li>
+</ul>
+<hr/>
+<h3>6. Definition of Done (DoD) and Revision History</h3>
+<h4>6.1 Definition of Done</h4>
+<ul>
+<li>Pre-implementation contract reviewed and merged into <code>staging</code> prior to implementation.</li>
+<li>Failing tests (<code>TEST-F06-01</code>..<code>TEST-F06-05</code>) committed as a RED commit (<code>docs/evidence/f-06-red.txt</code>).</li>
+<li>Additive migration (<code>Event.registrationDeadline</code>) applied cleanly on PostgreSQL with existing Sprint 1 data.</li>
+<li>Implementation committed as a separate GREEN commit with full server + client regression suites passing (<code>docs/evidence/f-06-green.txt</code>).</li>
+<li>Reviewed and approved by teammate on GitHub PR into <code>staging</code>.</li>
+</ul>
+<h4>6.2 Contract Revision History</h4>
+<table>
+<thead>
+<tr><th>Version</th><th>Date</th><th>Author</th><th>Summary of Change</th></tr>
+</thead>
+<tbody>
+<tr><td><code>v1.0</code></td><td>2026-11-28</td><td>Pimchaya Suprateravarnit</td><td>Initial pre-implementation contract for <code>F-06: Event Registration Deadline Enforcement</code> (aligned with <code>FR-08</code>).</td></tr>
+</tbody>
+</table>
+<hr/>
+<h2>Sprint 2 Feature Engineering Contract — F-07: Event Editing, Registration Closing, and Catalog Search/Filtering</h2>
+<ul>
+<li><strong>Feature ID:</strong> <code>F-07</code></li>
+<li><strong>Feature Name:</strong> Event Editing, Registration Closing, and Catalog Search/Filtering</li>
+<li><strong>Target Sprint:</strong> Sprint 2 (Deliverable 2)</li>
+<li><strong>Linked Requirements:</strong> <code>FR-09</code>, <code>FR-02</code>, <code>FR-03</code>, <code>BR-01</code>, <code>BR-02</code>, <code>BR-03</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code>, <code>NFR-04</code></li>
+<li><strong>Linked Issue:</strong> <code>#42</code></li>
+<li><strong>Contract Version:</strong> <code>v1.0</code> (Pre-implementation specification)</li>
+</ul>
+<hr/>
+<h3>1. Feature-Level Software Design Specification (Feature SDS)</h3>
+<h4>1.1 Overview and Workflow</h4>
+<p><code>F-07</code> adds three organizer/participant lifecycle capabilities (<code>FR-09</code>):</p>
+<ul>
+<li><strong>Edit Event Details (<code>PATCH /api/events/:id</code>):</strong></li>
+<li>Requires an authenticated <code>ORGANIZER</code> who owns the event (<code>event.organizerId === currentUser.id</code>, <code>BR-06</code>, <code>BR-07</code>).</li>
+<li>Allowed when <code>event.status</code> is <code>DRAFT</code> or <code>PUBLISHED</code>; rejected with <code>409 Conflict</code> when <code>event.status === 'CLOSED'</code>.</li>
+<li>Accepts partial updates to <code>title</code>, <code>description</code>, <code>category</code> (<code>WORKSHOP</code> | <code>SEMINAR</code>), <code>location</code>, <code>startAt</code>, <code>endAt</code>, <code>capacity</code>, and <code>registrationDeadline</code> (explicit <code>null</code> clears the deadline).</li>
+<li>Merges supplied fields with existing event fields and validates all domain invariants before persisting:</li>
+<li>Non-empty trimmed strings for <code>title</code>, <code>description</code>, <code>location</code> (<code>400</code> if blank).</li>
+<li><code>category</code> in <code>{ WORKSHOP, SEMINAR }</code> (<code>400</code> otherwise).</li>
+<li><code>endAt &gt; startAt</code> (<code>BR-02</code>, <code>400</code> otherwise).</li>
+<li>If <code>event.status === 'PUBLISHED'</code>, merged <code>startAt</code> must remain in the future (<code>startAt &gt; now</code>, <code>400</code> otherwise).</li>
+<li>If merged <code>registrationDeadline !== null</code>, must satisfy <code>registrationDeadline &lt;= startAt</code> (<code>400</code> otherwise).</li>
+<li><strong>Capacity validation (reuses exact Sprint 1 <code>BR-01</code> logic from <code>PATCH /api/events/:id/capacity</code>):</strong> <code>1 &lt;= capacity &lt;= 500</code> integer (<code>400</code> otherwise) and <code>capacity &gt;= activeRegistrationsCount</code> (<code>409 Conflict</code> otherwise).</li>
+<li><strong>Close Event Registration (<code>POST /api/events/:id/close</code>):</strong></li>
+<li>Requires an authenticated <code>ORGANIZER</code> who owns the event (<code>BR-06</code>, <code>BR-07</code>).</li>
+<li>Transitions <code>PUBLISHED -&gt; CLOSED</code> (<code>EventStatus.CLOSED</code>).</li>
+<li>Rejects <code>DRAFT</code> or already-<code>CLOSED</code> events with <code>409 Conflict</code>. Closing is irreversible (cannot reopen to <code>PUBLISHED</code>).</li>
+<li>Effects of <code>CLOSED</code>:</li>
+<li><code>POST /api/events/:id/registrations</code> rejects new registrations with <code>409 Conflict</code> (<code>"Event registration is closed"</code>).</li>
+<li><code>GET /api/events</code> and <code>GET /api/events/:id</code> continue to display <code>CLOSED</code> events with <code>status: "CLOSED"</code> (while <code>DRAFT</code> remains strictly hidden per <code>BR-03</code>).</li>
+<li>Existing <code>ACTIVE</code> registrations, organizer roster (<code>GET /api/events/:id/registrations</code>), and Sprint 3 attendance check-in (<code>F-08</code>) remain intact.</li>
+<li><strong>Catalog Search and Filtering (<code>GET /api/events</code>):</strong></li>
+<li>Supports optional query parameters:</li>
+<li><code>category</code>: <code>WORKSHOP</code> or <code>SEMINAR</code> (invalid non-empty value returns <code>400 Bad Request</code>).</li>
+<li><code>q</code>: case-insensitive substring match against <code>title</code>, <code>description</code>, or <code>location</code>.</li>
+<li><code>availableOnly</code>: when <code>"true"</code>, returns only events where <code>status === 'PUBLISHED'</code> AND <code>remainingSeats &gt; 0</code> (and <code>registrationDeadline === null || now &lt;= registrationDeadline</code>).</li>
+<li>When no query parameters are supplied, returns visible non-draft events (<code>PUBLISHED</code>, <code>CLOSED</code>) ordered by <code>startAt ASC</code> — preserving 100% of Sprint 1 behavior when only <code>DRAFT</code> and <code>PUBLISHED</code> events exist.</li>
+</ul>
+<h4>1.2 Validation, Boundary Cases, and Permissions</h4>
+<ul>
+<li><strong>Role & Ownership (<code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code>):</strong></li>
+<li>Unauthenticated calls → <code>401 Unauthorized</code>.</li>
+<li><code>PARTICIPANT</code> calling <code>PATCH /api/events/:id</code> or <code>POST /api/events/:id/close</code> → <code>403 Forbidden</code>.</li>
+<li><code>Organizer B</code> calling <code>PATCH /api/events/:id</code> or <code>POST /api/events/:id/close</code> on <code>Organizer A</code>'s event → <code>403 Forbidden</code>; event unmodified.</li>
+<li><strong>Boundary Cases:</strong></li>
+<li>Unknown event ID → <code>404 Not Found</code>.</li>
+<li>Empty update body <code>{}</code> on <code>PATCH /api/events/:id</code> → <code>400 Bad Request</code> (<code>"At least one updatable field is required"</code>).</li>
+<li><code>PATCH /api/events/:id</code> reducing <code>capacity</code> below <code>activeRegistrationsCount</code> → <code>409 Conflict</code> (identical to <code>PATCH /api/events/:id/capacity</code>).</li>
+<li><code>POST /api/events/:id/close</code> on <code>DRAFT</code> or <code>CLOSED</code> → <code>409 Conflict</code>.</li>
+<li><code>GET /api/events?category=INVALID</code> → <code>400 Bad Request</code>.</li>
+</ul>
+<hr/>
+<h3>2. UI, API, and Data Specifications</h3>
+<h4>2.1 UI Behavior</h4>
+<ul>
+<li><strong>Event Catalog (<code>/events</code>):</strong> Adds search bar (<code>q</code>), category filter dropdown (<code>All</code>, <code>WORKSHOP</code>, <code>SEMINAR</code>), and <strong>"Available Seats Only"</strong> toggle (<code>availableOnly=true</code>). Displays a <strong><code>CLOSED</code></strong> badge and disabled register action on closed events.</li>
+<li><strong>Organizer Workspace (<code>/organizer/events</code>):</strong> Adds <strong>Edit</strong> modal/form (<code>PATCH /api/events/:id</code>) on <code>DRAFT</code> and <code>PUBLISHED</code> events and a <strong>Close Registration</strong> button (<code>POST /api/events/:id/close</code>) on <code>PUBLISHED</code> events (replacing the unused <code>cancelEvent</code> stub in <code>client/src/api.ts</code>).</li>
+</ul>
+<h4>2.2 API Endpoint Specifications</h4>
+<table>
+<thead>
+<tr><th>Method & Path</th><th>Role / Access</th><th>Request Body / Query</th><th>Success Response</th><th>Error Responses</th></tr>
+</thead>
+<tbody>
+<tr><td><code>PATCH /api/events/:id</code></td><td><code>ORGANIZER</code> (Owner)</td><td>Partial <code>{ title, description, category, location, startAt, endAt, capacity, registrationDeadline }</code></td><td><code>200 OK</code>&lt;br&gt;<code>{ "event": { id, title, description, category, location, startAt, endAt, registrationDeadline, capacity, status, activeRegistrationsCount, remainingSeats } }</code></td><td><code>400</code> invalid fields/bounds/schedule&lt;br&gt;<code>401</code> / <code>403</code> auth/role/owner&lt;br&gt;<code>404</code> not found&lt;br&gt;<code>409</code> <code>CLOSED</code> event or <code>capacity &lt; activeCount</code></td></tr>
+<tr><td><code>POST /api/events/:id/close</code></td><td><code>ORGANIZER</code> (Owner)</td><td>None</td><td><code>200 OK</code>&lt;br&gt;<code>{ "event": { id, title, status: "CLOSED" } }</code></td><td><code>401</code> / <code>403</code> auth/role/owner&lt;br&gt;<code>404</code> not found&lt;br&gt;<code>409</code> not <code>PUBLISHED</code> (e.g., <code>DRAFT</code> or already <code>CLOSED</code>)</td></tr>
+<tr><td><code>GET /api/events</code> <em>(extended)</em></td><td>Authenticated (<code>ORGANIZER</code>, <code>PARTICIPANT</code>)</td><td>Optional `?category=WORKSHOP\</td><td>SEMINAR&q=...&availableOnly=true`</td><td><code>200 OK</code>&lt;br&gt;<code>{ "events": [ ...matching PUBLISHED/CLOSED events ] }</code></td><td><code>400</code> invalid <code>category</code> filter&lt;br&gt;<code>401</code> unauthenticated</td></tr>
+</tbody>
+</table>
+<h4>2.3 Data Model and Migration (Additive)</h4>
+<ul>
+<li><strong>Enum Extension (Additive):</strong> <code>ALTER TYPE "EventStatus" ADD VALUE 'CLOSED';</code></li>
+<li><strong>Unchanged Layers:</strong> <code>User</code>, <code>Session</code>, <code>Registration</code> table schema, <code>auth.routes.ts</code>, <code>health.routes.ts</code>, <code>PATCH /api/events/:id/capacity</code>, and <code>seed.ts</code> require <strong>no schema or contract changes</strong>.</li>
+</ul>
+<hr/>
+<h3>3. Acceptance Criteria (<code>AC</code>)</h3>
+<table>
+<thead>
+<tr><th>AC ID</th><th>Criterion (Observable Expected Outcome)</th><th>Linked Req</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>AC-F07-01</strong></td><td>Given a <code>DRAFT</code> or <code>PUBLISHED</code> event owned by <code>ORGANIZER</code>, when <code>PATCH /api/events/:id</code> is called with valid updated fields (e.g., <code>title</code>, <code>location</code>, <code>capacity</code>, <code>registrationDeadline</code>), then the updates persist in PostgreSQL and return <code>200 OK</code>.</td><td><code>FR-09</code>, <code>NFR-04</code></td></tr>
+<tr><td><strong>AC-F07-02</strong></td><td>Given an owned event, when <code>PATCH /api/events/:id</code> violates <code>BR-01</code> (<code>capacity &lt; 1</code> or <code>&gt; 500</code> → <code>400</code>; <code>capacity &lt; activeRegistrationsCount</code> → <code>409</code>), <code>BR-02</code> (<code>endAt &lt;= startAt</code> → <code>400</code>; <code>PUBLISHED</code> <code>startAt &lt;= now</code> → <code>400</code>), or <code>registrationDeadline &gt; startAt</code> (<code>400</code>), then the server rejects the request and leaves the event unchanged.</td><td><code>FR-09</code>, <code>BR-01</code>, <code>BR-02</code></td></tr>
+<tr><td><strong>AC-F07-03</strong></td><td>Given a <code>PUBLISHED</code> event owned by <code>ORGANIZER</code>, when <code>POST /api/events/:id/close</code> is called, then <code>status</code> updates to <code>'CLOSED'</code> (<code>200 OK</code>), subsequent <code>POST /api/events/:id/registrations</code> by a <code>PARTICIPANT</code> returns <code>409 Conflict</code>, and subsequent <code>PATCH /api/events/:id</code> or <code>POST /api/events/:id/close</code> returns <code>409 Conflict</code>.</td><td><code>FR-09</code>, <code>BR-03</code></td></tr>
+<tr><td><strong>AC-F07-04</strong></td><td>Given a <code>DRAFT</code> event owned by <code>ORGANIZER</code>, when <code>POST /api/events/:id/close</code> is called, then the server responds <code>409 Conflict</code> and the event remains <code>DRAFT</code>.</td><td><code>FR-09</code></td></tr>
+<tr><td><strong>AC-F07-05</strong></td><td>Given a <code>PARTICIPANT</code> or non-owner <code>Organizer B</code> (or unauthenticated client), when calling <code>PATCH /api/events/:id</code> or <code>POST /api/events/:id/close</code>, then the server responds <code>403 Forbidden</code> (or <code>401 Unauthorized</code>) and the event is unmodified.</td><td><code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code></td></tr>
+<tr><td><strong>AC-F07-06</strong></td><td>Given multiple <code>PUBLISHED</code> events (different categories, keywords, full vs. available) and a <code>DRAFT</code> event, when calling <code>GET /api/events</code> with <code>category</code>, <code>q</code>, and/or <code>availableOnly=true</code>, then only matching non-draft events are returned (<code>200 OK</code>), and invalid <code>category</code> returns <code>400 Bad Request</code>.</td><td><code>FR-09</code>, <code>BR-03</code></td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>4. Software Test Specification (<code>STS</code>)</h3>
+<table>
+<thead>
+<tr><th>Test ID</th><th>Linked AC</th><th>Test Level</th><th>Preconditions / Input</th><th>Action</th><th>Expected Result</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>TEST-F07-01</strong></td><td><code>AC-F07-01</code></td><td>API/DB Integration</td><td><code>DRAFT</code> and <code>PUBLISHED</code> events owned by <code>Organizer A</code></td><td>Call <code>PATCH /api/events/:id</code> updating <code>title</code>, <code>location</code>, <code>capacity</code></td><td>Returns <code>200 OK</code>; subsequent <code>GET /api/events/:id</code> reflects persisted changes</td></tr>
+<tr><td><strong>TEST-F07-02</strong></td><td><code>AC-F07-02</code></td><td>API/DB Integration</td><td><code>PUBLISHED</code> event (<code>capacity: 5</code>) with <code>2</code> active registrations</td><td>Call <code>PATCH /api/events/:id</code> with (a) <code>capacity: 0</code>, (b) <code>capacity: 1</code>, (c) <code>endAt &lt;= startAt</code>, (d) past <code>startAt</code></td><td>(a), (c), (d) return <code>400 Bad Request</code>; (b) returns <code>409 Conflict</code>; DB row unchanged</td></tr>
+<tr><td><strong>TEST-F07-03</strong></td><td><code>AC-F07-03</code>, <code>AC-F07-04</code></td><td>API/DB Integration</td><td>1 <code>DRAFT</code> event and 1 <code>PUBLISHED</code> event owned by <code>Organizer A</code>; logged-in <code>PARTICIPANT</code></td><td>Call <code>POST /api/events/:draftId/close</code>, <code>POST /api/events/:pubId/close</code>, then <code>PARTICIPANT</code> register on closed event, then <code>PATCH</code> and re-close</td><td>Draft close → <code>409</code>; published close → <code>200</code> (<code>CLOSED</code>); register on closed → <code>409</code>; edit/re-close on closed → <code>409</code></td></tr>
+<tr><td><strong>TEST-F07-04</strong></td><td><code>AC-F07-05</code></td><td>API/DB Integration</td><td>Event owned by <code>Organizer A</code>; <code>Organizer B</code>, <code>PARTICIPANT</code>, and unauthenticated client</td><td>Call <code>PATCH /api/events/:id</code> and <code>POST /api/events/:id/close</code> for each actor</td><td><code>Organizer B</code> → <code>403</code>, <code>PARTICIPANT</code> → <code>403</code>, unauth → <code>401</code>; event unchanged</td></tr>
+<tr><td><strong>TEST-F07-05</strong></td><td><code>AC-F07-06</code></td><td>API/DB Integration</td><td><code>DRAFT</code> workshop, <code>PUBLISHED</code> workshop (available), <code>PUBLISHED</code> seminar (full), <code>PUBLISHED</code> seminar (available)</td><td>Call <code>GET /api/events?category=SEMINAR</code>, <code>?q=&lt;keyword&gt;</code>, <code>?availableOnly=true</code>, combined filters, and <code>?category=INVALID</code></td><td>Each filter returns exact matching subset (never includes <code>DRAFT</code>); invalid category returns <code>400 Bad Request</code></td></tr>
+<tr><td><strong>TEST-F07-06</strong></td><td><code>AC-F07-01</code>, <code>AC-F07-06</code></td><td>UI / Integration</td><td>Logged-in users on Catalog and Organizer screens</td><td>Filter catalog by category/keyword; edit and close owned event</td><td>Filtered list updates via API; closed event displays <code>CLOSED</code> badge</td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>5. Impact on Sprint 1 Behavior & Regression Protection</h3>
+<ul>
+<li><strong>Sprint 1 Behaviors That Must Remain Unchanged:</strong></li>
+<li><code>PATCH /api/events/:id/capacity</code> (<code>F-02</code>) remains untouched with identical validation, response shape, and status codes (<code>400</code>, <code>403</code>, <code>404</code>, <code>409</code>, <code>200</code>).</li>
+<li><code>GET /api/events</code> without query params continues to exclude <code>DRAFT</code> events (<code>BR-03</code>) and return identical fields.</li>
+<li><code>POST /api/events/:id/registrations</code> (<code>F-03</code>) continues to return <code>404</code> for <code>DRAFT</code> events and <code>409</code> for full/duplicate/closed events.</li>
+<li><strong>Protecting Sprint 1 Regression Suites:</strong></li>
+<li><code>server/tests/events.test.ts</code> (6 tests), <code>server/tests/registrations.test.ts</code> (6 tests), <code>server/tests/roster-and-health.test.ts</code> (5 tests), <code>server/tests/auth.test.ts</code> (7 tests), <code>server/tests/seed-config.test.ts</code> (9 tests).</li>
+</ul>
+<hr/>
+<h3>6. Definition of Done (DoD) and Revision History</h3>
+<h4>6.1 Definition of Done</h4>
+<ul>
+<li>Pre-implementation contract reviewed and merged into <code>staging</code> prior to implementation.</li>
+<li>Failing tests (<code>TEST-F07-01</code>..<code>TEST-F07-06</code>) committed as a RED commit (<code>docs/evidence/f-07-red.txt</code>).</li>
+<li>Additive migration (<code>EventStatus.CLOSED</code>) applied cleanly on PostgreSQL.</li>
+<li>Implementation committed as a separate GREEN commit with full server + client regression suites passing (<code>docs/evidence/f-07-green.txt</code>).</li>
+<li>Reviewed and approved by teammate on GitHub PR into <code>staging</code>.</li>
+</ul>
+<h4>6.2 Contract Revision History</h4>
+<table>
+<thead>
+<tr><th>Version</th><th>Date</th><th>Author</th><th>Summary of Change</th></tr>
+</thead>
+<tbody>
+<tr><td><code>v1.0</code></td><td>2026-11-28</td><td>Pimchaya Suprateravarnit</td><td>Initial pre-implementation contract for <code>F-07: Event Editing, Registration Closing, and Catalog Search/Filtering</code> (aligned with <code>FR-09</code> and <code>BR-01</code>/<code>BR-02</code>).</td></tr>
+</tbody>
+</table>
+<hr/>
+<h2>Part C — Sprint 3 Progress & Remaining Plan (Before 13 Dec 2026)</h2>
+<h3>C.1 Sprint 3 Feature Status Breakdown</h3>
+<table>
+<thead>
+<tr><th>Feature</th><th>Planned (Contract/STS)</th><th>In Progress</th><th>Implemented</th><th>Tested</th><th>Accepted</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>F-08 (Check-In & Attendance Recording)</strong></td><td>Contract & STS complete (PR #43)</td><td>No</td><td>No</td><td>No (0/5 run)</td><td>Contract only (7a2f85c)</td></tr>
+<tr><td><strong>F-09 (Attendance Summary & Rate)</strong></td><td>Contract & STS complete (PR #43)</td><td>No</td><td>No</td><td>No (0/3 run)</td><td>Contract only (7a2f85c)</td></tr>
+</tbody>
+</table>
+<h3>C.2 Remaining Work Plan Before 13 Dec 2026</h3>
+<table>
+<thead>
+<tr><th>Item / Feature</th><th>Owner</th><th>Dependency</th><th>Next Action</th><th>Target Date</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>F-07 (AC-F07-01..06)</strong></td><td>Pimchaya (Author) / Suphattra (Reviewer)</td><td>staging ae56db0 (PR #45)</td><td>RED tests -&gt; additive EventStatus.CLOSED migration -&gt; GREEN implementation -&gt; PR to staging</td><td>2026-12-03</td></tr>
+<tr><td><strong>F-08 (AC-F08-01..06)</strong></td><td>Pimchaya (Author) / Suphattra (Reviewer)</td><td>F-07 (CLOSED status)</td><td>RED tests -&gt; additive AttendanceStatus migration -&gt; GREEN check-in API/UI -&gt; PR to staging</td><td>2026-12-06</td></tr>
+<tr><td><strong>F-09 (AC-F09-01..04)</strong></td><td>Pimchaya (Author) / Suphattra (Reviewer)</td><td>F-08 (AttendanceStatus data)</td><td>RED tests -&gt; GREEN GET /api/events/:id/summary + UI cards -&gt; PR to staging</td><td>2026-12-09</td></tr>
+<tr><td><strong>Final Release & Cloud Redeploy</strong></td><td>Pimchaya & Suphattra</td><td>F-07, F-08, F-09, Lab 7 PR #47 merged to staging</td><td>Full regression + staging -&gt; main Release PR + Cloud Run deploy & smoke check</td><td>2026-12-12</td></tr>
+</tbody>
+</table>
+<h3>C.3 Full Sprint 3 Feature Contracts (Verbatim)</h3>
+<h2>Sprint 3 Feature Engineering Contract — F-08: Participant On-Site Check-In and Attendance Recording</h2>
+<ul>
+<li><strong>Feature ID:</strong> <code>F-08</code></li>
+<li><strong>Feature Name:</strong> Participant On-Site Check-In and Attendance Recording</li>
+<li><strong>Target Sprint:</strong> Sprint 3 (Progress at Deliverable 2 / Final Delivery 13 Dec 2026)</li>
+<li><strong>Linked Requirements:</strong> <code>FR-10</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code>, <code>NFR-04</code></li>
+<li><strong>Linked Issue:</strong> <code>#42</code></li>
+<li><strong>Contract Version:</strong> <code>v1.0</code> (Pre-implementation specification)</li>
+</ul>
+<hr/>
+<h3>1. Feature-Level Software Design Specification (Feature SDS)</h3>
+<h4>1.1 Overview and Workflow</h4>
+<p><code>F-08</code> allows an authenticated <code>ORGANIZER</code> to record and update attendance (<code>PRESENT</code> / <code>ABSENT</code>) for <code>ACTIVE</code> registrants of events they own (<code>FR-10</code>):</p>
+<ul>
+<li><strong>Record / Update Attendance (<code>PATCH /api/events/:id/registrations/:regId/attendance</code>):</strong></li>
+<li>Requires an authenticated <code>ORGANIZER</code> (<code>BR-06</code>).</li>
+<li>Validates request body <code>{ attendanceStatus }</code>: must be strictly <code>'PRESENT'</code> or <code>'ABSENT'</code> (invalid value or missing field returns <code>400 Bad Request</code>).</li>
+<li>Looks up <code>Event</code> by <code>:id</code> (if not found → <code>404 Not Found</code>) and verifies strict ownership <code>event.organizerId === currentUser.id</code> (<code>BR-07</code>; non-owner → <code>403 Forbidden</code>).</li>
+<li>Verifies event status is <code>PUBLISHED</code> or <code>CLOSED</code> (if <code>DRAFT</code> → <code>409 Conflict</code>).</li>
+<li><em>Operational Flexibility Note (Approved Decision <code>4.1 A</code> / <code>2ก</code>):</em> Recording attendance is permitted on any owned <code>PUBLISHED</code> or <code>CLOSED</code> event without enforcing <code>now &gt;= startAt</code>, enabling pre-session check-in desks and deterministic UAT/demo verification while preserving all role, ownership, and registration-status invariants of <code>FR-10</code>.</li>
+<li>Looks up <code>Registration</code> by <code>:regId</code> scoped to <code>eventId = :id</code> (if not found or belongs to another event → <code>404 Not Found</code>).</li>
+<li>Verifies <code>registration.status === 'ACTIVE'</code> (if <code>CANCELLED</code> → <code>409 Conflict</code>, <code>"Cannot record attendance for a cancelled registration"</code>).</li>
+<li>Updates <code>attendanceStatus</code> (<code>PRESENT</code> | <code>ABSENT</code>), sets <code>checkedInAt = now()</code> and <code>checkedInBy = currentUser.id</code> (supporting toggling <code>PRESENT &lt;-&gt; ABSENT</code> to correct check-in mistakes), persists to PostgreSQL (<code>NFR-04</code>), and returns <code>200 OK</code>.</li>
+<li><strong>Roster Visibility (<code>GET /api/events/:id/registrations</code>):</strong></li>
+<li>Extends each registrant entry in the existing organizer roster response with <code>attendanceStatus</code> (<code>'UNMARKED' | 'PRESENT' | 'ABSENT'</code>), <code>checkedInAt</code> (<code>string | null</code>), and <code>checkedInBy</code> (<code>string | null</code>) while preserving all Sprint 1 fields (<code>id</code>, <code>status</code>, <code>createdAt</code>, <code>participant: { id, name, email }</code>).</li>
+</ul>
+<h4>1.2 Validation, Boundary Cases, and Permissions</h4>
+<ul>
+<li><strong>Default State:</strong> Every new <code>ACTIVE</code> registration starts with <code>attendanceStatus = 'UNMARKED'</code>, <code>checkedInAt = null</code>, <code>checkedInBy = null</code>.</li>
+<li><strong>Invalid Input:</strong> <code>{ attendanceStatus: "LATE" }</code>, <code>{ attendanceStatus: "UNMARKED" }</code>, or <code>{}</code> → <code>400 Bad Request</code>.</li>
+<li><strong>Cross-Event ID Mismatch:</strong> <code>:regId</code> exists in DB but belongs to a different event than <code>:id</code> → <code>404 Not Found</code> (prevents cross-event tampering).</li>
+<li><strong>Cancelled Registration:</strong> Attempting to mark attendance on a <code>CANCELLED</code> registration → <code>409 Conflict</code>.</li>
+<li><strong>Role & Ownership (<code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code>):</strong></li>
+<li>Unauthenticated → <code>401 Unauthorized</code>.</li>
+<li><code>PARTICIPANT</code> (even for their own registration) → <code>403 Forbidden</code>.</li>
+<li>Non-owner <code>Organizer B</code> → <code>403 Forbidden</code>; registration unmodified.</li>
+</ul>
+<hr/>
+<h3>2. UI, API, and Data Specifications</h3>
+<h4>2.1 UI Behavior</h4>
+<ul>
+<li><strong>Organizer Event Roster (<code>/organizer/events/:id/registrations</code>):</strong></li>
+<li>Displays each <code>ACTIVE</code> registrant's current <code>attendanceStatus</code> badge (<code>UNMARKED</code>, <code>PRESENT</code>, <code>ABSENT</code>) and <code>checkedInAt</code> timestamp when marked.</li>
+<li>Provides <strong>Mark Present</strong> and <strong>Mark Absent</strong> action buttons per registrant row calling <code>PATCH /api/events/:id/registrations/:regId/attendance</code>.</li>
+</ul>
+<h4>2.2 API Endpoint Specifications</h4>
+<table>
+<thead>
+<tr><th>Method & Path</th><th>Role / Access</th><th>Request Body</th><th>Success Response</th><th>Error Responses</th></tr>
+</thead>
+<tbody>
+<tr><td><code>PATCH /api/events/:id/registrations/:regId/attendance</code></td><td><code>ORGANIZER</code> (Owner)</td><td>`{ "attendanceStatus": "PRESENT" \</td><td>"ABSENT" }`</td><td><code>200 OK</code>&lt;br&gt;`{ "registration": { "id": string, "eventId": string, "status": "ACTIVE", "attendanceStatus": "PRESENT" \</td><td>"ABSENT", "checkedInAt": string, "checkedInBy": string } }`</td><td><code>400</code> invalid <code>attendanceStatus</code>&lt;br&gt;<code>401</code> unauthenticated&lt;br&gt;<code>403</code> <code>PARTICIPANT</code> or non-owner <code>ORGANIZER</code>&lt;br&gt;<code>404</code> event or registration not found for event&lt;br&gt;<code>409</code> event is <code>DRAFT</code> or registration is <code>CANCELLED</code></td></tr>
+<tr><td><code>GET /api/events/:id/registrations</code> <em>(extended)</em></td><td><code>ORGANIZER</code> (Owner)</td><td>None</td><td><code>200 OK</code>&lt;br&gt;Existing fields + <code>attendanceStatus</code>, <code>checkedInAt</code>, <code>checkedInBy</code> per registrant</td><td>Unchanged (<code>401</code>, <code>403</code>, <code>404</code>)</td></tr>
+</tbody>
+</table>
+<h4>2.3 Data Model and Migration (Additive)</h4>
+<ul>
+<li><strong>New Enum (Additive):</strong> <code>enum AttendanceStatus { UNMARKED PRESENT ABSENT }</code></li>
+<li><strong>New Columns on <code>Registration</code> (Additive, Safe Defaults/Nullable):</strong></li>
+<li><code>attendanceStatus AttendanceStatus @default(UNMARKED)</code></li>
+<li><code>checkedInAt DateTime?</code></li>
+<li><code>checkedInBy String? @db.Uuid</code></li>
+<li><strong>Unchanged Layers:</strong> <code>User</code>, <code>Session</code>, <code>Event</code>, <code>auth.routes.ts</code>, <code>health.routes.ts</code>, and <code>seed.ts</code> require <strong>no changes</strong>.</li>
+</ul>
+<hr/>
+<h3>3. Acceptance Criteria (<code>AC</code>)</h3>
+<table>
+<thead>
+<tr><th>AC ID</th><th>Criterion (Observable Expected Outcome)</th><th>Linked Req</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>AC-F08-01</strong></td><td>Given an <code>ORGANIZER</code> who owns a <code>PUBLISHED</code> or <code>CLOSED</code> event with an <code>ACTIVE</code> registration (default <code>UNMARKED</code>), when <code>PATCH /api/events/:id/registrations/:regId/attendance</code> is called with <code>{ "attendanceStatus": "PRESENT" }</code> (or <code>"ABSENT"</code>), then PostgreSQL persists <code>attendanceStatus</code>, non-null <code>checkedInAt</code>, and <code>checkedInBy = currentUser.id</code>, returning <code>200 OK</code>.</td><td><code>FR-10</code>, <code>NFR-04</code></td></tr>
+<tr><td><strong>AC-F08-02</strong></td><td>Given an <code>ACTIVE</code> registration already marked <code>PRESENT</code>, when the owning <code>ORGANIZER</code> calls <code>PATCH .../attendance</code> with <code>{ "attendanceStatus": "ABSENT" }</code>, then <code>attendanceStatus</code> updates to <code>'ABSENT'</code> (<code>200 OK</code>) and persists across subsequent <code>GET /api/events/:id/registrations</code>.</td><td><code>FR-10</code>, <code>NFR-04</code></td></tr>
+<tr><td><strong>AC-F08-03</strong></td><td>Given an invalid <code>attendanceStatus</code> (e.g., <code>"LATE"</code>, <code>"UNMARKED"</code>, empty), when <code>PATCH .../attendance</code> is called, then the server responds <code>400 Bad Request</code> and leaves the registration unchanged.</td><td><code>FR-10</code></td></tr>
+<tr><td><strong>AC-F08-04</strong></td><td>Given a <code>CANCELLED</code> registration or a <code>DRAFT</code> event, when the owning <code>ORGANIZER</code> calls <code>PATCH .../attendance</code>, then the server responds <code>409 Conflict</code> and leaves <code>attendanceStatus</code> unchanged.</td><td><code>FR-10</code></td></tr>
+<tr><td><strong>AC-F08-05</strong></td><td>Given a <code>PARTICIPANT</code>, a non-owner <code>Organizer B</code>, or an unauthenticated client, when calling <code>PATCH /api/events/:id/registrations/:regId/attendance</code>, then the server responds <code>403 Forbidden</code> (or <code>401 Unauthorized</code>) and the registration is unmodified.</td><td><code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code></td></tr>
+<tr><td><strong>AC-F08-06</strong></td><td>Given a <code>regId</code> belonging to <code>Event B</code> submitted against <code>Event A</code>'s URL (<code>PATCH /api/events/:eventAId/registrations/:regBId/attendance</code>), then the server responds <code>404 Not Found</code> and <code>regBId</code> is unmodified.</td><td><code>BR-07</code></td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>4. Software Test Specification (<code>STS</code>)</h3>
+<table>
+<thead>
+<tr><th>Test ID</th><th>Linked AC</th><th>Test Level</th><th>Preconditions / Input</th><th>Action</th><th>Expected Result</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>TEST-F08-01</strong></td><td><code>AC-F08-01</code>, <code>AC-F08-02</code></td><td>API/DB Integration</td><td><code>Organizer A</code> owns <code>PUBLISHED</code> event with <code>ACTIVE</code> registration <code>R1</code></td><td>Mark <code>R1</code> <code>PRESENT</code>, verify via <code>GET /api/events/:id/registrations</code>, then toggle to <code>ABSENT</code></td><td>Both <code>PATCH</code> calls return <code>200 OK</code> with non-null <code>checkedInAt</code> and <code>checkedInBy = Organizer A</code>; roster reflects persisted status</td></tr>
+<tr><td><strong>TEST-F08-02</strong></td><td><code>AC-F08-03</code></td><td>API/DB Integration</td><td><code>Organizer A</code> owns <code>PUBLISHED</code> event with <code>R1</code></td><td>Call <code>PATCH .../attendance</code> with <code>{ attendanceStatus: "LATE" }</code> and <code>{}</code></td><td>Both return <code>400 Bad Request</code>; <code>R1</code> stays <code>UNMARKED</code></td></tr>
+<tr><td><strong>TEST-F08-03</strong></td><td><code>AC-F08-04</code></td><td>API/DB Integration</td><td><code>R_cancelled</code> has <code>status = CANCELLED</code> on owned <code>PUBLISHED</code> event</td><td>Call <code>PATCH .../attendance</code> with <code>{ attendanceStatus: "PRESENT" }</code></td><td>Returns <code>409 Conflict</code>; <code>R_cancelled</code> stays <code>UNMARKED</code></td></tr>
+<tr><td><strong>TEST-F08-04</strong></td><td><code>AC-F08-05</code></td><td>API/DB Integration</td><td><code>Event A</code> owned by <code>Organizer A</code> with <code>R1</code>; <code>Organizer B</code>, <code>PARTICIPANT</code>, and unauthenticated client</td><td>Call <code>PATCH .../attendance</code> for each unauthorized actor</td><td><code>Organizer B</code> → <code>403</code>, <code>PARTICIPANT</code> → <code>403</code>, unauth → <code>401</code>; <code>R1</code> unchanged</td></tr>
+<tr><td><strong>TEST-F08-05</strong></td><td><code>AC-F08-06</code></td><td>API/DB Integration</td><td><code>Event A</code> and <code>Event B</code> owned by <code>Organizer A</code>; <code>R_B</code> belongs to <code>Event B</code></td><td>Call <code>PATCH /api/events/:eventAId/registrations/:R_B/attendance</code></td><td>Returns <code>404 Not Found</code>; <code>R_B</code> unchanged</td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>5. Impact on Sprint 1 Behavior & Regression Protection</h3>
+<ul>
+<li><strong>Sprint 1 Behaviors That Must Remain Unchanged:</strong></li>
+<li><code>GET /api/events/:id/registrations</code> (<code>F-04</code>) continues to return only <code>ACTIVE</code> registrations, enforce <code>403</code> for <code>PARTICIPANT</code> and non-owner <code>ORGANIZER</code>, and omit <code>passwordHash</code> (<code>NFR-01</code>).</li>
+<li>Existing Sprint 1 registrations automatically receive <code>attendanceStatus = 'UNMARKED'</code> via DB default without breaking any <code>F-03</code> or <code>F-04</code> assertions.</li>
+<li><strong>Protecting Sprint 1 Regression Suites:</strong></li>
+<li><code>server/tests/roster-and-health.test.ts</code> (5 tests), <code>server/tests/registrations.test.ts</code> (6 tests), <code>server/tests/events.test.ts</code> (6 tests), <code>server/tests/auth.test.ts</code> (7 tests), <code>server/tests/seed-config.test.ts</code> (9 tests).</li>
+</ul>
+<hr/>
+<h3>6. Definition of Done (DoD) and Revision History</h3>
+<h4>6.1 Definition of Done</h4>
+<ul>
+<li>Pre-implementation contract reviewed and merged into <code>staging</code> prior to implementation.</li>
+<li>Failing tests (<code>TEST-F08-01</code>..<code>TEST-F08-05</code>) committed as a RED commit (<code>docs/evidence/f-08-red.txt</code>).</li>
+<li>Additive migration (<code>AttendanceStatus</code>, <code>checkedInAt</code>, <code>checkedInBy</code>) verified on PostgreSQL.</li>
+<li>Implementation committed as a separate GREEN commit with full regression suites passing (<code>docs/evidence/f-08-green.txt</code>).</li>
+<li>Reviewed and approved by teammate on GitHub PR into <code>staging</code>.</li>
+</ul>
+<h4>6.2 Contract Revision History</h4>
+<table>
+<thead>
+<tr><th>Version</th><th>Date</th><th>Author</th><th>Summary of Change</th></tr>
+</thead>
+<tbody>
+<tr><td><code>v1.0</code></td><td>2026-11-28</td><td>Pimchaya Suprateravarnit</td><td>Initial pre-implementation contract for <code>F-08: Participant On-Site Check-In and Attendance Recording</code> (aligned with <code>FR-10</code>, decision <code>4.1 A</code>).</td></tr>
+</tbody>
+</table>
+<hr/>
+<h2>Sprint 3 Feature Engineering Contract — F-09: Event Attendance Summary and Participation Rate Reporting</h2>
+<ul>
+<li><strong>Feature ID:</strong> <code>F-09</code></li>
+<li><strong>Feature Name:</strong> Event Attendance Summary and Participation Rate Reporting</li>
+<li><strong>Target Sprint:</strong> Sprint 3 (Progress at Deliverable 2 / Final Delivery 13 Dec 2026)</li>
+<li><strong>Linked Requirements:</strong> <code>FR-11</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code>, <code>NFR-04</code></li>
+<li><strong>Linked Issue:</strong> <code>#42</code></li>
+<li><strong>Contract Version:</strong> <code>v1.0</code> (Pre-implementation specification)</li>
+</ul>
+<hr/>
+<h3>1. Feature-Level Software Design Specification (Feature SDS)</h3>
+<h4>1.1 Overview and Workflow</h4>
+<p><code>F-09</code> provides an authenticated <code>ORGANIZER</code> with an accurate aggregate attendance summary for each event they own (<code>FR-11</code>):</p>
+<ul>
+<li><strong>Retrieve Event Attendance Summary (<code>GET /api/events/:id/summary</code>):</strong></li>
+<li>Requires an authenticated <code>ORGANIZER</code> (<code>BR-06</code>).</li>
+<li>Looks up <code>Event</code> by <code>:id</code> (if not found → <code>404 Not Found</code>) and verifies strict ownership <code>event.organizerId === currentUser.id</code> (<code>BR-07</code>; non-owner → <code>403 Forbidden</code>).</li>
+<li>Computes real-time aggregates directly from PostgreSQL <code>Registration</code> rows for <code>eventId = :id</code>:</li>
+<li><code>capacity</code>: <code>event.capacity</code></li>
+<li><code>activeRegistrationsCount</code>: count of rows where <code>status = 'ACTIVE'</code></li>
+<li><code>cancelledRegistrationsCount</code>: count of rows where <code>status = 'CANCELLED'</code></li>
+<li><code>remainingSeats</code>: <code>Math.max(0, capacity - activeRegistrationsCount)</code></li>
+<li><code>presentCount</code>: count of rows where <code>status = 'ACTIVE'</code> AND <code>attendanceStatus = 'PRESENT'</code></li>
+<li><code>absentCount</code>: count of rows where <code>status = 'ACTIVE'</code> AND <code>attendanceStatus = 'ABSENT'</code></li>
+<li><code>unmarkedCount</code>: count of rows where <code>status = 'ACTIVE'</code> AND <code>attendanceStatus = 'UNMARKED'</code></li>
+<li><code>attendanceRate</code>: percentage (<code>0</code> to <code>100</code>, rounded to 2 decimal places) defined explicitly below.</li>
+</ul>
+<h4>1.2 Explicit Counting Rules for <code>UNMARKED</code>, <code>CANCELLED</code>, and Denominator</h4>
+<ul>
+<li><strong>Denominator Definition:</strong> The denominator for <code>attendanceRate</code> is strictly <strong><code>activeRegistrationsCount</code></strong> (never <code>capacity</code> and never including <code>CANCELLED</code> rows):</li>
+<li>If <code>activeRegistrationsCount === 0</code>, then <code>attendanceRate = 0</code> (never <code>NaN</code> or <code>null</code>).</li>
+<li>Otherwise, <code>attendanceRate = Math.round((presentCount / activeRegistrationsCount) * 10000) / 100</code>.</li>
+<li><strong>Treatment of <code>UNMARKED</code>:</strong> <code>ACTIVE</code> registrations with <code>attendanceStatus = 'UNMARKED'</code> are:</li>
+<li>Counted explicitly in <code>unmarkedCount</code></li>
+<li><strong>Included</strong> in the denominator <code>activeRegistrationsCount</code></li>
+<li><strong>Excluded</strong> from the numerator <code>presentCount</code> (an unmarked registrant is not counted as present).</li>
+<li><strong>Treatment of <code>CANCELLED</code>:</strong> <code>CANCELLED</code> registrations are counted only in <code>cancelledRegistrationsCount</code> and are <strong>excluded</strong> from <code>activeRegistrationsCount</code>, <code>presentCount</code>, <code>absentCount</code>, <code>unmarkedCount</code>, and <code>attendanceRate</code>.</li>
+<li><strong>Counting Invariant:</strong> <code>presentCount + absentCount + unmarkedCount === activeRegistrationsCount</code> always holds.</li>
+</ul>
+<h4>1.3 Validation, Boundary Cases, and Permissions</h4>
+<ul>
+<li><strong>Zero-Registration Boundary:</strong> Event with <code>0</code> active registrations returns <code>activeRegistrationsCount: 0</code>, <code>presentCount: 0</code>, <code>absentCount: 0</code>, <code>unmarkedCount: 0</code>, <code>attendanceRate: 0</code> (<code>200 OK</code>).</li>
+<li><strong>Mixed Attendance Boundary:</strong> Example: <code>capacity = 10</code>, <code>3 ACTIVE</code> (<code>1 PRESENT</code>, <code>1 ABSENT</code>, <code>1 UNMARKED</code>), <code>2 CANCELLED</code> → <code>activeRegistrationsCount = 3</code>, <code>cancelledRegistrationsCount = 2</code>, <code>presentCount = 1</code>, <code>absentCount = 1</code>, <code>unmarkedCount = 1</code>, <code>attendanceRate = 33.33</code>.</li>
+<li><strong>Role & Ownership (<code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code>):</strong></li>
+<li>Unauthenticated → <code>401 Unauthorized</code>.</li>
+<li><code>PARTICIPANT</code> → <code>403 Forbidden</code>.</li>
+<li>Non-owner <code>Organizer B</code> → <code>403 Forbidden</code> without leaking counts.</li>
+</ul>
+<hr/>
+<h3>2. UI, API, and Data Specifications</h3>
+<h4>2.1 UI Behavior</h4>
+<ul>
+<li><strong>Organizer Event Roster / Summary Header (<code>/organizer/events/:id/registrations</code>):</strong></li>
+<li>Renders summary metric cards showing <code>Capacity</code>, <code>Active</code>, <code>Cancelled</code>, <code>Present</code>, <code>Absent</code>, <code>Unmarked</code>, and <code>Attendance Rate (%)</code>, automatically refreshed after any <code>F-08</code> check-in update.</li>
+</ul>
+<h4>2.2 API Endpoint Specifications</h4>
+<table>
+<thead>
+<tr><th>Method & Path</th><th>Role / Access</th><th>Request Params</th><th>Success Response</th><th>Error Responses</th></tr>
+</thead>
+<tbody>
+<tr><td><code>GET /api/events/:id/summary</code></td><td><code>ORGANIZER</code> (Owner)</td><td><code>:id</code> (Event UUID)</td><td><code>200 OK</code>&lt;br&gt;<code>{ "summary": { "eventId": string, "title": string, "status": string, "capacity": number, "remainingSeats": number, "activeRegistrationsCount": number, "cancelledRegistrationsCount": number, "presentCount": number, "absentCount": number, "unmarkedCount": number, "attendanceRate": number } }</code></td><td><code>401</code> unauthenticated&lt;br&gt;<code>403</code> <code>PARTICIPANT</code> or non-owner <code>ORGANIZER</code>&lt;br&gt;<code>404</code> event not found</td></tr>
+</tbody>
+</table>
+<h4>2.3 Data Model and Migration</h4>
+<ul>
+<li><strong>No additional schema migration is required for <code>F-09</code>.</strong> It queries the <code>Event</code> and <code>Registration</code> columns introduced in Sprint 1, <code>F-05</code> (<code>CANCELLED</code>), and <code>F-08</code> (<code>AttendanceStatus</code>).</li>
+<li><strong>Unchanged Layers:</strong> <code>User</code>, <code>Session</code>, <code>schema.prisma</code> (after <code>F-08</code>), <code>auth.routes.ts</code>, <code>registrations.routes.ts</code>, <code>health.routes.ts</code>, and <code>seed.ts</code> require <strong>no changes</strong>.</li>
+</ul>
+<hr/>
+<h3>3. Acceptance Criteria (<code>AC</code>)</h3>
+<table>
+<thead>
+<tr><th>AC ID</th><th>Criterion (Observable Expected Outcome)</th><th>Linked Req</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>AC-F09-01</strong></td><td>Given an <code>ORGANIZER</code> who owns an event with <code>0</code> registrations, when <code>GET /api/events/:id/summary</code> is called, then the server responds <code>200 OK</code> with <code>activeRegistrationsCount: 0</code>, <code>cancelledRegistrationsCount: 0</code>, <code>presentCount: 0</code>, <code>absentCount: 0</code>, <code>unmarkedCount: 0</code>, and <code>attendanceRate: 0</code>.</td><td><code>FR-11</code></td></tr>
+<tr><td><strong>AC-F09-02</strong></td><td>Given an owned event with mixed <code>ACTIVE</code> (<code>PRESENT</code>, <code>ABSENT</code>, <code>UNMARKED</code>) and <code>CANCELLED</code> registrations, when <code>GET /api/events/:id/summary</code> is called, then all counts match PostgreSQL state, <code>presentCount + absentCount + unmarkedCount === activeRegistrationsCount</code>, <code>CANCELLED</code> rows are excluded from <code>attendanceRate</code>, and <code>attendanceRate === Math.round((presentCount / activeRegistrationsCount) * 10000) / 100</code>.</td><td><code>FR-11</code>, <code>NFR-04</code></td></tr>
+<tr><td><strong>AC-F09-03</strong></td><td>Given a <code>PARTICIPANT</code>, non-owner <code>Organizer B</code>, or unauthenticated client, when calling <code>GET /api/events/:id/summary</code>, then the server responds <code>403 Forbidden</code> (or <code>401 Unauthorized</code>) without returning summary data.</td><td><code>BR-06</code>, <code>BR-07</code>, <code>NFR-02</code></td></tr>
+<tr><td><strong>AC-F09-04</strong></td><td>Given a non-existent event UUID, when an authenticated <code>ORGANIZER</code> calls <code>GET /api/events/:id/summary</code>, then the server responds <code>404 Not Found</code>.</td><td><code>FR-11</code></td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>4. Software Test Specification (<code>STS</code>)</h3>
+<table>
+<thead>
+<tr><th>Test ID</th><th>Linked AC</th><th>Test Level</th><th>Preconditions / Input</th><th>Action</th><th>Expected Result</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>TEST-F09-01</strong></td><td><code>AC-F09-01</code></td><td>API/DB Integration</td><td><code>Organizer A</code> owns event with 0 registrations (<code>capacity: 20</code>)</td><td>Call <code>GET /api/events/:id/summary</code></td><td><code>200 OK</code>; <code>activeRegistrationsCount: 0</code>, <code>cancelledRegistrationsCount: 0</code>, <code>presentCount: 0</code>, <code>absentCount: 0</code>, <code>unmarkedCount: 0</code>, <code>attendanceRate: 0</code>, <code>remainingSeats: 20</code></td></tr>
+<tr><td><strong>TEST-F09-02</strong></td><td><code>AC-F09-02</code></td><td>API/DB Integration</td><td>Owned event (<code>capacity: 10</code>) with 3 <code>ACTIVE</code> (<code>1 PRESENT</code>, <code>1 ABSENT</code>, <code>1 UNMARKED</code>) and 2 <code>CANCELLED</code> registrations</td><td>Call <code>GET /api/events/:id/summary</code></td><td><code>200 OK</code>; <code>activeRegistrationsCount: 3</code>, <code>cancelledRegistrationsCount: 2</code>, <code>presentCount: 1</code>, <code>absentCount: 1</code>, <code>unmarkedCount: 1</code>, <code>attendanceRate: 33.33</code>, <code>remainingSeats: 7</code></td></tr>
+<tr><td><strong>TEST-F09-03</strong></td><td><code>AC-F09-03</code>, <code>AC-F09-04</code></td><td>API/DB Integration</td><td><code>Event A</code> owned by <code>Organizer A</code>; <code>Organizer B</code>, <code>PARTICIPANT</code>, unauthenticated client, and random UUID</td><td>Call <code>GET /api/events/:id/summary</code> for each case</td><td><code>Organizer B</code> → <code>403</code>, <code>PARTICIPANT</code> → <code>403</code>, unauth → <code>401</code>, unknown UUID → <code>404</code></td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>5. Impact on Sprint 1 Behavior & Regression Protection</h3>
+<ul>
+<li><strong>Sprint 1 Behaviors That Must Remain Unchanged:</strong></li>
+<li><code>GET /api/events/:id/registrations</code> (<code>F-04</code>) and <code>GET /api/events</code> (<code>F-02</code>) remain unchanged in route path, status codes, and access controls; <code>F-09</code> adds a read-only aggregate endpoint (<code>/api/events/:id/summary</code>) with zero mutation side effects.</li>
+<li><strong>Protecting Sprint 1 Regression Suites:</strong></li>
+<li><code>server/tests/roster-and-health.test.ts</code> (5 tests), <code>server/tests/events.test.ts</code> (6 tests), <code>server/tests/registrations.test.ts</code> (6 tests), <code>server/tests/auth.test.ts</code> (7 tests), <code>server/tests/seed-config.test.ts</code> (9 tests).</li>
+</ul>
+<hr/>
+<h3>6. Definition of Done (DoD) and Revision History</h3>
+<h4>6.1 Definition of Done</h4>
+<ul>
+<li>Pre-implementation contract reviewed and merged into <code>staging</code> prior to implementation.</li>
+<li>Failing tests (<code>TEST-F09-01</code>..<code>TEST-F09-03</code>) committed as a RED commit (<code>docs/evidence/f-09-red.txt</code>).</li>
+<li>Implementation committed as a separate GREEN commit with full regression suites passing (<code>docs/evidence/f-09-green.txt</code>).</li>
+<li>Reviewed and approved by teammate on GitHub PR into <code>staging</code>.</li>
+</ul>
+<h4>6.2 Contract Revision History</h4>
+<table>
+<thead>
+<tr><th>Version</th><th>Date</th><th>Author</th><th>Summary of Change</th></tr>
+</thead>
+<tbody>
+<tr><td><code>v1.0</code></td><td>2026-11-28</td><td>Pimchaya Suprateravarnit</td><td>Initial pre-implementation contract for <code>F-09: Event Attendance Summary and Participation Rate Reporting</code> (aligned with <code>FR-11</code>, explicit <code>UNMARKED</code> & denominator definition).</td></tr>
+</tbody>
+</table>
+<hr/>
+<h2>Part D — Current Baseline Documents (Verbatim)</h2>
+<h2>Software Requirements Specification (SRS) — Deliverable 2 Current Baseline</h2>
+<ul>
+<li><strong>Course:</strong> CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)</li>
+<li><strong>Theme:</strong> Theme 3 — Event Registration and Attendance System</li>
+<li><strong>Chosen Context:</strong> Faculty and University Academic Workshops & Seminars</li>
+<li><strong>Repository:</strong> <code>https://github.com/pimchayasupr-hash/cpe334-event-registration</code></li>
+<li><strong>Baseline Commit (<code>staging</code>):</strong> <code>ae56db0</code> (PR #45)</li>
+<li><strong>Team Members:</strong></li>
+<li>Pimchaya Suprateravarnit (<code>67070505223</code>, GitHub: <code>pimchayasupr-hash</code>)</li>
+<li>Suphattra Kongsiriphat (<code>67070505228</code>, GitHub: <code>supa-gif173</code>)</li>
+</ul>
+<hr/>
+<h3>1. Stakeholder Problem, Chosen Context, Scope, and Explicit Exclusions</h3>
+<h4>1.1 Stakeholder Problem and Chosen Context</h4>
+<p>In a university faculty setting, academic departments, research labs, and student academic committees frequently organize hands-on technical workshops and guest seminars with strict room capacity limits (ranging from small 20-seat computer labs to 500-seat auditoriums). Currently, organizers rely on shared spreadsheets or generic web forms that lack real-time seat enforcement and role-based access control. As a result, popular workshops suffer from overbooking when multiple students submit forms for the last remaining seats at the same time, duplicate entries by the same student, premature sign-ups before event details are finalized, and privacy breaches when participant rosters are exposed to unauthorized students or other organizers.</p>
+<h4>1.2 Product Scope</h4>
+<p>The <strong>Faculty Event Registration and Attendance System</strong> provides an end-to-end web platform across three sprints:</p>
+<ul>
+<li><strong>Sprint 1 (Deliverable 1 Baseline):</strong> Authenticated <code>ORGANIZER</code> and <code>PARTICIPANT</code> workflows; creating events in <code>DRAFT</code> state and explicitly publishing them (<code>PUBLISHED</code>) with validated positive capacity (<code>1..500</code>) and future start time; safe capacity adjustments; discovering published events; participant seat registration with strict capacity and duplicate-registration prevention (including concurrent requests for the final seat); viewing own registrations; and organizer inspection of their own event's registrant roster.</li>
+<li><strong>Sprint 2 (Core Expansion):</strong> Participant registration cancellation with seat release, registration deadline enforcement, organizer event editing/closing workflows, and event search/filtering.</li>
+<li><strong>Sprint 3 (Completion and Hardening):</strong> On-site participant check-in, attendance status recording (<code>PRESENT</code> / <code>ABSENT</code>), and event attendance summary/reporting.</li>
+</ul>
+<h4>1.3 Explicit Exclusions</h4>
+<ul>
+<li><strong>No Paid Ticketing or Payment Processing:</strong> All faculty workshops and seminars are free university activities; payment gateways and billing are excluded.</li>
+<li><strong>No External Messaging Gateways:</strong> Email, SMS, or push notification services are excluded; confirmation and status updates are displayed directly in the web UI.</li>
+<li><strong>No Self-Registration or Password Recovery in Sprint 1:</strong> User accounts are provisioned via reproducible database seed scripts reading passwords from environment variables; self-service sign-up, email verification, password reset, and multi-role assignment per user are excluded from Sprint 1.</li>
+<li><strong>No Waiting List / Auto-Promotion:</strong> When an event reaches full capacity, new registration attempts are rejected immediately rather than queued on a waitlist.</li>
+</ul>
+<hr/>
+<h3>2. Actors and Responsibilities</h3>
+<table>
+<thead>
+<tr><th>Actor</th><th>Role Code</th><th>Responsibilities in Sprint 1</th><th>Access & Ownership Restrictions</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Organizer</strong> (Faculty Staff / Workshop Instructor)</td><td><code>ORGANIZER</code></td><td>Log in/out; create faculty workshop/seminar events in <code>DRAFT</code> status; publish own <code>DRAFT</code> events to <code>PUBLISHED</code>; update capacity of own events within allowed bounds; view own events (<code>DRAFT</code> and <code>PUBLISHED</code>) and inspect the registrant roster for events they own.</td><td>Cannot register as a participant; cannot view, edit, publish, or inspect the registrant roster of any event owned by another Organizer.</td></tr>
+<tr><td><strong>Participant</strong> (University Student)</td><td><code>PARTICIPANT</code></td><td>Log in/out; browse and view details of <code>PUBLISHED</code> events; register for available seats in <code>PUBLISHED</code> events; view their own active registrations.</td><td>Cannot create, edit, or publish events; cannot view <code>DRAFT</code> events; cannot view another participant's registration records or any event's registrant roster.</td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>3. Sprint 1 Functional Requirements (<code>FR-01</code> to <code>FR-06</code>)</h3>
+<table>
+<thead>
+<tr><th>ID</th><th>Requirement Statement (Observable Behavior)</th><th>Actor(s)</th><th>Target Sprint</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>FR-01</strong></td><td><strong>User Authentication and Session Lifecycle:</strong> The system shall allow a user with a valid email and password to log in (<code>POST /api/auth/login</code>), retrieve their authenticated profile and role (<code>GET /api/auth/me</code>), and log out (<code>POST /api/auth/logout</code>) by invalidating the active session on the backend.</td><td><code>ORGANIZER</code>, <code>PARTICIPANT</code></td><td>Sprint 1</td></tr>
+<tr><td><strong>FR-02</strong></td><td><strong>Draft Event Creation, Separate Publication, and Capacity Update:</strong> The system shall allow an authenticated <code>ORGANIZER</code> to create a new workshop/seminar event (<code>title</code>, <code>description</code>, <code>category</code>, <code>location</code>, <code>startAt</code>, <code>endAt</code>, <code>capacity</code>) exclusively in <code>DRAFT</code> status (<code>POST /api/events</code>), subsequently publish a <code>DRAFT</code> event they own to <code>PUBLISHED</code> status as a separate action (<code>POST /api/events/:id/publish</code>), and update the capacity of an event they own (<code>PATCH /api/events/:id/capacity</code>).</td><td><code>ORGANIZER</code></td><td>Sprint 1</td></tr>
+<tr><td><strong>FR-03</strong></td><td><strong>Event Discovery and Detail Retrieval:</strong> The system shall allow authenticated users to list and inspect <code>PUBLISHED</code> events (<code>GET /api/events</code>, <code>GET /api/events/:id</code>) showing schedule, location, capacity, active registration count, and remaining seats, and shall allow an <code>ORGANIZER</code> to list all events they own including <code>DRAFT</code> events (<code>GET /api/organizer/events</code>).</td><td><code>ORGANIZER</code>, <code>PARTICIPANT</code></td><td>Sprint 1</td></tr>
+<tr><td><strong>FR-04</strong></td><td><strong>Participant Event Registration:</strong> The system shall allow an authenticated <code>PARTICIPANT</code> to submit a registration for a <code>PUBLISHED</code> event (<code>POST /api/events/:id/registrations</code>) and persist an <code>ACTIVE</code> registration record in the database.</td><td><code>PARTICIPANT</code></td><td>Sprint 1</td></tr>
+<tr><td><strong>FR-05</strong></td><td><strong>Participant Own Registrations View:</strong> The system shall allow an authenticated <code>PARTICIPANT</code> to retrieve the list of their own persisted registrations along with the associated event details (<code>GET /api/registrations/me</code>).</td><td><code>PARTICIPANT</code></td><td>Sprint 1</td></tr>
+<tr><td><strong>FR-06</strong></td><td><strong>Organizer Event Registrant Roster:</strong> The system shall allow an authenticated <code>ORGANIZER</code> to retrieve the list of <code>ACTIVE</code> registrations (participant name, email, registration timestamp, status) for a specific event that the organizer owns (<code>GET /api/events/:id/registrations</code>).</td><td><code>ORGANIZER</code></td><td>Sprint 1</td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>4. Sprint 2 & Sprint 3 Functional Requirements (<code>FR-07</code> to <code>FR-11</code>)</h3>
+<table>
+<thead>
+<tr><th>ID</th><th>One-Line Requirement Summary</th><th>Actor(s)</th><th>Allocated Sprint</th><th>Current Status (<code>staging</code> <code>ae56db0</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>FR-07</strong></td><td><strong>Registration Cancellation:</strong> Allow a <code>PARTICIPANT</code> to cancel their own <code>ACTIVE</code> registration (<code>POST /api/registrations/:id/cancel</code> -&gt; <code>CANCELLED</code>) before the event starts (and before <code>registrationDeadline</code> if configured), releasing the seat back to available capacity and allowing re-registration (<code>AD-05</code>).</td><td><code>PARTICIPANT</code></td><td>Sprint 2 (<code>F-05</code>)</td><td><strong>Implemented & Tested</strong> (<code>ae56db0</code>, PR #45)</td></tr>
+<tr><td><strong>FR-08</strong></td><td><strong>Registration Deadline Enforcement:</strong> Allow an <code>ORGANIZER</code> to set an optional <code>registrationDeadline</code> (<code>&lt;= startAt</code>) on an event and reject new registrations or cancellations submitted after that deadline (<code>409 Conflict</code>).</td><td><code>ORGANIZER</code>, <code>PARTICIPANT</code></td><td>Sprint 2 (<code>F-06</code>)</td><td><strong>Implemented & Tested</strong> (<code>ae56db0</code>, PR #45)</td></tr>
+<tr><td><strong>FR-09</strong></td><td><strong>Event Details Editing, Closing, and Filtering:</strong> Allow an <code>ORGANIZER</code> to edit event details (<code>PATCH /api/events/:id</code>) or close registration (<code>POST /api/events/:id/close</code> -&gt; <code>CLOSED</code>), and allow users to search/filter published events by category (<code>WORKSHOP</code>, <code>SEMINAR</code>), keyword, and availability.</td><td><code>ORGANIZER</code>, <code>PARTICIPANT</code></td><td>Sprint 2 (<code>F-07</code>)</td><td><strong>Contract Only</strong> (<code>f-07-event-edit-close-filter.md</code>, PR #43; not yet implemented)</td></tr>
+<tr><td><strong>FR-10</strong></td><td><strong>Participant Check-In and Attendance Recording:</strong> Allow an <code>ORGANIZER</code> to record attendance (<code>PRESENT</code> / <code>ABSENT</code>) for <code>ACTIVE</code> registrants of their own owned <code>PUBLISHED</code>/<code>CLOSED</code> event (<code>PATCH /api/events/:id/registrations/:regId/attendance</code>).</td><td><code>ORGANIZER</code></td><td>Sprint 3 (<code>F-08</code>)</td><td><strong>Contract Only</strong> (<code>f-08-attendance-checkin.md</code>, PR #43; not yet implemented)</td></tr>
+<tr><td><strong>FR-11</strong></td><td><strong>Event Attendance Summary Report:</strong> Provide an <code>ORGANIZER</code> with an aggregate summary (<code>GET /api/events/:id/summary</code>) for each owned event showing capacity, active/cancelled counts, <code>PRESENT</code>/<code>ABSENT</code>/<code>UNMARKED</code> counts, and <code>attendanceRate</code> (<code>presentCount / activeRegistrationsCount</code>).</td><td><code>ORGANIZER</code></td><td>Sprint 3 (<code>F-09</code>)</td><td><strong>Contract Only</strong> (<code>f-09-attendance-summary.md</code>, PR #43; not yet implemented)</td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>5. Sprint 1 Business Rules (<code>BR-01</code> to <code>BR-07</code>)</h3>
+<table>
+<thead>
+<tr><th>ID</th><th>Business Rule Definition (Testable Domain Rule)</th><th>Target Sprint</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>BR-01</strong></td><td><strong>Valid Capacity Bounds and Non-Reduction Below Active Count:</strong> An event's <code>capacity</code> must be an integer between <code>1</code> and <code>500</code> inclusive (<code>1 &lt;= capacity &lt;= 500</code>). An organizer cannot reduce an event's capacity below the current number of <code>ACTIVE</code> registrations for that event (<code>newCapacity &gt;= activeRegistrationsCount</code>).</td><td>Sprint 1</td></tr>
+<tr><td><strong>BR-02</strong></td><td><strong>Valid Event Schedule and Future Start on Publish:</strong> An event's <code>endAt</code> must be strictly later than <code>startAt</code> (<code>endAt &gt; startAt</code>). A <code>DRAFT</code> event can be transitioned to <code>PUBLISHED</code> only if its <code>startAt</code> timestamp is in the future relative to the server clock at the moment of publication (<code>startAt &gt; now</code>).</td><td>Sprint 1</td></tr>
+<tr><td><strong>BR-03</strong></td><td><strong>Published-Only Visibility and Registration for Participants:</strong> Events in <code>DRAFT</code> status are hidden from participant listings and cannot accept registrations. Any attempt by a <code>PARTICIPANT</code> to view or register for a <code>DRAFT</code> event is rejected (<code>404 Not Found</code> / <code>409 Conflict</code>).</td><td>Sprint 1</td></tr>
+<tr><td><strong>BR-04</strong></td><td><strong>Strict Capacity Enforcement and Last-Seat Concurrency Safety:</strong> The number of <code>ACTIVE</code> registrations for an event must never exceed <code>event.capacity</code>. When <code>activeRegistrationsCount &gt;= event.capacity</code>, any new registration request is rejected with <code>409 Conflict</code>. When multiple requests compete simultaneously for the final available seat, the system must process seat allocation atomically so that at most one request succeeds and total <code>ACTIVE</code> registrations never exceed <code>capacity</code> (technical locking mechanism specified in the System-Level SDS).</td><td>Sprint 1</td></tr>
+<tr><td><strong>BR-05</strong></td><td><strong>Single Active Registration per Participant per Event:</strong> A <code>PARTICIPANT</code> may hold at most one <code>ACTIVE</code> registration for a given event. Attempting to register again for the same event is rejected with <code>409 Conflict</code>. <em>(See Assumption <code>AD-05</code> regarding Sprint 1 constraint vs. Sprint 2 cancellation.)</em></td><td>Sprint 1</td></tr>
+<tr><td><strong>BR-06</strong></td><td><strong>Role-Based Operation Restrictions:</strong> Only users with role <code>ORGANIZER</code> may create draft events, publish events, update capacity, or view event registrant rosters. Only users with role <code>PARTICIPANT</code> may register for an event. Unauthorized role requests are rejected on the backend with <code>403 Forbidden</code>.</td><td>Sprint 1</td></tr>
+<tr><td><strong>BR-07</strong></td><td><strong>Event Ownership and Registration Privacy Isolation:</strong> An <code>ORGANIZER</code> may publish, update, or view the registrant roster only for events where <code>event.organizerId == currentUser.id</code>; requests targeting another organizer's event are rejected with <code>403 Forbidden</code>. A <code>PARTICIPANT</code> can retrieve only registrations where <code>registration.userId == currentUser.id</code>.</td><td>Sprint 1</td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>6. Sprint 1 Non-Functional Requirements (<code>NFR-01</code> to <code>NFR-05</code>)</h3>
+<table>
+<thead>
+<tr><th>ID</th><th>Category</th><th>Measurable Target</th><th>Verification Method</th><th>Verified In</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>NFR-01</strong></td><td><strong>Credential & Secret Security</strong></td><td>100% of stored user passwords use salted <code>bcrypt</code> hashes (cost factor &gt;= 10); 0 plaintext passwords or real secrets (<code>.env</code>, <code>DATABASE_URL</code>, <code>SESSION_SECRET</code>, seed passwords) appear in Git commits, logs, or API responses.</td><td>Automated API/DB integration test verifying hashed password storage and omission of <code>passwordHash</code> from API responses; <code>git status</code> and <code>git diff</code> inspection before every commit.</td><td>Sprint 1</td></tr>
+<tr><td><strong>NFR-02</strong></td><td><strong>Stateful Session & Expiry Enforcement</strong></td><td>Server-side sessions stored in PostgreSQL expire automatically after <strong>8 hours</strong> (<code>expiresAt</code>) and are deleted immediately upon logout; 100% of unauthenticated, expired, or logged-out requests to protected endpoints return <code>401 Unauthorized</code> without returning private data.</td><td>Automated API integration tests covering valid login, invalid login, unauthenticated access, expired session record, and post-logout request rejection.</td><td>Sprint 1</td></tr>
+<tr><td><strong>NFR-03</strong></td><td><strong>Concurrency & Atomic Seat Allocation</strong></td><td>When 5 or more concurrent registration requests target a <code>PUBLISHED</code> event with <code>1</code> remaining seat, exactly <code>1</code> request succeeds (<code>201 Created</code>), all others fail (<code>409 Conflict</code>), and persisted <code>ACTIVE</code> registrations equal <code>event.capacity</code> with zero overbooking.</td><td><strong>API concurrency test</strong> (automated integration test firing parallel <code>POST /api/events/:id/registrations</code> requests against a 1-seat event and asserting response codes and final DB row count).</td><td><strong>Sprint 1</strong></td></tr>
+<tr><td><strong>NFR-04</strong></td><td><strong>Durable Database Persistence</strong></td><td>100% of committed users, active sessions, events, and registrations persist in PostgreSQL and remain retrievable after an application server restart.</td><td>Automated API/DB persistence integration test in Sprint 1; container restart and redeploy verification (<code>C-05</code>) in Lab 5.</td><td>Sprint 1 & Lab 5</td></tr>
+<tr><td><strong>NFR-05</strong></td><td><strong>Cloud-Ready Runtime & Health Probes</strong></td><td>The backend reads <code>PORT</code>, <code>DATABASE_URL</code>, and <code>SESSION_SECRET</code> from environment variables, returns <code>200 OK</code> on <code>GET /api/health</code>, returns <code>200 OK</code> on <code>GET /api/ready</code> when PostgreSQL is reachable, and returns <code>503 Service Unavailable</code> when the database connection fails.</td><td>Automated API integration tests for <code>/api/health</code> and <code>/api/ready</code> (healthy and simulated DB failure) in Sprint 1; Cloud Run smoke check in Lab 5.</td><td>Sprint 1 & Lab 5</td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>7. Assumptions, Questions, and Resolved Design Decisions (<code>AD-01</code> to <code>AD-06</code>)</h3>
+<table>
+<thead>
+<tr><th>ID</th><th>Ambiguity / Question</th><th>Resolved Decision & Assumption</th><th>Impacted IDs</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>AD-01</strong></td><td>What types of events are supported in the university context?</td><td>The system targets <strong>Faculty Workshops and Academic Seminars</strong> (<code>WORKSHOP</code>, <code>SEMINAR</code>). Every event includes <code>title</code>, <code>description</code>, <code>category</code>, <code>location</code>, <code>startAt</code>, <code>endAt</code>, and <code>capacity</code>.</td><td><code>FR-02</code>, <code>FR-03</code></td></tr>
+<tr><td><strong>AD-02</strong></td><td>What are the minimum and maximum allowed capacities for an event?</td><td>Event <code>capacity</code> must be an integer from <strong><code>1</code> to <code>500</code></strong> (<code>1 &lt;= capacity &lt;= 500</code>), matching faculty lab and seminar room sizes and providing clear boundary test values (<code>0</code>, <code>1</code>, <code>500</code>, <code>501</code>).</td><td><code>FR-02</code>, <code>BR-01</code></td></tr>
+<tr><td><strong>AD-03</strong></td><td>Does an event require dates, and when can it be published?</td><td>Every event requires <code>startAt</code>, <code>endAt</code> (<code>endAt &gt; startAt</code>), and <code>location</code>. Events are always created as <code>DRAFT</code> first (<code>POST /api/events</code>) and published via a separate action (<code>POST /api/events/:id/publish</code>). At publication time, <code>startAt</code> must be in the future (<code>startAt &gt; now</code>).</td><td><code>FR-02</code>, <code>BR-02</code>, <code>BR-03</code></td></tr>
+<tr><td><strong>AD-04</strong></td><td>Can an organizer change an event's capacity after creation or publication?</td><td>Yes, an organizer may update the capacity of their own event (<code>1 &lt;= newCapacity &lt;= 500</code>), provided <code>newCapacity</code> is never less than the current number of <code>ACTIVE</code> registrations (<code>newCapacity &gt;= activeRegistrationsCount</code>).</td><td><code>FR-02</code>, <code>BR-01</code>, <code>BR-07</code></td></tr>
+<tr><td><strong>AD-05</strong></td><td>How is duplicate registration prevented now vs. when cancellation is added in Sprint 2?</td><td><strong>Implemented in Sprint 2 (<code>ae56db0</code>):</strong> Sprint 1 used <code>@@unique([eventId, userId])</code>. In Sprint 2 (<code>F-05</code>, migration <code>20261129000000_f05_f06_deadline_cancel</code>), <code>RegistrationStatus.CANCELLED</code> was added and the constraint was migrated in SQL to partial unique index <code>Registration_eventId_userId_active_key ON "Registration"("eventId", "userId") WHERE status = 'ACTIVE'</code>, allowing re-registration after cancellation while preserving <code>BR-05</code>.</td><td><code>FR-04</code>, <code>FR-07</code>, <code>BR-05</code></td></tr>
+<tr><td><strong>AD-06</strong></td><td>How are user sessions and test credentials managed safely in a public repository?</td><td>Sessions use an <code>httpOnly</code> cookie storing a random session ID persisted in PostgreSQL with an <strong>8-hour expiry</strong>, deleted on logout. Seed accounts read passwords exclusively from environment variables (<code>SEED_ORGANIZER_PASSWORD</code>, <code>SEED_PARTICIPANT_PASSWORD</code>) in <code>.env</code> (gitignored).</td><td><code>FR-01</code>, <code>NFR-01</code>, <code>NFR-02</code></td></tr>
+</tbody>
+</table>
+<hr/>
+<h2>Feature Inventory (<code>F-01</code> to <code>F-09</code>)</h2>
+<ul>
+<li><strong>Course:</strong> CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)</li>
+<li><strong>Theme:</strong> Theme 3 — Event Registration and Attendance System (Faculty Workshops & Seminars)</li>
+<li><strong>Team Members:</strong></li>
+<li>Pimchaya Suprateravarnit (<code>67070505223</code>, GitHub: <code>pimchayasupr-hash</code>)</li>
+<li>Suphattra Kongsiriphat (<code>67070505228</code>, GitHub: <code>supa-gif173</code>)</li>
+</ul>
+<hr/>
+<h3>1. Complete Product Feature Inventory (Sprints 1–3)</h3>
+<table>
+<thead>
+<tr><th>Feature ID</th><th>Feature Name & Short Description</th><th>Related Requirements (<code>FR</code> / <code>BR</code> / <code>NFR</code>)</th><th>Dependencies</th><th>Planned Sprint</th><th>Contract / Status</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>F-01</strong></td><td><strong>User Authentication and Session Management:</strong> Backend login (<code>POST /api/auth/login</code>), current-user retrieval (<code>GET /api/auth/me</code>), and logout (<code>POST /api/auth/logout</code>) using <code>bcryptjs</code> password hashes and a PostgreSQL <code>Session</code> table (<code>httpOnly</code> cookie, 8-hour expiry, <code>crypto.randomBytes(32).toString('hex')</code>).</td><td><code>FR-01</code>, <code>NFR-01</code>, <code>NFR-02</code>, <code>NFR-04</code>, <code>AD-06</code></td><td>PostgreSQL, Prisma (<code>User</code>, <code>Session</code>), Seed script</td><td><strong>Sprint 1</strong></td><td><code>docs/sprints/sprint-1/f-01-auth-session.md</code></td></tr>
+<tr><td><strong>F-02</strong></td><td><strong>Event Creation, Separate Publication, Discovery, and Capacity Management:</strong> <code>ORGANIZER</code> creates events exclusively in <code>DRAFT</code> status (<code>1 &lt;= capacity &lt;= 500</code>, <code>endAt &gt; startAt</code>), publishes owned events to <code>PUBLISHED</code> (<code>startAt &gt; now</code>), updates capacity (<code>newCapacity &gt;= activeCount</code>), and users browse <code>PUBLISHED</code> events.</td><td><code>FR-02</code>, <code>FR-03</code>, <code>BR-01</code>, <code>BR-02</code>, <code>BR-03</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-04</code>, <code>AD-01</code>–<code>AD-04</code></td><td><code>F-01</code> (Auth & <code>ORGANIZER</code> role guard)</td><td><strong>Sprint 1</strong></td><td><code>docs/sprints/sprint-1/f-02-event-management.md</code></td></tr>
+<tr><td><strong>F-03</strong></td><td><strong>Participant Event Registration, Own Registrations View, Capacity Enforcement, and Concurrency Protection:</strong> <code>PARTICIPANT</code> registers for <code>PUBLISHED</code> events inside an atomic PostgreSQL transaction (<code>SELECT ... FOR UPDATE</code> on <code>Event</code>) enforcing <code>activeCount &lt; capacity</code> and 1 active registration per user per event (<code>@@unique([eventId, userId])</code>), and views own registrations (<code>GET /api/registrations/me</code>).</td><td><code>FR-04</code>, <code>FR-05</code>, <code>BR-03</code>, <code>BR-04</code>, <code>BR-05</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-03</code>, <code>NFR-04</code>, <code>AD-05</code></td><td><code>F-01</code> (<code>PARTICIPANT</code> auth), <code>F-02</code> (<code>PUBLISHED</code> events)</td><td><strong>Sprint 1</strong></td><td><code>docs/sprints/sprint-1/f-03-registration-concurrency.md</code></td></tr>
+<tr><td><strong>F-04</strong></td><td><strong>Organizer Event Registrant Roster, Ownership Enforcement, and Runtime Readiness Probes:</strong> <code>ORGANIZER</code> retrieves the registrant roster (<code>GET /api/events/:id/registrations</code>) strictly for events where <code>organizerId == currentUser.id</code>; exposes <code>GET /api/health</code> and <code>GET /api/ready</code> (<code>503</code> when DB unreachable).</td><td><code>FR-06</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-01</code>, <code>NFR-02</code>, <code>NFR-04</code>, <code>NFR-05</code></td><td><code>F-01</code>, <code>F-02</code>, <code>F-03</code></td><td><strong>Sprint 1</strong></td><td><code>docs/sprints/sprint-1/f-04-organizer-roster.md</code></td></tr>
+<tr><td><strong>F-05</strong></td><td><strong>Participant Registration Cancellation and Seat Release:</strong> <code>PARTICIPANT</code> cancels their own <code>ACTIVE</code> registration (<code>POST /api/registrations/:id/cancel</code> -&gt; <code>CANCELLED</code>) before <code>startAt</code> and <code>registrationDeadline</code>, releasing the seat back to <code>remainingSeats</code> and migrating uniqueness to partial unique index <code>WHERE status = 'ACTIVE'</code> (<code>AD-05</code>).</td><td><code>FR-07</code>, <code>FR-08</code>, <code>BR-04</code>, <code>BR-05</code>, <code>BR-06</code>, <code>BR-07</code>, <code>AD-05</code></td><td><code>F-03</code></td><td><strong>Sprint 2</strong></td><td><strong>Implemented & Tested (<code>staging</code> <code>ae56db0</code>)</strong> — <code>docs/sprints/sprint-2/f-05-registration-cancellation.md</code></td></tr>
+<tr><td><strong>F-06</strong></td><td><strong>Event Registration Deadline Enforcement:</strong> <code>ORGANIZER</code> configures optional <code>registrationDeadline</code> (<code>&lt;= startAt</code>); backend enforces future deadline on publish (<code>400</code>) and rejects new registrations and cancellations after <code>now &gt; registrationDeadline</code> (<code>409</code>).</td><td><code>FR-08</code>, <code>FR-07</code>, <code>BR-02</code>, <code>BR-06</code>, <code>BR-07</code></td><td><code>F-02</code>, <code>F-03</code>, <code>F-05</code></td><td><strong>Sprint 2</strong></td><td><strong>Implemented & Tested (<code>staging</code> <code>ae56db0</code>)</strong> — <code>docs/sprints/sprint-2/f-06-registration-deadline.md</code></td></tr>
+<tr><td><strong>F-07</strong></td><td><strong>Event Editing, Registration Closing, and Catalog Search/Filtering:</strong> <code>ORGANIZER</code> edits event metadata (<code>PATCH /api/events/:id</code>) or manually closes registration (<code>CLOSED</code>), and users filter/search <code>PUBLISHED</code> events by category (<code>WORKSHOP</code>, <code>SEMINAR</code>), keyword, and seat availability.</td><td><code>FR-09</code>, <code>BR-01</code>, <code>BR-02</code>, <code>BR-03</code>, <code>BR-06</code>, <code>BR-07</code></td><td><code>F-02</code></td><td><strong>Sprint 2</strong></td><td><strong>Contract Only (Not Implemented)</strong> — <code>docs/sprints/sprint-2/f-07-event-edit-close-filter.md</code></td></tr>
+<tr><td><strong>F-08</strong></td><td><strong>Participant On-Site Check-In and Attendance Recording:</strong> <code>ORGANIZER</code> marks <code>ACTIVE</code> registrants of their own event as <code>PRESENT</code> or <code>ABSENT</code> (<code>PATCH /api/events/:id/registrations/:regId/attendance</code>) with timestamped audit fields.</td><td><code>FR-10</code>, <code>BR-06</code>, <code>BR-07</code>, <code>NFR-04</code></td><td><code>F-03</code>, <code>F-04</code></td><td><strong>Sprint 3</strong></td><td><strong>Contract Only (Not Implemented)</strong> — <code>docs/sprints/sprint-3/f-08-attendance-checkin.md</code></td></tr>
+<tr><td><strong>F-09</strong></td><td><strong>Event Attendance Summary and Participation Rate Reporting:</strong> <code>ORGANIZER</code> views an aggregate summary (<code>GET /api/events/:id/summary</code>) for each owned event showing total capacity, active/cancelled counts, <code>PRESENT</code>/<code>ABSENT</code>/<code>UNMARKED</code> counts, and attendance rate (<code>presentCount / activeRegistrationsCount</code>).</td><td><code>FR-11</code>, <code>BR-06</code>, <code>BR-07</code></td><td><code>F-04</code>, <code>F-05</code>, <code>F-08</code></td><td><strong>Sprint 3</strong></td><td><strong>Contract Only (Not Implemented)</strong> — <code>docs/sprints/sprint-3/f-09-attendance-summary.md</code></td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>2. Feature Dependency Summary</h3>
+<ul>
+<li><strong>Foundation (<code>F-01</code>):</strong> Provides authenticated identity (<code>req.user</code>) and role-based access control (<code>ORGANIZER</code> vs. <code>PARTICIPANT</code>) required by all domain features (<code>F-02</code>–<code>F-09</code>).</li>
+<li><strong>Core Event Lifecycle (<code>F-02</code>):</strong> Creates and publishes <code>Event</code> records consumed by registration (<code>F-03</code>), roster inspection (<code>F-04</code>), deadlines (<code>F-06</code>), and search/editing (<code>F-07</code>).</li>
+<li><strong>Seat Allocation & Roster (<code>F-03</code>, <code>F-04</code>):</strong> Establishes transactional registration records consumed by cancellation (<code>F-05</code>), check-in (<code>F-08</code>), and attendance reporting (<code>F-09</code>).</li>
+</ul>
+<hr/>
+<h2>System-Level Software Design Specification (System SDS)</h2>
+<ul>
+<li><strong>Course:</strong> CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)</li>
+<li><strong>Theme:</strong> Theme 3 — Event Registration and Attendance System</li>
+<li><strong>Chosen Context:</strong> Faculty and University Academic Workshops & Seminars</li>
+<li><strong>Repository:</strong> <code>https://github.com/pimchayasupr-hash/cpe334-event-registration</code></li>
+<li><strong>Team Members:</strong></li>
+<li>Suphattra Kongsiriphat (<code>67070505228</code>, GitHub: <code>supa-gif173</code>) — Primary Author (Part C)</li>
+<li>Pimchaya Suprateravarnit (<code>67070505223</code>, GitHub: <code>pimchayasupr-hash</code>) — Contributor & Reviewer</li>
+<li><strong>Target Release:</strong> Deliverable 2 (<code>staging</code> <code>ae56db0</code>: Sprint 1 <code>F-01</code>–<code>F-04</code> + Sprint 2 <code>F-05</code>–<code>F-06</code> implemented; <code>F-07</code>–<code>F-09</code> contract baseline)</li>
+<li><strong>Document Version:</strong> <code>v2.0</code></li>
+</ul>
+<hr/>
+<h3>1. System Architecture and Component Responsibilities</h3>
+<h4>1.1 Architectural Overview & Technology Stack</h4>
+<p>The <strong>Faculty Event Registration and Attendance System</strong> is architected as a modular, three-tier cloud-native web application designed to run seamlessly in both local Docker environments and on Google Cloud Platform (GCP Cloud Run and Cloud SQL).</p>
+<pre><code>flowchart TD
+    subgraph ClientLayer["Client Layer (Browser)"]
+        SPA["React 18 + TypeScript + Vite SPA&lt;br/&gt;(Tailwind CSS, React Router v6)"]
+    end
+
+    subgraph ContainerBoundary["Application Container (Cloud Run / Docker)"]
+        NginxStatic["Static Asset Server / Express Static Handler"]
+        
+        subgraph ServerApp["Backend API Server (Node.js 24 + Express)"]
+            AuthMW["Auth & Session Middleware&lt;br/&gt;(Cookie parser, Session verification)"]
+            RoleMW["Role & Ownership Guards&lt;br/&gt;(ORGANIZER vs. PARTICIPANT)"]
+            DomainLayer["Domain Business Logic Services&lt;br/&gt;(Capacity checks, Temporal validations, Mutex)"]
+            HealthRoutes["Operational Probes&lt;br/&gt;(/api/health, /api/ready)"]
+        end
+    end
+
+    subgraph DataLayer["Persistence Layer (GCP Cloud SQL / Local Docker)"]
+        Postgres[("PostgreSQL 16 Database")]
+        Tables[("User | Session | Event | Registration")]
+        Postgres --- Tables
+    end
+
+    SPA -- "HTTPS / REST API (JSON) + httpOnly Cookie" --&gt; AuthMW
+    AuthMW --&gt; RoleMW
+    RoleMW --&gt; DomainLayer
+    DomainLayer -- "Prisma ORM (Transactions & Row Locks)" --&gt; Postgres
+    HealthRoutes -- "SELECT 1" --&gt; Postgres</code></pre>
+<h4>1.2 Technology Stack Selection & Rationale</h4>
+<table>
+<thead>
+<tr><th>Tier / Component</th><th>Technology Selected</th><th>Technical Rationale & Role</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Frontend UI</strong></td><td><strong>React 18, TypeScript, Vite</strong></td><td>High-performance Single Page Application (SPA), type-safe client component trees, deterministic client state management, and rapid bundle generation.</td></tr>
+<tr><td><strong>Backend API</strong></td><td><strong>Node.js 24 LTS, Express 4, TypeScript</strong></td><td>Asynchronous event-driven I/O model ideal for concurrent seat reservation workflows, native ES modules support, and seamless shared typing between layers.</td></tr>
+<tr><td><strong>ORM / Data Access</strong></td><td><strong>Prisma ORM (v5+)</strong></td><td>Declarative schema definition, automated type-safe client generation, migrations tracking, and robust interactive transaction support (<code>prisma.$transaction</code>).</td></tr>
+<tr><td><strong>Database Engine</strong></td><td><strong>PostgreSQL 16</strong></td><td>ACID compliance, pessimistic row-level locking (<code>SELECT ... FOR UPDATE</code>), composite unique constraints, and direct parity with GCP Cloud SQL for PostgreSQL.</td></tr>
+<tr><td><strong>Security & Auth</strong></td><td><strong>bcryptjs, node:crypto, httpOnly Cookies</strong></td><td>Salted password hashing (cost factor 10), 256-bit CSPRNG session IDs, stateful DB session tracking, and XSS-immune credential transmission.</td></tr>
+<tr><td><strong>Containerization</strong></td><td><strong>Docker (Multi-stage build)</strong></td><td>Packages production frontend bundle, Node API runtime, and Prisma migration engine into a single immutable, non-root container image for Cloud Run.</td></tr>
+</tbody>
+</table>
+<h4>1.3 Component Responsibilities and Business Rule Enforcement</h4>
+<ul>
+<li><strong>Presentation / UI Layer (Client):</strong> Responsible for routing, view rendering, accessible empty/loading states, responsive layout, and client-side form validation. <em>Client-side guards provide user guidance but never replace backend authorization.</em></li>
+<li><strong>API & Middleware Layer (Server Controller):</strong> Responsible for HTTP protocol handling, cookie parsing, session token extraction, schema validation (Zod/Joi-style validation), and mapping domain errors to standard HTTP status codes (<code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>409</code>, <code>500</code>, <code>503</code>).</li>
+<li><strong>Domain Service Layer:</strong> <strong>Strictly where all Business Rules (<code>BR-01</code> to <code>BR-07</code>) are enforced.</strong> Validates capacity bounds, schedule chronology (<code>endAt &gt; startAt</code>), publication future-start guard (<code>startAt &gt; now</code>), registration state transitions, and resource ownership checks (<code>event.organizerId === currentUser.id</code>).</li>
+<li><strong>Persistence Layer (PostgreSQL):</strong> Enforces data integrity via primary keys, foreign keys with referential actions (<code>CASCADE</code> / <code>RESTRICT</code>), check constraints, composite unique constraints (<code>@@unique([eventId, userId])</code>), and row-level locks during concurrent transactions.</li>
+</ul>
+<hr/>
+<h3>2. Data Model, Relational Schema, and Persistence Design</h3>
+<h4>2.1 Entity-Relationship Diagram (ERD)</h4>
+<pre><code>erDiagram
+    USER ||--o{ SESSION : "owns (1:N)"
+    USER ||--o{ EVENT : "organizes (1:N)"
+    USER ||--o{ REGISTRATION : "participates (1:N)"
+    EVENT ||--o{ REGISTRATION : "contains (1:N)"
+
+    USER {
+        uuid id PK
+        string email UK "unique, not null"
+        string name "not null"
+        string passwordHash "bcrypt hash, not null"
+        enum role "ORGANIZER | PARTICIPANT"
+        datetime createdAt "default now"
+    }
+
+    SESSION {
+        string id PK "64-hex CSPRNG token"
+        uuid userId FK "references USER(id) ON DELETE CASCADE"
+        datetime expiresAt "not null, 8-hour TTL"
+        datetime createdAt "default now"
+    }
+
+    EVENT {
+        uuid id PK
+        string title "not null"
+        string description "not null"
+        enum category "WORKSHOP | SEMINAR"
+        string location "not null"
+        datetime startAt "not null"
+        datetime endAt "not null, endAt &gt; startAt"
+        datetime registrationDeadline "nullable (F-06)"
+        int capacity "not null, 1 &lt;= capacity &lt;= 500"
+        enum status "DRAFT | PUBLISHED, default DRAFT"
+        uuid organizerId FK "references USER(id) ON DELETE RESTRICT"
+        datetime createdAt "default now"
+        datetime updatedAt "auto-updated"
+    }
+
+    REGISTRATION {
+        uuid id PK
+        uuid eventId FK "references EVENT(id) ON DELETE CASCADE"
+        uuid userId FK "references USER(id) ON DELETE CASCADE"
+        enum status "ACTIVE | CANCELLED, default ACTIVE (F-05)"
+        datetime createdAt "default now"
+        datetime cancelledAt "nullable (F-05)"
+    }</code></pre>
+<h4>2.2 Relational Entity Definitions & Constraints</h4>
+<h4>Table 1: <code>User</code></h4>
+<p>Stores authenticated actors in the system.</p>
+<ul>
+<li><code>id</code> (<code>UUID</code>, Primary Key, default <code>uuid()</code>): Immutable unique identifier.</li>
+<li><code>email</code> (<code>VarChar(255)</code>, Unique, Not Null): Case-insensitive unique student/faculty email address.</li>
+<li><code>name</code> (<code>VarChar(255)</code>, Not Null): Full name of the user.</li>
+<li><code>passwordHash</code> (<code>VarChar(255)</code>, Not Null): Salted bcrypt hash ($2b$10$...). Never serialized in API responses (<code>NFR-01</code>).</li>
+<li><code>role</code> (<code>Role</code> Enum, Not Null): Allowed values: <code>'ORGANIZER'</code>, <code>'PARTICIPANT'</code>.</li>
+<li><code>createdAt</code> (<code>Timestamp(3)</code>, Default <code>now()</code>).</li>
+</ul>
+<h4>Table 2: <code>Session</code></h4>
+<p>Stores active server-side sessions, decoupling state from server memory (<code>NFR-02</code>, Lab 5 Ep 2).</p>
+<ul>
+<li><code>id</code> (<code>VarChar(64)</code>, Primary Key): Cryptographically secure 256-bit random hex string.</li>
+<li><code>userId</code> (<code>UUID</code>, Foreign Key -&gt; <code>User.id</code> <code>ON DELETE CASCADE</code>, Indexed, Not Null): Links session to actor.</li>
+<li><code>expiresAt</code> (<code>Timestamp(3)</code>, Not Null, Indexed): Absolute expiration timestamp (set to <code>now() + 8 hours</code>).</li>
+<li><code>createdAt</code> (<code>Timestamp(3)</code>, Default <code>now()</code>).</li>
+</ul>
+<h4>Table 3: <code>Event</code></h4>
+<p>Stores faculty workshops and seminars managed by organizers.</p>
+<ul>
+<li><code>id</code> (<code>UUID</code>, Primary Key, default <code>uuid()</code>).</li>
+<li><code>title</code> (<code>VarChar(255)</code>, Not Null).</li>
+<li><code>description</code> (<code>Text</code>, Not Null).</li>
+<li><code>category</code> (<code>EventCategory</code> Enum, Not Null): <code>'WORKSHOP'</code>, <code>'SEMINAR'</code>.</li>
+<li><code>location</code> (<code>VarChar(255)</code>, Not Null).</li>
+<li><code>startAt</code> (<code>Timestamp(3)</code>, Not Null).</li>
+<li><code>endAt</code> (<code>Timestamp(3)</code>, Not Null): Must satisfy <code>endAt &gt; startAt</code> (<code>BR-02</code>).</li>
+<li><code>registrationDeadline</code> (<code>Timestamp(3)</code>, Nullable — added in <code>F-06</code>): Optional cutoff (<code>registrationDeadline &lt;= startAt</code>).</li>
+<li><code>capacity</code> (<code>Int</code>, Not Null): Database check constraint <code>1 &lt;= capacity &lt;= 500</code> (<code>BR-01</code>).</li>
+<li><code>status</code> (<code>EventStatus</code> Enum, Not Null, Default <code>'DRAFT'</code>): <code>'DRAFT'</code>, <code>'PUBLISHED'</code> (Sprint 2 <code>F-07</code> contract plans <code>'CLOSED'</code>).</li>
+<li><code>organizerId</code> (<code>UUID</code>, Foreign Key -&gt; <code>User.id</code> <code>ON DELETE RESTRICT</code>, Indexed, Not Null): Enforces event ownership (<code>BR-07</code>).</li>
+<li><code>createdAt</code> (<code>Timestamp(3)</code>, Default <code>now()</code>), <code>updatedAt</code> (<code>Timestamp(3)</code>, <code>@updatedAt</code>).</li>
+</ul>
+<h4>Table 4: <code>Registration</code></h4>
+<p>Stores participant bookings for published events.</p>
+<ul>
+<li><code>id</code> (<code>UUID</code>, Primary Key, default <code>uuid()</code>).</li>
+<li><code>eventId</code> (<code>UUID</code>, Foreign Key -&gt; <code>Event.id</code> <code>ON DELETE CASCADE</code>, Indexed, Not Null).</li>
+<li><code>userId</code> (<code>UUID</code>, Foreign Key -&gt; <code>User.id</code> <code>ON DELETE CASCADE</code>, Indexed, Not Null).</li>
+<li><code>status</code> (<code>RegistrationStatus</code> Enum, Not Null, Default <code>'ACTIVE'</code>): <code>'ACTIVE'</code>, <code>'CANCELLED'</code> (<code>F-05</code>).</li>
+<li><code>createdAt</code> (<code>Timestamp(3)</code>, Default <code>now()</code>), <code>cancelledAt</code> (<code>Timestamp(3)</code>, Nullable — <code>F-05</code>).</li>
+<li><strong>Partial Unique Index (<code>BR-05</code>, <code>AD-05</code>):</strong> SQL migration <code>20261129000000_f05_f06_deadline_cancel</code> replaces <code>Registration_eventId_userId_key</code> with <code>CREATE UNIQUE INDEX "Registration_eventId_userId_active_key" ON "Registration"("eventId", "userId") WHERE status = 'ACTIVE'</code>, enforcing at most one <code>ACTIVE</code> registration per participant per event while preserving cancellation history and allowing re-registration.</li>
+</ul>
+<h4>2.3 Database Migrations and Reproducible Seed Strategy</h4>
+<ul>
+<li><strong>Prisma Migrations (<code>prisma migrate</code>):</strong></li>
+<li>Migration scripts are versioned under <code>prisma/migrations/</code>.</li>
+<li>In CI/CD and deployment, migrations are applied non-destructively via <code>npx prisma migrate deploy</code>.</li>
+<li><strong>Reproducible Environment-Driven Seed (<code>prisma/seed.ts</code>):</strong></li>
+<li>Implements idempotent upsert operations (<code>upsert</code>) for default seed accounts.</li>
+<li><strong>Zero hardcoded credentials:</strong> Passwords are read strictly from environment variables:</li>
+<li><code>SEED_ORGANIZER_EMAIL</code> (default: <code>organizer@kmutt.ac.th</code>)</li>
+<li><code>SEED_ORGANIZER_PASSWORD</code> (placeholder: <code>change-me-organizer</code>)</li>
+<li><code>SEED_PARTICIPANT_EMAIL</code> (default: <code>participant@kmutt.ac.th</code>)</li>
+<li><code>SEED_PARTICIPANT_PASSWORD</code> (placeholder: <code>change-me-participant</code>)</li>
+<li>Pre-seeds at least 1 <code>DRAFT</code> event and 2 <code>PUBLISHED</code> events (including 1 almost-full event for concurrency testing).</li>
+</ul>
+<hr/>
+<h3>3. UI Architecture, Navigation, and Shared UX Conventions</h3>
+<h4>3.1 Screen Catalog and Navigation Map</h4>
+<pre><code>graph TD
+    Login["/login&lt;br/&gt;(Authentication Form)"]
+    Catalog["/events&lt;br/&gt;(Public/Participant Event Catalog)"]
+    Detail["/events/:id&lt;br/&gt;(Event Details & Register Action)"]
+    MyReg["/my-registrations&lt;br/&gt;(Participant Own Bookings)"]
+    OrgDash["/organizer/events&lt;br/&gt;(Organizer Workspace & Event Management)"]
+    OrgRoster["/organizer/events/:id/registrations&lt;br/&gt;(Organizer Registrant Roster)"]
+
+    Login -- "Participant Login" --&gt; Catalog
+    Login -- "Organizer Login" --&gt; OrgDash
+    Catalog --&gt; Detail
+    Detail -- "Register" --&gt; MyReg
+    OrgDash -- "View Registrants" --&gt; OrgRoster</code></pre>
+<h4>3.2 Shared UI Behaviors and State Standards</h4>
+<ul>
+<li><strong>Loading State:</strong> Async actions (button clicks, data fetching) trigger accessible skeleton placeholders or button spinners with <code>disabled</code> attributes to prevent accidental double-submits.</li>
+<li><strong>Empty States:</strong> When no records exist (e.g., zero published events or empty registrations), screens display meaningful illustrations and actions (e.g., <code>"No workshops available right now — check back later"</code>).</li>
+<li><strong>Form Validation & Inline Errors:</strong> Inputs validate format upon blur/submit (<code>1..500</code> bounds, valid future dates); API rejection messages (<code>400</code>, <code>409</code>) render directly in alert banners with actionable text.</li>
+<li><strong>Client-Side Session Guard:</strong> On initial application mount, the client calls <code>GET /api/auth/me</code>. If unauthenticated, attempts to access protected routes redirect to <code>/login</code> with a redirect query param.</li>
+</ul>
+<hr/>
+<h3>4. API Design Conventions, Contracts, and Error Handling</h3>
+<h4>4.1 RESTful Endpoint Standard</h4>
+<ul>
+<li>All API routes are namespaced under <code>/api</code>.</li>
+<li>Nouns are pluralized (<code>/api/events</code>, <code>/api/registrations</code>).</li>
+<li>Standard HTTP verbs define semantic operations:</li>
+<li><code>GET</code>: Safe, idempotent data retrieval.</li>
+<li><code>POST</code>: Non-idempotent resource creation or state transition actions (<code>/publish</code>).</li>
+<li><code>PATCH</code>: Partial resource updates (e.g., updating capacity).</li>
+</ul>
+<h4>4.2 Standard HTTP Status Codes</h4>
+<table>
+<thead>
+<tr><th>Status Code</th><th>Semantic Meaning</th><th>Usage in System</th></tr>
+</thead>
+<tbody>
+<tr><td><code>200 OK</code></td><td>Request succeeded</td><td><code>GET</code> lists/details, <code>POST /api/events/:id/publish</code>, <code>PATCH /capacity</code>, <code>POST /logout</code>.</td></tr>
+<tr><td><code>201 Created</code></td><td>Resource created</td><td><code>POST /api/events</code> (Draft), <code>POST /api/events/:id/registrations</code>.</td></tr>
+<tr><td><code>400 Bad Request</code></td><td>Input validation failed</td><td>Non-integer capacity, capacity outside <code>1..500</code>, <code>endAt &lt;= startAt</code>, past start time on publish.</td></tr>
+<tr><td><code>401 Unauthorized</code></td><td>Missing / invalid / expired session</td><td>Unauthenticated access to protected endpoints; invalid login credentials.</td></tr>
+<tr><td><code>403 Forbidden</code></td><td>Access denied by role or ownership</td><td>Participant attempting organizer operations; Organizer accessing another's event.</td></tr>
+<tr><td><code>404 Not Found</code></td><td>Resource nonexistent or invisible</td><td>Unknown event ID; Participant querying a <code>DRAFT</code> event (<code>BR-03</code>).</td></tr>
+<tr><td><code>409 Conflict</code></td><td>Domain invariant / state collision</td><td>Event full; duplicate registration; reducing capacity below active registrants.</td></tr>
+<tr><td><code>500 Server Error</code></td><td>Unexpected internal exception</td><td>Sanitized internal error (stack trace withheld).</td></tr>
+<tr><td><code>503 Unavailable</code></td><td>Dependency failure</td><td><code>/api/ready</code> when PostgreSQL connection fails (<code>NFR-05</code>).</td></tr>
+</tbody>
+</table>
+<h4>4.3 Standard JSON Error Envelope</h4>
+<p>All error responses adhere to a consistent JSON format:</p>
+<pre><code>{
+  "error": "Short human-readable error title",
+  "message": "Specific explanation of the failure without leaking sensitive system details",
+  "code": "MACHINE_READABLE_CODE"
+}</code></pre>
+<hr/>
+<h3>5. Access Control and Role/Permission Matrix</h3>
+<h4>5.1 Role Definitions</h4>
+<ul>
+<li><strong><code>GUEST</code> (Unauthenticated):</strong> Can access login endpoint and operational health probes.</li>
+<li><strong><code>PARTICIPANT</code> (Student):</strong> Can view published workshops, register for available seats, and view their own booking history.</li>
+<li><strong><code>ORGANIZER</code> (Faculty Staff / Instructor):</strong> Can create, publish, and manage their own events, adjust capacity, and inspect participant rosters for their owned events.</li>
+</ul>
+<h4>5.2 Comprehensive Role and Permission Matrix</h4>
+<table>
+<thead>
+<tr><th>Endpoint / Operation</th><th>HTTP Verb</th><th><code>GUEST</code></th><th><code>PARTICIPANT</code></th><th><code>ORGANIZER</code></th><th>Scoping & Ownership Rule</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Login</strong> (<code>/api/auth/login</code>)</td><td><code>POST</code></td><td>ALLOW</td><td>ALLOW</td><td>ALLOW</td><td>Public authentication gateway.</td></tr>
+<tr><td><strong>Current User</strong> (<code>/api/auth/me</code>)</td><td><code>GET</code></td><td>401</td><td>ALLOW</td><td>ALLOW</td><td>Returns profile of active <code>sid</code> session.</td></tr>
+<tr><td><strong>Logout</strong> (<code>/api/auth/logout</code>)</td><td><code>POST</code></td><td>401</td><td>ALLOW</td><td>ALLOW</td><td>Invalidates caller's session in DB.</td></tr>
+<tr><td><strong>List Published Events</strong> (<code>/api/events</code>)</td><td><code>GET</code></td><td>401</td><td>ALLOW</td><td>ALLOW</td><td>Filtered strictly to <code>status = 'PUBLISHED'</code>.</td></tr>
+<tr><td><strong>Get Event Details</strong> (<code>/api/events/:id</code>)</td><td><code>GET</code></td><td>401</td><td>ALLOW*</td><td>ALLOW*</td><td>*404 if <code>DRAFT</code> unless caller is owning <code>ORGANIZER</code>.</td></tr>
+<tr><td><strong>Create Event</strong> (<code>/api/events</code>)</td><td><code>POST</code></td><td>401</td><td>403</td><td>ALLOW</td><td>Always created as <code>DRAFT</code> with <code>organizerId = currentUser.id</code>.</td></tr>
+<tr><td><strong>Publish Event</strong> (<code>/api/events/:id/publish</code>)</td><td><code>POST</code></td><td>401</td><td>403</td><td>ALLOW*</td><td>*403 unless <code>event.organizerId === currentUser.id</code>.</td></tr>
+<tr><td><strong>Update Capacity</strong> (<code>/api/events/:id/capacity</code>)</td><td><code>PATCH</code></td><td>401</td><td>403</td><td>ALLOW*</td><td>*403 unless <code>event.organizerId === currentUser.id</code>.</td></tr>
+<tr><td><strong>Organizer Events</strong> (<code>/api/organizer/events</code>)</td><td><code>GET</code></td><td>401</td><td>403</td><td>ALLOW</td><td>Scoped strictly to <code>organizerId === currentUser.id</code>.</td></tr>
+<tr><td><strong>Register for Event</strong> (<code>/api/events/:id/registrations</code>)</td><td><code>POST</code></td><td>401</td><td>ALLOW</td><td>403</td><td>Enforces <code>PUBLISHED</code>, before <code>registrationDeadline</code> & <code>startAt</code>, <code>active &lt; cap</code>, no duplicate <code>ACTIVE</code>.</td></tr>
+<tr><td><strong>Cancel Registration</strong> (<code>/api/registrations/:id/cancel</code>)</td><td><code>POST</code></td><td>401</td><td>ALLOW*</td><td>403</td><td>*403 unless <code>registration.userId === currentUser.id</code>; enforces <code>ACTIVE</code>, before <code>startAt</code> & <code>registrationDeadline</code> (<code>F-05</code>, <code>F-06</code>).</td></tr>
+<tr><td><strong>My Registrations</strong> (<code>/api/registrations/me</code>)</td><td><code>GET</code></td><td>401</td><td>ALLOW</td><td>403</td><td>Scoped strictly to <code>userId === currentUser.id</code> (returns <code>ACTIVE</code> & <code>CANCELLED</code>).</td></tr>
+<tr><td><strong>Event Registrant Roster</strong> (<code>/api/events/:id/registrations</code>)</td><td><code>GET</code></td><td>401</td><td>403</td><td>ALLOW*</td><td>*403 unless <code>event.organizerId === currentUser.id</code>.</td></tr>
+<tr><td><strong>Liveness Check</strong> (<code>/api/health</code>)</td><td><code>GET</code></td><td>ALLOW</td><td>ALLOW</td><td>ALLOW</td><td>Unauthenticated probe returning <code>200 OK</code>.</td></tr>
+<tr><td><strong>Readiness Check</strong> (<code>/api/ready</code>)</td><td><code>GET</code></td><td>ALLOW</td><td>ALLOW</td><td>ALLOW</td><td>Unauthenticated probe verifying PostgreSQL connection (<code>200</code>/<code>503</code>).</td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>6. Security, Authentication, and Session Lifecycle</h3>
+<h4>6.1 Credential Protection & Password Hashing (<code>NFR-01</code>)</h4>
+<ul>
+<li>Stored passwords use salted <code>bcrypt</code> hashes generated via <code>bcryptjs</code> with a cost factor of <code>10</code>.</li>
+<li>Application queries explicitly omit <code>passwordHash</code> from <code>SELECT</code> projections (<code>select: { id: true, email: true, name: true, role: true }</code>).</li>
+<li>Pre-commit checklists ensure zero passwords, connection strings, or <code>.env</code> files enter Git commits (<code>R-12</code>).</li>
+</ul>
+<h4>6.2 Stateful Session Token Lifecycle (<code>NFR-02</code>)</h4>
+<ul>
+<li><strong>Creation:</strong> Upon successful credential validation, the server generates 32 cryptographically secure random bytes formatted as a 64-character hexadecimal string (<code>crypto.randomBytes(32).toString('hex')</code>).</li>
+<li><strong>Storage:</strong> The token is inserted into PostgreSQL with <code>expiresAt = now() + 8 hours</code>.</li>
+<li><strong>Transmission:</strong> Set via HTTP cookie named <code>sid</code> with flags: <code>HttpOnly</code>, <code>Path=/</code>, <code>SameSite=Lax</code>, and <code>Secure</code> (in production/HTTPS environments).</li>
+<li><strong>Verification Middleware:</strong> For every incoming protected request, the server reads <code>req.cookies.sid</code>, queries the <code>Session</code> table, and verifies <code>expiresAt &gt; now()</code>. If expired, the session row is deleted and <code>401 Unauthorized</code> is returned.</li>
+<li><strong>Revocation (Logout):</strong> Deletes the <code>Session</code> record from PostgreSQL and clears the <code>sid</code> cookie. Subsequent requests with that token fail immediately.</li>
+</ul>
+<hr/>
+<h3>7. Concurrency Architecture and Last-Seat Allocation (<code>BR-04</code>, <code>NFR-03</code>)</h3>
+<h4>7.1 The Last-Seat Race Condition Problem</h4>
+<p>When multiple participants submit registration requests simultaneously for an event that has only 1 seat remaining, naive application logic (reading active count, then executing an insert) creates a classic Read-Modify-Write race condition, leading to catastrophic room overbooking.</p>
+<h4>7.2 Pessimistic Row-Locking Mechanism</h4>
+<p>To prevent overbooking, registration requests run inside an atomic PostgreSQL transaction using <strong>Pessimistic Row-Level Locking</strong>:</p>
+<pre><code>// Architectural Implementation Pattern for Concurrency Protection
+await prisma.$transaction(async (tx) =&gt; {
+  // 1. Acquire exclusive row-level lock on the target Event row
+  const [event] = await tx.$queryRaw&lt;Array&lt;{ id: string; status: string; capacity: number; startAt: Date; registrationDeadline: Date | null }&gt;&gt;`
+    SELECT id, status, capacity, "startAt", "registrationDeadline" FROM "Event" WHERE id = ${eventId}::uuid FOR UPDATE
+  `;
+
+  if (!event || event.status !== 'PUBLISHED') {
+    throw new NotFoundOrConflictError('Event not open for registration');
+  }
+
+  // F-06: Enforce registrationDeadline and startAt
+  const now = Date.now();
+  if (event.registrationDeadline && now &gt; new Date(event.registrationDeadline).getTime()) {
+    throw new ConflictError('Registration deadline has passed');
+  }
+  if (now &gt;= new Date(event.startAt).getTime()) {
+    throw new ConflictError('Event has already started');
+  }
+
+  // 2. Check for duplicate ACTIVE registration (AD-05 partial unique index allows re-registration after CANCELLED)
+  const existing = await tx.registration.findFirst({
+    where: { eventId, userId: currentUser.id, status: 'ACTIVE' }
+  });
+  if (existing) {
+    throw new DuplicateRegistrationError('Already registered for this event');
+  }
+
+  // 3. Count current ACTIVE registrations inside the lock boundary
+  const activeCount = await tx.registration.count({
+    where: { eventId, status: 'ACTIVE' }
+  });
+
+  // 4. Invariant check: activeCount must be strictly less than capacity
+  if (activeCount &gt;= event.capacity) {
+    throw new CapacityExceededError('Event is at full capacity');
+  }
+
+  // 5. Persist the registration row atomically
+  return await tx.registration.create({
+    data: {
+      eventId,
+      userId: currentUser.id,
+      status: 'ACTIVE'
+    }
+  });
+});</code></pre>
+<p><strong>Guarantees:</strong></p>
+<ul>
+<li>Only one transaction acquires the lock on the <code>Event</code> row at any instant; concurrent transactions block until the holding transaction finishes.</li>
+<li>The next transaction in queue reads the updated <code>activeCount</code>, immediately detects <code>activeCount &gt;= capacity</code>, and aborts with <code>409 Conflict</code>.</li>
+<li>Overbooking is mathematically impossible under any level of concurrency.</li>
+</ul>
+<hr/>
+<h3>8. Configuration, Secret Management, and Cloud Deployment Design</h3>
+<h4>8.1 Environment Variables Architecture</h4>
+<table>
+<thead>
+<tr><th>Variable Name</th><th>Purpose & Usage</th><th>Secret?</th><th>Source in Local Dev</th><th>Source in GCP Production</th></tr>
+</thead>
+<tbody>
+<tr><td><code>PORT</code></td><td>Listening port for the Express HTTP server</td><td>No</td><td><code>.env</code> (<code>3000</code>)</td><td>Set automatically by Cloud Run (<code>8080</code> / <code>3000</code>)</td></tr>
+<tr><td><code>NODE_ENV</code></td><td>Runtime environment mode</td><td>No</td><td><code>.env</code> (<code>development</code>)</td><td>Set in Cloud Run (<code>production</code>)</td></tr>
+<tr><td><code>DATABASE_URL</code></td><td>PostgreSQL connection string</td><td><strong>Yes</strong></td><td><code>.env</code> (<code>postgresql://postgres:postgres@localhost:5432/eventreg</code>)</td><td>Injected via Secret Manager (Unix socket connection)</td></tr>
+<tr><td><code>SESSION_SECRET</code></td><td>Salt / secret for session signing</td><td><strong>Yes</strong></td><td><code>.env</code> (development secret)</td><td>Injected via Secret Manager</td></tr>
+<tr><td><code>SEED_ORGANIZER_PASSWORD</code></td><td>Initial password for demo organizer</td><td><strong>Yes</strong></td><td><code>.env</code> (<code>change-me</code>)</td><td>Injected via Secret Manager (Episode 5)</td></tr>
+<tr><td><code>SEED_PARTICIPANT_PASSWORD</code></td><td>Initial password for demo participant</td><td><strong>Yes</strong></td><td><code>.env</code> (<code>change-me</code>)</td><td>Injected via Secret Manager (Episode 5)</td></tr>
+</tbody>
+</table>
+<h4>8.2 Container & Deployment Topology (Lab 5 Parity)</h4>
+<ul>
+<li><strong>Container Image Build:</strong> Multi-stage <code>Dockerfile</code> compiles the React frontend into static assets, builds TypeScript backend code into <code>dist/</code>, and prepares Prisma binaries. Runs as unprivileged <code>node</code> user on <code>0.0.0.0:$PORT</code>.</li>
+<li><strong>Google Cloud Run:</strong> Hosts the stateless container service with auto-scaling down to <code>0</code> instances when idle (cost-saving) up to <code>3</code> max instances.</li>
+<li><strong>Google Cloud SQL:</strong> Managed PostgreSQL 16 instance (<code>db-f1-micro</code>) configured with automated storage increase disabled (<code>--no-storage-auto-increase</code>) to ensure fixed, predictable costs.</li>
+<li><strong>Google Secret Manager:</strong> Securely injects <code>DATABASE_URL</code> and admin passwords into Cloud Run runtime environment without committing keys to Git.</li>
+<li><strong>Workload Identity Federation (WIF):</strong> Authenticates GitHub Actions workflows (<code>deploy.yml</code>) directly with GCP without storing any long-lived JSON service account keys in GitHub repository secrets.</li>
+</ul>
+<hr/>
+<h3>9. Traceability to Requirements and Definition of Done</h3>
+<p>This System-Level SDS directly implements and verifies the following specifications:</p>
+<ul>
+<li><strong><code>FR-01</code> to <code>FR-06</code>:</strong> Specified across Sections 1, 4, 5, and 6.</li>
+<li><strong><code>BR-01</code> to <code>BR-07</code>:</strong> Enforced across Sections 1.3, 2.2, 5.2, and 7.2.</li>
+<li><strong><code>NFR-01</code> to <code>NFR-05</code>:</strong> Verified across Sections 2.3, 6.1, 6.2, 7.2, and 8.1.</li>
+<li><strong><code>AD-01</code> to <code>AD-06</code>:</strong> Fully captured in data model definitions and transactional lock design.</li>
+</ul>
+<hr/>
+<h2>Requirements-to-Feature-to-Test Traceability Matrix (Current Baseline)</h2>
+<ul>
+<li><strong>Course:</strong> CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)</li>
+<li><strong>Theme:</strong> Theme 3 — Event Registration and Attendance System (Faculty Workshops & Seminars)</li>
+<li><strong>Baseline Commit (<code>staging</code>):</strong> <code>ae56db0</code> (PR #45)</li>
+<li><strong>Truthfulness Rule:</strong> Every planned item below explicitly separates <strong>implemented & verified</strong> behavior (<code>PASS</code> on observed test output) from <strong>contract-only / not yet implemented</strong> items (<code>NOT IMPLEMENTED / NOT RUN</code>).</li>
+</ul>
+<hr/>
+<h3>1. Unified Traceability Matrix (<code>FR</code>, <code>BR</code>, <code>NFR</code>)</h3>
+<table>
+<thead>
+<tr><th>Requirement</th><th>Feature / Owner</th><th>Sprint</th><th>AC / NFR Check</th><th>Planned Tests</th><th>Actual Test File / Measurement</th><th>Result</th><th>Version</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>FR-01</strong></td><td><code>F-01</code> (Pimchaya & Suphattra)</td><td>Sprint 1</td><td><code>AC-F01-01</code>–<code>07</code> (Implemented)</td><td><code>TEST-F01-01</code>–<code>08</code></td><td><code>server/tests/auth.test.ts</code> (7 tests)</td><td><strong>PASS</strong> (<code>7/7</code>)</td><td><code>e6aad26</code> / <code>ae56db0</code></td></tr>
+<tr><td><strong>FR-02</strong></td><td><code>F-02</code> (Pimchaya & Suphattra)</td><td>Sprint 1</td><td><code>AC-F02-01</code>–<code>04</code>, <code>06</code> (Implemented)</td><td><code>TEST-F02-01</code>–<code>03</code>, <code>05</code>, <code>08</code></td><td><code>server/tests/events.test.ts</code> (6 tests), <code>client/src/App.test.tsx</code></td><td><strong>PASS</strong> (<code>6/6</code>)</td><td><code>e6aad26</code> / <code>ae56db0</code></td></tr>
+<tr><td><strong>FR-03</strong></td><td><code>F-02</code> (Pimchaya & Suphattra)</td><td>Sprint 1</td><td><code>AC-F02-03</code>, <code>05</code> (Implemented)</td><td><code>TEST-F02-02</code>, <code>04</code>, <code>08</code></td><td><code>server/tests/events.test.ts</code></td><td><strong>PASS</strong></td><td><code>e6aad26</code> / <code>ae56db0</code></td></tr>
+<tr><td><strong>FR-04</strong></td><td><code>F-03</code> (Pimchaya & Suphattra)</td><td>Sprint 1</td><td><code>AC-F03-01</code> (Implemented)</td><td><code>TEST-F03-01</code>, <code>07</code></td><td><code>server/tests/registrations.test.ts</code> (6 tests)</td><td><strong>PASS</strong> (<code>6/6</code>)</td><td><code>e6aad26</code> / <code>ae56db0</code></td></tr>
+<tr><td><strong>FR-05</strong></td><td><code>F-03</code>, <code>F-05</code> (Pimchaya)</td><td>Sprint 1 & 2</td><td><code>AC-F03-06</code>, <code>AC-F05-07</code> (Implemented)</td><td><code>TEST-F03-01</code>, <code>06</code>, <code>TEST-F05-01</code></td><td><code>server/tests/registrations.test.ts</code>, <code>server/tests/f05-cancellation.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>FR-06</strong></td><td><code>F-04</code> (Pimchaya & Suphattra)</td><td>Sprint 1</td><td><code>AC-F04-01</code>, <code>02</code> (Implemented)</td><td><code>TEST-F04-01</code>, <code>06</code></td><td><code>server/tests/roster-and-health.test.ts</code> (5 tests)</td><td><strong>PASS</strong> (<code>5/5</code>)</td><td><code>e6aad26</code> / <code>ae56db0</code></td></tr>
+<tr><td><strong>FR-07</strong></td><td><code>F-05</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 2</td><td><code>AC-F05-01</code>–<code>07</code> (Implemented)</td><td><code>TEST-F05-01</code>–<code>07</code></td><td><code>server/tests/f05-cancellation.test.ts</code> (6 tests), <code>client/src/App.test.tsx</code> (<code>TEST-F05-07</code>)</td><td><strong>PASS</strong> (<code>7/7</code>)</td><td><code>ae56db0</code> (PR #45)</td></tr>
+<tr><td><strong>FR-08</strong></td><td><code>F-06</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 2</td><td><code>AC-F06-01</code>–<code>06</code> (Implemented)</td><td><code>TEST-F06-01</code>–<code>05</code></td><td><code>server/tests/f06-deadline.test.ts</code> (5 tests)</td><td><strong>PASS</strong> (<code>5/5</code>)</td><td><code>ae56db0</code> (PR #45)</td></tr>
+<tr><td><strong>FR-09</strong></td><td><code>F-07</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 2</td><td><code>AC-F07-01</code>–<code>06</code> (<strong>Not Implemented</strong> — Contract Only)</td><td><code>TEST-F07-01</code>–<code>06</code></td><td>Not yet created (<code>docs/sprints/sprint-2/f-07-event-edit-close-filter.md</code>)</td><td><strong>NOT RUN (Contract Only)</strong></td><td>Planned (before 13 Dec)</td></tr>
+<tr><td><strong>FR-10</strong></td><td><code>F-08</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 3</td><td><code>AC-F08-01</code>–<code>06</code> (<strong>Not Implemented</strong> — Contract Only)</td><td><code>TEST-F08-01</code>–<code>05</code></td><td>Not yet created (<code>docs/sprints/sprint-3/f-08-attendance-checkin.md</code>)</td><td><strong>NOT RUN (Contract Only)</strong></td><td>Planned (Sprint 3)</td></tr>
+<tr><td><strong>FR-11</strong></td><td><code>F-09</code> (Pimchaya, reviewed by Suphattra)</td><td>Sprint 3</td><td><code>AC-F09-01</code>–<code>04</code> (<strong>Not Implemented</strong> — Contract Only)</td><td><code>TEST-F09-01</code>–<code>03</code></td><td>Not yet created (<code>docs/sprints/sprint-3/f-09-attendance-summary.md</code>)</td><td><strong>NOT RUN (Contract Only)</strong></td><td>Planned (Sprint 3)</td></tr>
+<tr><td><strong>BR-01</strong></td><td><code>F-02</code> (extended in <code>F-07</code> contract)</td><td>Sprint 1</td><td><code>AC-F02-01</code>, <code>02</code>, <code>06</code> (Implemented)</td><td><code>TEST-F02-01</code>, <code>03</code>, <code>05</code></td><td><code>server/tests/events.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>BR-02</strong></td><td><code>F-02</code>, <code>F-06</code></td><td>Sprint 1 & 2</td><td><code>AC-F02-02</code>–<code>04</code>, <code>AC-F06-02</code>–<code>03</code> (Implemented)</td><td><code>TEST-F02-01</code>–<code>03</code>, <code>TEST-F06-01</code>–<code>02</code></td><td><code>server/tests/events.test.ts</code>, <code>server/tests/f06-deadline.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>BR-03</strong></td><td><code>F-02</code>, <code>F-03</code></td><td>Sprint 1</td><td><code>AC-F02-05</code>, <code>AC-F03-05</code> (Implemented)</td><td><code>TEST-F02-04</code>, <code>TEST-F03-05</code></td><td><code>server/tests/events.test.ts</code>, <code>server/tests/registrations.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>BR-04</strong></td><td><code>F-03</code>, <code>F-05</code></td><td>Sprint 1 & 2</td><td><code>AC-F03-03</code>, <code>04</code>, <code>AC-F05-05</code> (Implemented)</td><td><code>TEST-F03-03</code>, <code>04</code>, <code>TEST-F05-05</code></td><td><code>server/tests/registrations.test.ts</code>, <code>server/tests/f05-cancellation.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>BR-05</strong></td><td><code>F-03</code>, <code>F-05</code> (<code>AD-05</code> partial index)</td><td>Sprint 1 & 2</td><td><code>AC-F03-02</code>, <code>AC-F05-04</code> (Implemented)</td><td><code>TEST-F03-02</code>, <code>TEST-F05-04</code></td><td><code>server/tests/registrations.test.ts</code>, <code>server/tests/f05-cancellation.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>BR-06</strong></td><td><code>F-02</code>–<code>F-06</code> (planned <code>F-07</code>–<code>F-09</code>)</td><td>Sprint 1 & 2</td><td><code>AC-F02-07</code>, <code>AC-F03-07</code>, <code>AC-F04-04</code>, <code>AC-F05-06</code></td><td><code>TEST-F02-06</code>, <code>03-06</code>, <code>04-03</code>, <code>05-06</code></td><td><code>server/tests/*.test.ts</code></td><td><strong>PASS</strong> (<code>F-01</code>–<code>F-06</code>)</td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>BR-07</strong></td><td><code>F-02</code>–<code>F-06</code> (planned <code>F-07</code>–<code>F-09</code>)</td><td>Sprint 1 & 2</td><td><code>AC-F02-08</code>, <code>AC-F03-06</code>, <code>AC-F04-03</code>, <code>AC-F05-06</code></td><td><code>TEST-F02-07</code>, <code>03-06</code>, <code>04-02</code>, <code>05-06</code></td><td><code>server/tests/*.test.ts</code></td><td><strong>PASS</strong> (<code>F-01</code>–<code>F-06</code>)</td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>NFR-01</strong></td><td><code>F-01</code>, <code>F-04</code> (Auth & Seed)</td><td>Sprint 1</td><td><code>AC-F01-01</code>, <code>AC-F04-01</code>, zero secrets</td><td><code>TEST-F01-01</code>, <code>02</code>, <code>TEST-F04-01</code>, <code>seed-config.test.ts</code></td><td><code>server/tests/auth.test.ts</code>, <code>seed-config.test.ts</code> (9 tests) + <code>grep</code></td><td><strong>PASS</strong></td><td><code>e6aad26</code> / <code>ae56db0</code></td></tr>
+<tr><td><strong>NFR-02</strong></td><td><code>F-01</code>–<code>F-06</code> (DB Sessions)</td><td>Sprint 1 & 2</td><td><code>AC-F01-01</code>–<code>06</code> (8h TTL, logout <code>401</code>)</td><td><code>TEST-F01-02</code>–<code>06</code>, <code>TEST-F05-06</code></td><td><code>server/tests/auth.test.ts</code>, <code>f05-cancellation.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>NFR-03</strong></td><td><code>F-03</code>, <code>F-05</code> (<code>FOR UPDATE</code> Lock)</td><td>Sprint 1 & 2</td><td><code>AC-F03-04</code>, <code>AC-F05-05</code> (&gt;=5 parallel requests)</td><td><code>TEST-F03-04</code>, <code>TEST-F05-05</code></td><td><code>server/tests/registrations.test.ts</code>, <code>f05-cancellation.test.ts</code></td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>NFR-04</strong></td><td><code>F-01</code>–<code>F-06</code> (PostgreSQL Persistence)</td><td>Sprint 1 & 2</td><td><code>AC-F01-05</code>, <code>02-01</code>, <code>03-01</code>, <code>05-01</code>, <code>06-01</code></td><td>PostgreSQL integration tests + <code>prisma migrate deploy</code></td><td><code>server/tests/*.test.ts</code> (44 tests) + local PG16 migration check</td><td><strong>PASS</strong></td><td><code>ae56db0</code></td></tr>
+<tr><td><strong>NFR-05</strong></td><td><code>F-04</code> (Cloud Run Probes)</td><td>Sprint 1</td><td><code>AC-F04-05</code>, <code>06</code> (<code>/api/health</code>, <code>/api/ready</code>)</td><td><code>TEST-F04-04</code>, <code>05</code> + Lab 5 Cloud Run smoke</td><td><code>server/tests/roster-and-health.test.ts</code> + Deploy run <code>45018492877</code></td><td><strong>PASS</strong></td><td><code>e6aad26</code></td></tr>
+</tbody>
+</table>
+<hr/>
+<h3>2. Explicit Coverage Gaps & Unimplemented Scope (<code>staging</code> <code>ae56db0</code>)</h3>
+<ul>
+<li><strong><code>F-07</code> (Sprint 2 — <code>FR-09</code>):</strong> Contract and STS are complete (<code>docs/sprints/sprint-2/f-07-event-edit-close-filter.md</code>), but <code>PATCH /api/events/:id</code>, <code>POST /api/events/:id/close</code>, <code>EventStatus.CLOSED</code>, and <code>GET /api/events</code> search/filter are <strong>not yet implemented or tested</strong>.</li>
+<li><strong><code>F-08</code> & <code>F-09</code> (Sprint 3 — <code>FR-10</code>, <code>FR-11</code>):</strong> Contracts and STS are complete (<code>docs/sprints/sprint-3/f-08-attendance-checkin.md</code>, <code>f-09-attendance-summary.md</code>), but check-in (<code>AttendanceStatus</code>) and attendance summary endpoints/UI are <strong>not yet implemented or tested</strong> (scheduled before Final Delivery on 13 Dec 2026).</li>
+<li><strong>Production Deployment of Sprint 2 (<code>F-05</code>, <code>F-06</code>):</strong> Verified on <code>staging</code> (<code>ae56db0</code>) against local PostgreSQL 16; <strong><code>main</code> (<code>e6aad26</code>) has not yet been updated via a Release PR</strong> because Lab 6 partner UAT targets <code>e6aad26</code>.</li>
+</ul>
+<hr/>
+<h2>Part E — Build, Regression, Deployment & Setup Summary</h2>
+<h3>E.1 Build, Regression & Cross-Feature Verification (<code>staging</code> <code>ae56db0</code>)</h3>
+<ul>
+<li><strong>Command:</strong> <code>cd server && npm run build && npm test && cd ../client && npm run build && npm test</code></li>
+<li><strong>Server Result:</strong> <code>7 passed (7)</code>, <code>44 passed (44)</code>, <code>0 failed</code>, <code>0 skipped</code> (33 Sprint 1 regression tests + 5 <code>F-06</code> tests + 6 <code>F-05</code> tests)</li>
+<li><strong>Client Result:</strong> <code>2 passed (2)</code>, <code>6 passed (6)</code>, <code>0 failed</code>, <code>0 skipped</code> + <code>vite build</code> succeeded</li>
+<li><strong>Cross-Feature Regression Checked:</strong> Cancellation seat release under <code>FOR UPDATE</code> (<code>TEST-F05-05</code>), re-registration under <code>AD-05</code> partial index (<code>TEST-F05-04</code>), organizer roster exclusion of <code>CANCELLED</code> rows (<code>TEST-F05-01</code>), and deadline enforcement across register & cancel (<code>TEST-F06-03</code>, <code>TEST-F06-04</code>).</li>
+</ul>
+<h3>E.2 Cloud Run Deployment & Smoke Status</h3>
+<ul>
+<li><strong>Production (<code>main</code>):</strong> Cloud Run Service sdb3eb069, Revision sdb3eb069-00002-mct (commit e6aad26, Deploy demo run 45018492877): /api/health 200, /api/ready 200, / 200, /api/events 401 unauthenticated.</li>
+<li><strong>Staging (<code>staging</code>):</strong> Sprint 2 increment (F-05 + F-06, staging ae56db0) verified locally on PostgreSQL 16; not yet released to main (e6aad26) to keep Lab 6 partner UAT baseline stable.</li>
+</ul>
+<h3>E.3 Reproducible Setup & Operations Summary</h3>
+<ul>
+<li><strong>Dependencies:</strong> Node.js 20+, PostgreSQL 16, Prisma ORM v5, React 18 + Vite, Docker.</li>
+<li><strong>Environment Variable Names (<code>.env.example</code>, placeholders only):</strong> <code>PORT</code>, <code>NODE_ENV</code>, <code>DATABASE_URL</code>, <code>POSTGRES_USER</code>, <code>POSTGRES_PASSWORD</code>, <code>POSTGRES_DB</code>, <code>SEED_ORGANIZER_EMAIL</code>, <code>SEED_ORGANIZER_PASSWORD</code>, <code>SEED_PARTICIPANT_EMAIL</code>, <code>SEED_PARTICIPANT_PASSWORD</code></li>
+<li><strong>Local Build/Run/Test Commands:</strong> <code>docker compose up -d db</code>, <code>cd server && npx prisma migrate deploy && npm run prisma:seed && npm test</code>, <code>cd client && npm run build && npm test</code>.</li>
+<li><strong>Cloud Run Deploy:</strong> <code>.github/workflows/deploy.yml</code> (Workload Identity Federation + Secret Manager + <code>prisma migrate deploy</code>).</li>
+</ul>
+<hr/>
+<h3>Version Traceability Table</h3>
+<table>
+<thead>
+<tr><th>Version / Stage</th><th>Commit / Tag</th><th>Branch</th><th>Notes</th></tr>
+</thead>
+<tbody>
+<tr><td>Sprint 1 Baseline</td><td><code>v1.0.0-sprint1</code> (<code>2d36196</code>)</td><td><code>main</code></td><td>Deliverable 1 baseline</td></tr>
+<tr><td>Lab 5 Live Deploy</td><td><code>e6aad26</code> (PR #40)</td><td><code>main</code></td><td><code>sdb3eb069-00002-mct</code> (Deploy run <code>45018492877</code>)</td></tr>
+<tr><td>D2 Contracts</td><td><code>4fc935e</code> / <code>7a2f85c</code> (PR #43)</td><td><code>staging</code></td><td>Approved Sprint 2 & 3 contracts (<code>F-05</code>–<code>F-09</code>)</td></tr>
+<tr><td>D2 Code Increment 1</td><td><code>572ee1f</code> (RED) -&gt; <code>8be2a89</code> (GREEN) -&gt; <code>ae56db0</code> (PR #45)</td><td><code>staging</code></td><td><code>F-06</code> + <code>F-05</code> + <code>AD-05</code> partial unique index</td></tr>
+</tbody>
+</table>
+<h3>Team Contribution Table</h3>
+<table>
+<thead>
+<tr><th>Member</th><th>Authored</th><th>Reviewed / Merged</th></tr>
+</thead>
+<tbody>
+<tr><td>Pimchaya Suprateravarnit (<code>@pimchayasupr-hash</code>)</td><td>PRs #2–#14, #24–#26, #32–#34, #36, #37, #40, #43, #45, #48</td><td>Approved PRs #16–#18, #38, #39</td></tr>
+<tr><td>Suphattra Kongsiriphat (<code>@supa-gif173</code>)</td><td>PRs #16–#19, #38, #39, #47 (Lab 7)</td><td>Approved & Merged PRs #43, #45 (D2)</td></tr>
+</tbody>
+</table>
+<h3>AI-Use Declaration</h3>
+<ul>
+<li><strong>User Confirmation:</strong> [รอผู้ใช้ยืนยันเครื่องมือ AI ทั้งหมดที่ใช้จริงและงานที่แต่ละตัวทำ]</li>
+<li><strong>Verified By:</strong> [รอผู้ใช้ระบุผู้ตรวจทาน]</li>
+</ul>
+<h3>Known Limitations</h3>
+<ul>
+<li><strong>Unimplemented Planned Features:</strong> <code>F-07</code> (Sprint 2) and <code>F-08</code>–<code>F-09</code> (Sprint 3) have approved contracts (<code>PR #43</code>) but are <strong>not yet implemented or tested</strong> on <code>staging</code> (<code>ae56db0</code>).</li>
+<li><strong>Staging vs. Main Separation:</strong> Sprint 2 (<code>F-05</code>, <code>F-06</code>) is merged on <code>staging</code> (<code>ae56db0</code>) and verified on local PostgreSQL 16, while <code>main</code> remains at <code>e6aad26</code> until Lab 6 UAT completes and a Release PR is approved.</li>
+<li><strong>Pending External Inputs:</strong> Real browser screenshots (<code>D2-EXEC-01</code>..<code>03</code>), Lab 6 incoming partner UAT result, and Lab 7 PR #47 merge remain open and are marked with <code>[รอ...]</code> honestly.</li>
+</ul>
+</body>
+</html>
