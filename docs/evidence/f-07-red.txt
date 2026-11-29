@@ -1,0 +1,122 @@
+# Command: cd server && npx vitest run tests/f07-event-edit-close-filter.test.ts
+# Phase: RED (before F-07 implementation)
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /Users/pimchayasuprateravarnit/.gemini/antigravity/brain/2142eda8-78c4-4949-a95e-7c1231b17241/scratch/f07-wt/server
+
+ × tests/f07-event-edit-close-filter.test.ts > F-07: Event Editing, Registration Closing, and Catalog Search/Filtering > TEST-F07-01: updates DRAFT and PUBLISHED event details via PATCH /api/events/:id
+   → expected 404 to be 200 // Object.is equality
+ × tests/f07-event-edit-close-filter.test.ts > F-07: Event Editing, Registration Closing, and Catalog Search/Filtering > TEST-F07-02: enforces BR-01, BR-02, and deadline bounds on PATCH /api/events/:id
+   → expected 404 to be 400 // Object.is equality
+ × tests/f07-event-edit-close-filter.test.ts > F-07: Event Editing, Registration Closing, and Catalog Search/Filtering > TEST-F07-03: closes PUBLISHED event (409 on DRAFT, new registrations, edit, and re-close)
+   → expected 404 to be 409 // Object.is equality
+ × tests/f07-event-edit-close-filter.test.ts > F-07: Event Editing, Registration Closing, and Catalog Search/Filtering > TEST-F07-04: rejects PATCH and close for non-owner Organizer B (403), PARTICIPANT (403), and unauth (401)
+   → expected 404 to be 403 // Object.is equality
+ × tests/f07-event-edit-close-filter.test.ts > F-07: Event Editing, Registration Closing, and Catalog Search/Filtering > TEST-F07-05: filters GET /api/events by category, q, and availableOnly while excluding DRAFT
+   → expected [ 'Docker Hands-On Lab', …(2) ] to deeply equal [ 'Cloud Architecture Seminar', …(1) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/f07-event-edit-close-filter.test.ts > F-07: Event Editing, Registration Closing, and Catalog Search/Filtering > TEST-F07-01: updates DRAFT and PUBLISHED event details via PATCH /api/events/:id
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/f07-event-edit-close-filter.test.ts:79:25
+     77|       .set('Cookie', [`sid=${organizerASid}`])
+     78|       .send({ title: 'Updated Draft Title', location: 'Room B', capaci…
+     79|     expect(res1.status).toBe(200);
+       |                         ^
+     80|     expect(res1.body.event.title).toBe('Updated Draft Title');
+     81|     expect(res1.body.event.location).toBe('Room B');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/f07-event-edit-close-filter.test.ts > F-07: Event Editing, Registration Closing, and Catalog Search/Filtering > TEST-F07-02: enforces BR-01, BR-02, and deadline bounds on PATCH /api/events/:id
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/f07-event-edit-close-filter.test.ts:130:27
+    128|       .set('Cookie', [`sid=${organizerASid}`])
+    129|       .send({ capacity: 0 });
+    130|     expect(badCap.status).toBe(400);
+       |                           ^
+    131| 
+    132|     const belowActive = await request(app)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/f07-event-edit-close-filter.test.ts > F-07: Event Editing, Registration Closing, and Catalog Search/Filtering > TEST-F07-03: closes PUBLISHED event (409 on DRAFT, new registrations, edit, and re-close)
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/f07-event-edit-close-filter.test.ts:184:31
+    182|       .post(`/api/events/${draft.id}/close`)
+    183|       .set('Cookie', [`sid=${organizerASid}`]);
+    184|     expect(closeDraft.status).toBe(409);
+       |                               ^
+    185| 
+    186|     const closePub = await request(app)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/f07-event-edit-close-filter.test.ts > F-07: Event Editing, Registration Closing, and Catalog Search/Filtering > TEST-F07-04: rejects PATCH and close for non-owner Organizer B (403), PARTICIPANT (403), and unauth (401)
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/f07-event-edit-close-filter.test.ts:229:7
+    227|       (await request(app).patch(`/api/events/${pub.id}`).set('Cookie',…
+    228|         .status
+    229|     ).toBe(403);
+       |       ^
+    230|     expect(
+    231|       (await request(app).post(`/api/events/${pub.id}/close`).set('Coo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/f07-event-edit-close-filter.test.ts > F-07: Event Editing, Registration Closing, and Catalog Search/Filtering > TEST-F07-05: filters GET /api/events by category, q, and availableOnly while excluding DRAFT
+AssertionError: expected [ 'Docker Hands-On Lab', …(2) ] to deeply equal [ 'Cloud Architecture Seminar', …(1) ]
+
+- Expected
++ Received
+
+  Array [
++   "Docker Hands-On Lab",
+    "Cloud Architecture Seminar",
+    "Kubernetes Seminar",
+  ]
+
+ ❯ tests/f07-event-edit-close-filter.test.ts:311:56
+    309|       .set('Cookie', [`sid=${participantSid}`]);
+    310|     expect(byCat.status).toBe(200);
+    311|     expect(byCat.body.events.map((e: any) => e.title)).toEqual([
+       |                                                        ^
+    312|       'Cloud Architecture Seminar',
+    313|       'Kubernetes Seminar',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  11:24:35
+   Duration  1.28s (transform 50ms, setup 0ms, collect 667ms, tests 479ms, environment 0ms, prepare 53ms)
+
