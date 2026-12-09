@@ -906,24 +906,33 @@ export function App() {
                           </span>
                         </td>
                         <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-                            <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>
-                              {attendee.attendanceStatus || 'UNMARKED'}
-                            </span>
-                            <button
-                              className="btn btn-primary btn-sm"
-                              style={{ padding: '0.2rem 0.45rem', fontSize: '0.72rem' }}
-                              onClick={() => handleRecordAttendance(rosterData.eventId, attendee.id, 'PRESENT')}
-                            >
-                              Present
-                            </button>
-                            <button
-                              className="btn btn-secondary btn-sm"
-                              style={{ padding: '0.2rem 0.45rem', fontSize: '0.72rem' }}
-                              onClick={() => handleRecordAttendance(rosterData.eventId, attendee.id, 'ABSENT')}
-                            >
-                              Absent
-                            </button>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                              <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>
+                                {attendee.attendanceStatus || 'UNMARKED'}
+                              </span>
+                              <button
+                                className="btn btn-primary btn-sm"
+                                style={{ padding: '0.2rem 0.45rem', fontSize: '0.72rem' }}
+                                disabled={rosterData.status === 'DRAFT'}
+                                onClick={() => handleRecordAttendance(rosterData.eventId, attendee.id, 'PRESENT')}
+                              >
+                                Present
+                              </button>
+                              <button
+                                className="btn btn-secondary btn-sm"
+                                style={{ padding: '0.2rem 0.45rem', fontSize: '0.72rem' }}
+                                disabled={rosterData.status === 'DRAFT'}
+                                onClick={() => handleRecordAttendance(rosterData.eventId, attendee.id, 'ABSENT')}
+                              >
+                                Absent
+                              </button>
+                            </div>
+                            {attendee.checkedInAt && (
+                              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                                Checked in: {new Date(attendee.checkedInAt).toLocaleString()}
+                              </span>
+                            )}
                           </div>
                         </td>
                       </tr>

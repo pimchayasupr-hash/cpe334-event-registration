@@ -129,7 +129,7 @@ export const api = {
   async getEventRoster(eventId: string): Promise<RosterResponse> {
     // Aligns with Contract F-04 & F-08: GET /api/events/:id/registrations
     const data = await fetchJSON<{
-      event: { id: string; title: string; capacity: number; activeRegistrationsCount: number };
+      event: { id: string; title: string; status?: EventItem['status']; capacity: number; activeRegistrationsCount: number };
       registrations: Array<{
         id: string;
         status: string;
@@ -148,6 +148,7 @@ export const api = {
     return {
       eventId,
       title: data.event?.title || 'Event Roster',
+      status: data.event?.status,
       capacity,
       totalConfirmed,
       remainingSeats,

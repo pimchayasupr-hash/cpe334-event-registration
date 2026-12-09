@@ -160,6 +160,19 @@ describe('F-08: Participant On-Site Check-In and Attendance Recording', () => {
 
     expect(absentRes.status).toBe(200);
     expect(absentRes.body.registration.attendanceStatus).toBe('ABSENT');
+
+    // AC-F08-01: Also permitted on CLOSED events
+    const closeRes = await request(app)
+      .post(`/api/events/${eventAId}/close`)
+      .set('Cookie', `sid=${organizerASid}`);
+    expect(closeRes.status).toBe(200);
+
+    const closedPresentRes = await request(app)
+      .patch(`/api/events/${eventAId}/registrations/${activeRegAId}/attendance`)
+      .set('Cookie', `sid=${organizerASid}`)
+      .send({ attendanceStatus: 'PRESENT' });
+    expect(closedPresentRes.status).toBe(200);
+    expect(closedPresentRes.body.registration.attendanceStatus).toBe('PRESENT');
   });
 
   it('TEST-F08-02: rejects invalid attendanceStatus values with 400 Bad Request', async () => {

@@ -86,6 +86,7 @@ export interface EventSummary {
 export interface RosterResponse {
   eventId: string;
   title: string;
+  status?: EventStatus;
   capacity: number;
   totalConfirmed: number;
   remainingSeats: number;
