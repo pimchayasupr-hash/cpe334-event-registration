@@ -7,8 +7,8 @@
 - **Team Members:**
   1. Suphattra Kongsiriphat (`67070505228`, GitHub: `supa-gif173`) — Primary Author (Part C)
   2. Pimchaya Suprateravarnit (`67070505223`, GitHub: `pimchayasupr-hash`) — Contributor & Reviewer
-- **Target Release:** Deliverable 2 (`staging` `9a4f282`: Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-07` implemented & tested; Sprint 3 `F-08`–`F-09` contract baseline; Lab 7 `BR-05 v2.0` Maintenance CR merged)
-- **Document Version:** `v2.0` (Lab 7 CR: `BR-05 v2.0` — Schedule-Overlap Prevention; supersedes `v1.0`)
+- **Target Release:** Final Delivery Staging Integration (`staging` `1eb3379`: Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-07` + Lab 7 `BR-05 v2.0` + Sprint 3 `F-08`–`F-09` merged via PR `#54`; pending Final Release PR to `main`)
+- **Document Version:** `v3.0` (Sprint 3 `F-08`/`F-09` schema & access matrix added on `staging`; supersedes `v2.0`)
 
 ---
 
@@ -62,7 +62,7 @@ flowchart TD
 1. **Presentation / UI Layer (Client):** Responsible for routing, view rendering, accessible empty/loading states, responsive layout, and client-side form validation. *Client-side guards provide user guidance but never replace backend authorization.*
 2. **API & Middleware Layer (Server Controller):** Responsible for HTTP protocol handling, cookie parsing, session token extraction, schema validation (Zod/Joi-style validation), and mapping domain errors to standard HTTP status codes (`400`, `401`, `403`, `404`, `409`, `500`, `503`).
 3. **Domain Service Layer:** **Strictly where all Business Rules (`BR-01` to `BR-07`) are enforced.** Validates capacity bounds, schedule chronology (`endAt > startAt`), publication future-start guard (`startAt > now`), registration state transitions, and resource ownership checks (`event.organizerId === currentUser.id`).
-4. **Persistence Layer (PostgreSQL):** Enforces data integrity via primary keys, foreign keys with referential actions (`CASCADE` / `RESTRICT`), check constraints, composite unique constraints (`@@unique([eventId, userId])`), and row-level locks during concurrent transactions.
+4. **Persistence Layer (PostgreSQL):** Enforces data integrity via primary keys, foreign keys with referential actions (`CASCADE` / `RESTRICT`), check constraints, partial unique index (`Registration_eventId_userId_active_key` `WHERE status = 'ACTIVE'`, `AD-05`), and row-level locks during concurrent transactions.
 
 ---
 
@@ -114,6 +114,9 @@ erDiagram
         uuid eventId FK "references EVENT(id) ON DELETE CASCADE"
         uuid userId FK "references USER(id) ON DELETE CASCADE"
         enum status "ACTIVE | CANCELLED, default ACTIVE (F-05)"
+        enum attendanceStatus "UNMARKED | PRESENT | ABSENT, default UNMARKED (F-08)"
+        datetime checkedInAt "nullable (F-08)"
+        uuid checkedInBy "nullable organizer UUID (F-08)"
         datetime createdAt "default now"
         datetime cancelledAt "nullable (F-05)"
     }
@@ -158,6 +161,9 @@ Stores participant bookings for published events.
 - `eventId` (`UUID`, Foreign Key -> `Event.id` `ON DELETE CASCADE`, Indexed, Not Null).
 - `userId` (`UUID`, Foreign Key -> `User.id` `ON DELETE CASCADE`, Indexed, Not Null).
 - `status` (`RegistrationStatus` Enum, Not Null, Default `'ACTIVE'`): `'ACTIVE'`, `'CANCELLED'` (`F-05`).
+- `attendanceStatus` (`AttendanceStatus` Enum, Not Null, Default `'UNMARKED'`): `'UNMARKED'`, `'PRESENT'`, `'ABSENT'` (added in Sprint 3 `F-08`, migration `20261130000000_f08_attendance_checkin`).
+- `checkedInAt` (`Timestamp(3)`, Nullable — `F-08`): Timestamp recorded when an organizer marks attendance.
+- `checkedInBy` (`UUID`, Nullable — `F-08`): Organizer `User.id` who recorded the latest attendance update.
 - `createdAt` (`Timestamp(3)`, Default `now()`), `cancelledAt` (`Timestamp(3)`, Nullable — `F-05`).
 - **Partial Unique Index (`BR-05`, `AD-05`):** SQL migration `20261129000000_f05_f06_deadline_cancel` replaces `Registration_eventId_userId_key` with `CREATE UNIQUE INDEX "Registration_eventId_userId_active_key" ON "Registration"("eventId", "userId") WHERE status = 'ACTIVE'`, enforcing at most one `ACTIVE` registration per participant per event while preserving cancellation history and allowing re-registration.
 
@@ -265,7 +271,9 @@ All error responses adhere to a consistent JSON format:
 | **Register for Event** (`/api/events/:id/registrations`) | `POST` | 401 | ALLOW | 403 | Enforces `PUBLISHED`, before `registrationDeadline` & `startAt`, `active < cap`, no duplicate `ACTIVE`. |
 | **Cancel Registration** (`/api/registrations/:id/cancel`) | `POST` | 401 | ALLOW* | 403 | *403 unless `registration.userId === currentUser.id`; enforces `ACTIVE`, before `startAt` & `registrationDeadline` (`F-05`, `F-06`). |
 | **My Registrations** (`/api/registrations/me`) | `GET` | 401 | ALLOW | 403 | Scoped strictly to `userId === currentUser.id` (returns `ACTIVE` & `CANCELLED`). |
-| **Event Registrant Roster** (`/api/events/:id/registrations`) | `GET` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`. |
+| **Event Registrant Roster** (`/api/events/:id/registrations`) | `GET` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`; returns `ACTIVE` registrants with `attendanceStatus`, `checkedInAt`, `checkedInBy` (`F-04`, `F-08`). |
+| **Record / Update Attendance** (`/api/events/:id/registrations/:regId/attendance`) | `PATCH` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`; `400` invalid status; `404` missing event or cross-event `regId`; `409` `DRAFT` event or `CANCELLED` registration (`F-08`). |
+| **Event Attendance Summary** (`/api/events/:id/summary`) | `GET` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`; excludes `CANCELLED` from `activeRegistrationsCount`/`attendanceRate`; includes `UNMARKED` in denominator (`F-09`). |
 | **Liveness Check** (`/api/health`) | `GET` | ALLOW | ALLOW | ALLOW | Unauthenticated probe returning `200 OK`. |
 | **Readiness Check** (`/api/ready`) | `GET` | ALLOW | ALLOW | ALLOW | Unauthenticated probe verifying PostgreSQL connection (`200`/`503`). |
 
@@ -376,8 +384,8 @@ await prisma.$transaction(async (tx) => {
 
 ## 9. Traceability to Requirements and Definition of Done
 
-This System-Level SDS directly implements and verifies the following specifications:
-- **`FR-01` to `FR-06`:** Specified across Sections 1, 4, 5, and 6.
+This System-Level SDS directly specifies the architecture, persistence, and access controls for:
+- **`FR-01` to `FR-11`:** Specified across Sections 1, 2, 4, 5, and 6 (`FR-01`–`FR-09` released on `main`; `FR-10`–`FR-11` merged on `staging` via PR `#54` and pending Final Release PR verification on `main`).
 - **`BR-01` to `BR-07`:** Enforced across Sections 1.3, 2.2, 5.2, and 7.2.
 - **`NFR-01` to `NFR-05`:** Verified across Sections 2.3, 6.1, 6.2, 7.2, and 8.1.
 - **`AD-01` to `AD-06`:** Fully captured in data model definitions and transactional lock design.
