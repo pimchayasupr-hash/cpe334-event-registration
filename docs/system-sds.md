@@ -7,7 +7,7 @@
 - **Team Members:**
   1. Suphattra Kongsiriphat (`67070505228`, GitHub: `supa-gif173`) — Primary Author (Part C)
   2. Pimchaya Suprateravarnit (`67070505223`, GitHub: `pimchayasupr-hash`) — Contributor & Reviewer
-- **Target Release:** Final Delivery Staging Integration (`staging` `1eb3379`: Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-07` + Lab 7 `BR-05 v2.0` + Sprint 3 `F-08`–`F-09` merged via PR `#54`; pending Final Release PR to `main`)
+- **Target Release:** Final Delivery Staging Integration (`staging` `1eb3379` | `main` `ad95bdc`: Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-07` + Lab 7 `BR-05 v2.0` on `main`; Sprint 3 `F-08`–`F-09` Implemented บน `staging` `1eb3379`, CI ของ PR `#54` (run `48276971398`) PASS, การยืนยันบน `main` ดู PDF Part D)
 - **Document Version:** `v3.0` (Sprint 3 `F-08`/`F-09` schema & access matrix added on `staging`; supersedes `v2.0`)
 
 ---
@@ -385,7 +385,7 @@ await prisma.$transaction(async (tx) => {
 ## 9. Traceability to Requirements and Definition of Done
 
 This System-Level SDS directly specifies the architecture, persistence, and access controls for:
-- **`FR-01` to `FR-11`:** Specified across Sections 1, 2, 4, 5, and 6 (`FR-01`–`FR-09` released on `main`; `FR-10`–`FR-11` merged on `staging` via PR `#54` and pending Final Release PR verification on `main`).
+- **`FR-01` to `FR-11`:** Specified across Sections 1, 2, 4, 5, and 6 (`FR-01`–`FR-09` released on `main` `ad95bdc`; `FR-10`–`FR-11` Implemented บน `staging` `1eb3379`, CI ของ PR `#54` (run `48276971398`) PASS, การยืนยันบน `main` ดู PDF Part D).
 - **`BR-01` to `BR-07`:** Enforced across Sections 1.3, 2.2, 5.2, and 7.2.
 - **`NFR-01` to `NFR-05`:** Verified across Sections 2.3, 6.1, 6.2, 7.2, and 8.1.
 - **`AD-01` to `AD-06`:** Fully captured in data model definitions and transactional lock design.

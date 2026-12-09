@@ -75,14 +75,14 @@ part_a:
       name: "Participant On-Site Check-In & Attendance Recording"
       sprint: "Sprint 3"
       reqs: "FR-10, BR-06, BR-07, NFR-04"
-      status: "Merged on staging (PR #54, 1eb3379) — Pending Release PR & CI verification on main"
-      verification: "server/tests/f08-attendance-checkin.test.ts (5/5), client TEST-F08-F09-UI; CI 48276971398 PASS on PR #54 (pending final main run)"
+      status: "Implemented บน staging 1eb3379, CI ของ PR #54 (run 48276971398) PASS, การยืนยันบน main ดู PDF Part D"
+      verification: "server/tests/f08-attendance-checkin.test.ts (5/5), client TEST-F08-F09-UI; PR #54 CI 48276971398 PASS"
     - id: "F-09"
       name: "Event Attendance Summary & Participation Rate Reporting"
       sprint: "Sprint 3"
       reqs: "FR-11, BR-06, BR-07, NFR-04"
-      status: "Merged on staging (PR #54, 1eb3379) — Pending Release PR & CI verification on main"
-      verification: "server/tests/f09-attendance-summary.test.ts (3/3), client TEST-F08-F09-UI; CI 48276971398 PASS on PR #54 (pending final main run)"
+      status: "Implemented บน staging 1eb3379, CI ของ PR #54 (run 48276971398) PASS, การยืนยันบน main ดู PDF Part D"
+      verification: "server/tests/f09-attendance-summary.test.ts (3/3), client TEST-F08-F09-UI; PR #54 CI 48276971398 PASS"
   screenshots:
     - id: "FINAL-EXEC-01"
       title: "3-Sprint Core Journey & Persistence Retrieval (Create/Publish -> Register -> Check-In -> Summary after Reload)"
@@ -184,9 +184,9 @@ part_d:
       result: "PASS — Found DEF-OUT-01 (409 instead of 403 on return), verified fixed (403 FORBIDDEN) + 4/4 re-tests PASS -> ACCEPTED"
     - id: "UAT-FINAL-RETEST"
       scope: "Post-Sprint 2/3 & Lab 7 Integrated Re-Test on Final Main Deployment"
-      tester: "[รอระบุผู้ทดสอบ re-test บน final main release]"
+      tester: "INCOMPLETE"
       version: "[เพื่อนเติม: final main commit / Cloud Run revision]"
-      result: "[รอผล re-test บน final main release — ยังไม่ได้ดำเนินการ]"
+      result: "INCOMPLETE — ยังไม่มีผล re-test จริงบน final main release"
 
   defect_register:
     - id: "LAB5-FIG-11-17"
@@ -238,5 +238,8 @@ part_e:
       content: "Completion summary across F-01..F-09, CI/UAT status, and known limitations"
 
 ai_use:
-  declaration: "Google Antigravity AI coding assistant: assisted with contract drafting, Sprint 2 TDD scaffolding, System SDS alignment, PR review checklists, and HTML/PDF report bundling (scripts/bundle_final.js). All code, tests, reviews, and evidence were verified against real GitHub PRs, Vitest outputs, and CI runs by team members."
-  verified_by: "Pimchaya Suprateravarnit (@pimchayasupr-hash) & Suphattra Kongsiriphat (@supa-gif173)"
+  pimchaya_tools:
+    - "Antigravity (Gemini/Claude models): ร่าง contract, โค้ด Sprint 2, สคริปต์ PDF bundler, ตรวจ diff/รีวิว"
+    - "ChatGPT (OpenAI): วางแผนแบ่งงาน, ตรวจ Draft PDF และเช็กข้อกำหนดกับโจทย์"
+  suphattra_tools: "[เพื่อนเติม: เครื่องมือ AI ที่ supa-gif173 ใช้]"
+  verified_by: "Pimchaya Suprateravarnit (@pimchayasupr-hash) ตรวจ diff, รัน/ตรวจผล test และ CI, และตรวจ PDF ในส่วนของตนเองด้วยตนเอง (ไม่รับรองแทนฝั่ง @supa-gif173)"

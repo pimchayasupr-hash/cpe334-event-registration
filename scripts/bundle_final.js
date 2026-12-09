@@ -38,7 +38,8 @@ function parseYaml(text) {
 
     if (trimmed.startsWith('- ')) {
       const rest = trimmed.slice(2).trim();
-      const colonIdx = rest.indexOf(':');
+      const isQuoted = (rest.startsWith('"') && rest.endsWith('"')) || (rest.startsWith("'") && rest.endsWith("'"));
+      const colonIdx = isQuoted ? -1 : rest.indexOf(':');
       if (colonIdx !== -1) {
         const obj = {};
         const key = rest.slice(0, colonIdx).trim();
@@ -82,13 +83,23 @@ function readRel(relPath) {
   return fs.readFileSync(full, 'utf8').replace(/\r\n/g, '\n');
 }
 
+function sanitizeLog(txt) {
+  return String(txt ?? '')
+    .replace(/\x1b\[[0-9;]*m/g, '')
+    .replace(/\[3[0-9]m|\[39m|\[0m/g, '')
+    .replace(/(?:\/Users\/[^\s]+|[A-Za-z]:\/Users\/[^\s]+)\/server/g, '<repo>/server')
+    .replace(/(?:\/Users\/[^\s]+|[A-Za-z]:\/Users\/[^\s]+)\/client/g, '<repo>/client')
+    .replace(/\/Users\/[^\s]+/g, '<local-path>')
+    .replace(/[A-Za-z]:\/Users\/[^\s]+/g, '<local-path>');
+}
+
 function readLines(relPath, startLine, endLine) {
   const txt = readRel(relPath);
   return txt.split('\n').slice(startLine - 1, endLine).join('\n');
 }
 
 function tailLines(relPath, count = 24) {
-  const txt = readRel(relPath);
+  const txt = sanitizeLog(readRel(relPath));
   const lines = txt.split('\n');
   return lines.slice(Math.max(0, lines.length - count)).join('\n').trim();
 }
@@ -281,15 +292,22 @@ function buildMarkdown(data, tocPages) {
     .map((ts) => `| **${ts.segment}** | ${ts.time} | ${ts.content} |`)
     .join('\n');
 
-  const excerptDomain = readLines('server/tests/f05-cancellation.test.ts', 160, 215);
-  const excerptAccess = readLines('server/tests/f08-attendance-checkin.test.ts', 180, 226);
+  const excerptDomain = readLines('server/tests/f05-cancellation.test.ts', 161, 182);
+  const excerptAccess = readLines('server/tests/f08-attendance-checkin.test.ts', 202, 219);
 
-  const tddF05Red = tailLines('docs/evidence/f-05-red.txt', 16);
-  const tddF05Green = tailLines('docs/evidence/f-05-green.txt', 16);
-  const tddF08Red = tailLines('docs/evidence/f-08-red.txt', 16);
-  const tddF08Green = tailLines('docs/evidence/f-08-green.txt', 12);
-  const tddF09Red = tailLines('docs/evidence/f-09-red.txt', 14);
-  const tddF09Green = tailLines('docs/evidence/f-09-green.txt', 12);
+  const f05RedHeader = sanitizeLog(readLines('docs/evidence/f-05-red.txt', 1, 19));
+  const f05RedSummary = sanitizeLog(readLines('docs/evidence/f-05-red.txt', 135, 140));
+  const tddF05Red = `${f05RedHeader}\n...\n${f05RedSummary}`;
+  const tddF06RedSummary = sanitizeLog(tailLines('docs/evidence/f-06-red.txt', 6));
+  const tddF05Green = sanitizeLog(readLines('docs/evidence/f-05-green.txt', 1, 29));
+  const tddF08Red = tailLines('docs/evidence/f-08-red.txt', 14);
+  const tddF08Green = tailLines('docs/evidence/f-08-green.txt', 10);
+  const tddF09Red = tailLines('docs/evidence/f-09-red.txt', 12);
+  const tddF09Green = tailLines('docs/evidence/f-09-green.txt', 10);
+
+  const aiPimchayaBullets = (data.ai_use?.pimchaya_tools || [])
+    .map((item) => `- **Pimchaya (\`@pimchayasupr-hash\`):** ${item}`)
+    .join('\n');
 
   const srsMd = readRel('docs/srs.md');
   const featuresMd = readRel('docs/features.md');
@@ -369,8 +387,9 @@ ${chainBlocks}
 
 ## B.4 AI-Use Declaration
 
-- **Tools & Scope:** ${data.ai_use?.declaration}
-- **Human Verification:** ${data.ai_use?.verified_by}
+${aiPimchayaBullets}
+- **Suphattra (\`@supa-gif173\`):** ${data.ai_use?.suphattra_tools}
+- **Verification Scope:** ${data.ai_use?.verified_by}
 
 <div class="page-break"></div>
 
@@ -378,10 +397,10 @@ ${chainBlocks}
 
 All baseline engineering specifications are embedded verbatim in the appendices of this PDF for self-contained grading without external files:
 
-- **Final SRS (\`docs/srs.md\`):** see **Appendix 1** (${p('App 1')}) — covers \`FR-01\`–\`FR-11\`, \`BR-01\`–\`BR-07\` (including Lab 7 \`BR-05 v2.0\`), \`NFR-01\`–\`NFR-05\`, \`AD-01\`–\`AD-06\`.
-- **Feature Inventory (\`docs/features.md\`):** see **Appendix 2** (${p('App 2')}) — maps \`F-01\`–\`F-09\` dependencies and sprint allocation.
+- **Final SRS (\`docs/srs.md\`, v3.0):** see **Appendix 1** (${p('App 1')}) — covers \`FR-01\`–\`FR-11\`, \`BR-01\`–\`BR-07\` (including Lab 7 \`BR-05 v2.0\`), \`NFR-01\`–\`NFR-05\`, \`AD-01\`–\`AD-06\`.
+- **Feature Inventory (\`docs/features.md\`):** see **Appendix 2** (${p('App 2')}) — maps \`F-01\`–\`F-09\` dependencies, Sprint 1–2 released on \`main\` (\`ad95bdc\`), and Sprint 3 \`F-08\`/\`F-09\` implemented on \`staging\` (\`1eb3379\`, PR \`#54\` CI \`48276971398\` PASS).
 - **System-Level SDS (\`docs/system-sds.md\`, v3.0):** see **Appendix 3** (${p('App 3')}) — updated with Sprint 3 \`AttendanceStatus\`, \`checkedInAt\`, \`checkedInBy\`, \`AD-05\` partial unique index, and full Role/Permission Matrix including \`F-08\` & \`F-09\`.
-- **Requirements-to-Verification Traceability Matrix (\`docs/traceability.md\`):** see **Appendix 4** (${p('App 4')}) — honestly preserves \`FR-10\`/\`FR-11\` as pending final \`main\` release & CI verification until the Final Release PR merges to \`main\`.
+- **Requirements-to-Verification Traceability Matrix (\`docs/traceability.md\`):** see **Appendix 4** (${p('App 4')}) — synced to \`staging\` \`1eb3379\` / \`main\` \`ad95bdc\` (Sprint 3 \`FR-10\`/\`FR-11\` marked \`Implemented บน staging 1eb3379, CI ของ PR #54 (run 48276971398) PASS, การยืนยันบน main ดู PDF Part D\`).
 - **All 9 Feature Contracts with AC & STS (\`F-01\`–\`F-09\`):** see **Appendix 5** (${p('App 5')}).
 
 <div class="page-break"></div>
@@ -395,13 +414,19 @@ All baseline engineering specifications are embedded verbatim in the appendices 
 
 ## D.2 Selected Automated Test Excerpts (Domain/Concurrency & Access Restriction)
 
-### Excerpt 1 — Domain & Concurrency Rule (\`server/tests/f05-cancellation.test.ts\`, \`TEST-F05-05\`)
+### Excerpt 1 — Domain Rule: Re-Registration After Cancellation & Duplicate Block (\`server/tests/f05-cancellation.test.ts\`, \`TEST-F05-04\`)
+
+- **Setup (\`beforeEach\`):** Seeds \`organizer\` + \`participantA\` (\`participantASid\` 8h DB session) and \`PUBLISHED\` \`futureEventId\` (\`capacity: 2\`).
+- **Observed Result:** **PASS** (\`tests/f05-cancellation.test.ts\`: \`6/6 passed\` on \`main\` \`ad95bdc\` and PR \`#54\` CI \`48276971398\`).
 
 \`\`\`typescript
 ${excerptDomain}
 \`\`\`
 
-### Excerpt 2 — Access Control, Ownership & Cross-Event Isolation (\`server/tests/f08-attendance-checkin.test.ts\`, \`TEST-F08-04\` & \`TEST-F08-05\`)
+### Excerpt 2 — Access Control & Ownership Restriction (\`server/tests/f08-attendance-checkin.test.ts\`, \`TEST-F08-04\`)
+
+- **Setup (\`beforeEach\`):** Seeds \`organizerA\` (owner of \`eventAId\`), \`organizerB\` (non-owner, \`organizerBSid\`), and \`participant1\` (\`participantSid\`) holding \`ACTIVE\` registration \`activeRegAId\`.
+- **Observed Result:** **PASS** (\`tests/f08-attendance-checkin.test.ts\`: \`5/5 passed\` on \`staging\` \`1eb3379\`, PR \`#54\` CI \`48276971398\`; \`main\` confirmation in D.1).
 
 \`\`\`typescript
 ${excerptAccess}
@@ -409,11 +434,16 @@ ${excerptAccess}
 
 ## D.3 TDD RED -> GREEN Evidence Excerpts
 
-### Sprint 2 \`F-05\` RED (\`572ee1f\`) -> GREEN (\`8be2a89\`)
+### Sprint 2 \`F-05\` & \`F-06\` RED (\`572ee1f\`: 6 failed \`F-05\` + 5 failed \`F-06\` = 11 failing tests, matching Chain 2) -> GREEN (\`8be2a89\`: 44/44 server tests passed)
 
 \`\`\`text
+=== F-05 RED (572ee1f — server/tests/f05-cancellation.test.ts: 6 failed) ===
 ${tddF05Red}
----
+
+=== F-06 RED Summary (572ee1f — server/tests/f06-deadline.test.ts: 5 failed; total 6 + 5 = 11 failed) ===
+${tddF06RedSummary}
+
+=== Server GREEN (8be2a89 — cd server && npm run build && npm test: 7 files, 44 passed) ===
 ${tddF05Green}
 \`\`\`
 
