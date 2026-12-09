@@ -28,6 +28,12 @@ enum RegistrationStatus {
   CANCELLED
 }
 
+enum AttendanceStatus {
+  UNMARKED
+  PRESENT
+  ABSENT
+}
+
 model User {
   id           String         @id @default(uuid()) @db.Uuid
   email        String         @unique @db.VarChar(255)
@@ -77,14 +83,17 @@ model Event {
 }
 
 model Registration {
-  id          String             @id @default(uuid()) @db.Uuid
-  eventId     String             @db.Uuid
-  event       Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  userId      String             @db.Uuid
-  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  status      RegistrationStatus @default(ACTIVE)
-  createdAt   DateTime           @default(now())
-  cancelledAt DateTime?
+  id               String             @id @default(uuid()) @db.Uuid
+  eventId          String             @db.Uuid
+  event            Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  userId           String             @db.Uuid
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status           RegistrationStatus @default(ACTIVE)
+  attendanceStatus AttendanceStatus   @default(UNMARKED)
+  checkedInAt      DateTime?
+  checkedInBy      String?            @db.Uuid
+  createdAt        DateTime           @default(now())
+  cancelledAt      DateTime?
 
   // Partial unique index on (eventId, userId) WHERE status = 'ACTIVE' is enforced in SQL migration (AD-05).
   @@index([eventId, userId])

@@ -1,0 +1,15 @@
+
+> cpe334-event-registration-server@1.0.0 test
+> vitest run --no-file-parallelism tests/f08-attendance-checkin.test.ts
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/Lenovo/Documents/midterm/cpe334-sprint3/server[39m
+
+ [32m✓[39m tests/f08-attendance-checkin.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1054[2mms[22m[39m
+   [33m[2m✓[22m[39m F-08: Participant On-Site Check-In and Attendance Recording[2m > [22mTEST-F08-01: marks ACTIVE registration PRESENT, reflects in roster, and toggles to ABSENT [33m424[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 18:56:24
+[2m   Duration [22m 2.83s[2m (transform 263ms, setup 0ms, collect 1.09s, tests 1.05s, environment 0ms, prepare 303ms)[22m
+

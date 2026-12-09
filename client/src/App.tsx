@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { api } from './api';
-import { User, EventItem, RegistrationItem, RosterResponse } from './types';
+import { User, EventItem, RegistrationItem, RosterResponse, EventSummary } from './types';
 import { getDemoCredentials, DemoRole } from './demoLogin';
 
 // null in production builds and when demo passwords are not set locally.
@@ -34,6 +34,7 @@ export function App() {
 
   const [showRosterModal, setShowRosterModal] = useState<boolean>(false);
   const [rosterData, setRosterData] = useState<RosterResponse | null>(null);
+  const [eventSummary, setEventSummary] = useState<EventSummary | null>(null);
 
   const [capacityEditEventId, setCapacityEditEventId] = useState<string | null>(null);
   const [editCapacityValue, setEditCapacityValue] = useState<number>(10);
@@ -237,9 +238,32 @@ export function App() {
   const handleOpenRoster = async (eventId: string) => {
     setErrorMsg(null);
     try {
-      const data = await api.getEventRoster(eventId);
+      const [data, summary] = await Promise.all([
+        api.getEventRoster(eventId),
+        api.getEventSummary(eventId).catch(() => null),
+      ]);
       setRosterData(data);
+      setEventSummary(summary);
       setShowRosterModal(true);
+    } catch (err: any) {
+      setErrorMsg(err.message);
+    }
+  };
+
+  const handleRecordAttendance = async (
+    eventId: string,
+    registrationId: string,
+    attendanceStatus: 'PRESENT' | 'ABSENT'
+  ) => {
+    setErrorMsg(null);
+    try {
+      await api.recordAttendance(eventId, registrationId, attendanceStatus);
+      const [data, summary] = await Promise.all([
+        api.getEventRoster(eventId),
+        api.getEventSummary(eventId).catch(() => null),
+      ]);
+      setRosterData(data);
+      setEventSummary(summary);
     } catch (err: any) {
       setErrorMsg(err.message);
     }
@@ -833,6 +857,27 @@ export function App() {
               </div>
             </div>
 
+            {eventSummary && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.6rem', marginBottom: '1rem' }}>
+                <div style={{ background: '#f0fdf4', padding: '0.5rem', borderRadius: 'var(--radius-sm)', textAlign: 'center' }}>
+                  <div style={{ fontSize: '0.7rem', color: '#16a34a' }}>Present</div>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#16a34a' }}>{eventSummary.presentCount}</div>
+                </div>
+                <div style={{ background: '#fef2f2', padding: '0.5rem', borderRadius: 'var(--radius-sm)', textAlign: 'center' }}>
+                  <div style={{ fontSize: '0.7rem', color: '#dc2626' }}>Absent</div>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#dc2626' }}>{eventSummary.absentCount}</div>
+                </div>
+                <div style={{ background: '#f8fafc', padding: '0.5rem', borderRadius: 'var(--radius-sm)', textAlign: 'center' }}>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Unmarked / Cancelled</div>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 700 }}>{eventSummary.unmarkedCount} / {eventSummary.cancelledRegistrationsCount}</div>
+                </div>
+                <div style={{ background: '#eff6ff', padding: '0.5rem', borderRadius: 'var(--radius-sm)', textAlign: 'center' }}>
+                  <div style={{ fontSize: '0.7rem', color: '#2563eb' }}>Attendance Rate</div>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#2563eb' }}>{eventSummary.attendanceRate}%</div>
+                </div>
+              </div>
+            )}
+
             {rosterData.attendees.length === 0 ? (
               <p style={{ textAlign: 'center', padding: '2rem 0', color: 'var(--text-muted)' }}>
                 No participants registered yet.
@@ -846,6 +891,7 @@ export function App() {
                       <th>Email</th>
                       <th>Registered At</th>
                       <th>Status</th>
+                      <th>Attendance</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -858,6 +904,36 @@ export function App() {
                           <span className={`status-badge status-${attendee.status.toLowerCase()}`}>
                             {attendee.status}
                           </span>
+                        </td>
+                        <td>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
+                              <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>
+                                {attendee.attendanceStatus || 'UNMARKED'}
+                              </span>
+                              <button
+                                className="btn btn-primary btn-sm"
+                                style={{ padding: '0.2rem 0.45rem', fontSize: '0.72rem' }}
+                                disabled={rosterData.status === 'DRAFT'}
+                                onClick={() => handleRecordAttendance(rosterData.eventId, attendee.id, 'PRESENT')}
+                              >
+                                Present
+                              </button>
+                              <button
+                                className="btn btn-secondary btn-sm"
+                                style={{ padding: '0.2rem 0.45rem', fontSize: '0.72rem' }}
+                                disabled={rosterData.status === 'DRAFT'}
+                                onClick={() => handleRecordAttendance(rosterData.eventId, attendee.id, 'ABSENT')}
+                              >
+                                Absent
+                              </button>
+                            </div>
+                            {attendee.checkedInAt && (
+                              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                                Checked in: {new Date(attendee.checkedInAt).toLocaleString()}
+                              </span>
+                            )}
+                          </div>
                         </td>
                       </tr>
                     ))}
