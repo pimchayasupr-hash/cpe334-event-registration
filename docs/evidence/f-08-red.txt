@@ -1,0 +1,22 @@
+
+> cpe334-event-registration-server@1.0.0 test
+> vitest run --no-file-parallelism tests/f08-attendance-checkin.test.ts
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/Lenovo/Documents/midterm/cpe334-sprint3/server[39m
+
+ [31m❯[39m tests/f08-attendance-checkin.test.ts [2m([22m[2m5 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[33m 1249[2mms[22m[39m
+[31m   [31m×[31m F-08: Participant On-Site Check-In and Attendance Recording[2m > [22mTEST-F08-01: marks ACTIVE registration PRESENT, reflects in roster, and toggles to ABSENT[33m 490[2mms[22m[31m[39m
+[31m     → expected 404 to be 200 // Object.is equality[39m
+[31m   [31m×[31m F-08: Participant On-Site Check-In and Attendance Recording[2m > [22mTEST-F08-02: rejects invalid attendanceStatus values with 400 Bad Request[90m 158[2mms[22m[31m[39m
+[31m     → expected 404 to be 400 // Object.is equality[39m
+[31m   [31m×[31m F-08: Participant On-Site Check-In and Attendance Recording[2m > [22mTEST-F08-03: rejects attendance on CANCELLED registration or DRAFT event with 409 Conflict[90m 194[2mms[22m[31m[39m
+[31m     → expected 404 to be 409 // Object.is equality[39m
+[31m   [31m×[31m F-08: Participant On-Site Check-In and Attendance Recording[2m > [22mTEST-F08-04: rejects non-owner Organizer B (403), PARTICIPANT (403), and unauthenticated (401)[90m 228[2mms[22m[31m[39m
+[31m     → expected 404 to be 403 // Object.is equality[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 18:53:12
+[2m   Duration [22m 8.70s[2m (transform 298ms, setup 0ms, collect 6.02s, tests 1.25s, environment 0ms, prepare 1.02s)[22m
+

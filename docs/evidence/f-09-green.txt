@@ -1,0 +1,15 @@
+
+> cpe334-event-registration-server@1.0.0 test
+> vitest run --no-file-parallelism tests/f09-attendance-summary.test.ts
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/Lenovo/Documents/midterm/cpe334-sprint3/server[39m
+
+ [32m✓[39m tests/f09-attendance-summary.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 845[2mms[22m[39m
+   [33m[2m✓[22m[39m F-09: Event Attendance Summary and Participation Rate Reporting[2m > [22mTEST-F09-01: returns zeroed summary and attendanceRate 0 when event has 0 registrations [33m445[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 18:56:29
+[2m   Duration [22m 2.41s[2m (transform 212ms, setup 0ms, collect 968ms, tests 845ms, environment 0ms, prepare 225ms)[22m
+

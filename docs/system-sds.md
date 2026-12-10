@@ -7,8 +7,8 @@
 - **Team Members:**
   1. Suphattra Kongsiriphat (`67070505228`, GitHub: `supa-gif173`) — Primary Author (Part C)
   2. Pimchaya Suprateravarnit (`67070505223`, GitHub: `pimchayasupr-hash`) — Contributor & Reviewer
-- **Target Release:** Sprint 1 Baseline (`Deliverable 1`), Cloud Deployment (`Lab 5`), & Maintenance CR (`Lab 7: BR-05 v2.0`)
-- **Document Version:** `v2.0` (Lab 7 CR: `BR-05 v2.0` — Schedule-Overlap Prevention; supersedes `v1.0`)
+- **Target Release:** Final Delivery Staging Integration (`staging` `1eb3379` | `main` `ad95bdc`: Sprint 1 `F-01`–`F-04` + Sprint 2 `F-05`–`F-07` + Lab 7 `BR-05 v2.0` on `main`; Sprint 3 `F-08`–`F-09` Implemented บน `staging` `1eb3379`, CI ของ PR `#54` (run `48276971398`) PASS, การยืนยันบน `main` ดู PDF Part D)
+- **Document Version:** `v3.0` (Sprint 3 `F-08`/`F-09` schema & access matrix added on `staging`; supersedes `v2.0`)
 
 ---
 
@@ -62,7 +62,7 @@ flowchart TD
 1. **Presentation / UI Layer (Client):** Responsible for routing, view rendering, accessible empty/loading states, responsive layout, and client-side form validation. *Client-side guards provide user guidance but never replace backend authorization.*
 2. **API & Middleware Layer (Server Controller):** Responsible for HTTP protocol handling, cookie parsing, session token extraction, schema validation (Zod/Joi-style validation), and mapping domain errors to standard HTTP status codes (`400`, `401`, `403`, `404`, `409`, `500`, `503`).
 3. **Domain Service Layer:** **Strictly where all Business Rules (`BR-01` to `BR-07`) are enforced.** Validates capacity bounds, schedule chronology (`endAt > startAt`), publication future-start guard (`startAt > now`), registration state transitions, and resource ownership checks (`event.organizerId === currentUser.id`).
-4. **Persistence Layer (PostgreSQL):** Enforces data integrity via primary keys, foreign keys with referential actions (`CASCADE` / `RESTRICT`), check constraints, composite unique constraints (`@@unique([eventId, userId])`), and row-level locks during concurrent transactions.
+4. **Persistence Layer (PostgreSQL):** Enforces data integrity via primary keys, foreign keys with referential actions (`CASCADE` / `RESTRICT`), check constraints, partial unique index (`Registration_eventId_userId_active_key` `WHERE status = 'ACTIVE'`, `AD-05`), and row-level locks during concurrent transactions.
 
 ---
 
@@ -101,8 +101,9 @@ erDiagram
         string location "not null"
         datetime startAt "not null"
         datetime endAt "not null, endAt > startAt"
+        datetime registrationDeadline "nullable (F-06)"
         int capacity "not null, 1 <= capacity <= 500"
-        enum status "DRAFT | PUBLISHED, default DRAFT"
+        enum status "DRAFT | PUBLISHED | CLOSED, default DRAFT (F-07)"
         uuid organizerId FK "references USER(id) ON DELETE RESTRICT"
         datetime createdAt "default now"
         datetime updatedAt "auto-updated"
@@ -112,8 +113,12 @@ erDiagram
         uuid id PK
         uuid eventId FK "references EVENT(id) ON DELETE CASCADE"
         uuid userId FK "references USER(id) ON DELETE CASCADE"
-        enum status "ACTIVE (Sprint 1), default ACTIVE"
+        enum status "ACTIVE | CANCELLED, default ACTIVE (F-05)"
+        enum attendanceStatus "UNMARKED | PRESENT | ABSENT, default UNMARKED (F-08)"
+        datetime checkedInAt "nullable (F-08)"
+        uuid checkedInBy "nullable organizer UUID (F-08)"
         datetime createdAt "default now"
+        datetime cancelledAt "nullable (F-05)"
     }
 ```
 
@@ -144,8 +149,9 @@ Stores faculty workshops and seminars managed by organizers.
 - `location` (`VarChar(255)`, Not Null).
 - `startAt` (`Timestamp(3)`, Not Null).
 - `endAt` (`Timestamp(3)`, Not Null): Must satisfy `endAt > startAt` (`BR-02`).
+- `registrationDeadline` (`Timestamp(3)`, Nullable — added in `F-06`): Optional cutoff (`registrationDeadline <= startAt`).
 - `capacity` (`Int`, Not Null): Database check constraint `1 <= capacity <= 500` (`BR-01`).
-- `status` (`EventStatus` Enum, Not Null, Default `'DRAFT'`): `'DRAFT'`, `'PUBLISHED'`.
+- `status` (`EventStatus` Enum, Not Null, Default `'DRAFT'`): `'DRAFT'`, `'PUBLISHED'`, `'CLOSED'` (added in Sprint 2 `F-07`, migration `20261129010000_f07_event_closed`).
 - `organizerId` (`UUID`, Foreign Key -> `User.id` `ON DELETE RESTRICT`, Indexed, Not Null): Enforces event ownership (`BR-07`).
 - `createdAt` (`Timestamp(3)`, Default `now()`), `updatedAt` (`Timestamp(3)`, `@updatedAt`).
 
@@ -154,9 +160,12 @@ Stores participant bookings for published events.
 - `id` (`UUID`, Primary Key, default `uuid()`).
 - `eventId` (`UUID`, Foreign Key -> `Event.id` `ON DELETE CASCADE`, Indexed, Not Null).
 - `userId` (`UUID`, Foreign Key -> `User.id` `ON DELETE CASCADE`, Indexed, Not Null).
-- `status` (`RegistrationStatus` Enum, Not Null, Default `'ACTIVE'`): `'ACTIVE'` in Sprint 1 (`FR-04`).
-- `createdAt` (`Timestamp(3)`, Default `now()`).
-- **Composite Unique Constraint (`BR-05`, `AD-05`):** `@@unique([eventId, userId])`. Guarantees exactly one active registration per participant per event in Sprint 1.
+- `status` (`RegistrationStatus` Enum, Not Null, Default `'ACTIVE'`): `'ACTIVE'`, `'CANCELLED'` (`F-05`).
+- `attendanceStatus` (`AttendanceStatus` Enum, Not Null, Default `'UNMARKED'`): `'UNMARKED'`, `'PRESENT'`, `'ABSENT'` (added in Sprint 3 `F-08`, migration `20261130000000_f08_attendance_checkin`).
+- `checkedInAt` (`Timestamp(3)`, Nullable — `F-08`): Timestamp recorded when an organizer marks attendance.
+- `checkedInBy` (`UUID`, Nullable — `F-08`): Organizer `User.id` who recorded the latest attendance update.
+- `createdAt` (`Timestamp(3)`, Default `now()`), `cancelledAt` (`Timestamp(3)`, Nullable — `F-05`).
+- **Partial Unique Index (`BR-05`, `AD-05`):** SQL migration `20261129000000_f05_f06_deadline_cancel` replaces `Registration_eventId_userId_key` with `CREATE UNIQUE INDEX "Registration_eventId_userId_active_key" ON "Registration"("eventId", "userId") WHERE status = 'ACTIVE'`, enforcing at most one `ACTIVE` registration per participant per event while preserving cancellation history and allowing re-registration.
 
 ### 2.3 Database Migrations and Reproducible Seed Strategy
 1. **Prisma Migrations (`prisma migrate`):**
@@ -221,7 +230,7 @@ graph TD
 | `401 Unauthorized` | Missing / invalid / expired session | Unauthenticated access to protected endpoints; invalid login credentials. |
 | `403 Forbidden` | Access denied by role or ownership | Participant attempting organizer operations; Organizer accessing another's event. |
 | `404 Not Found` | Resource nonexistent or invisible | Unknown event ID; Participant querying a `DRAFT` event (`BR-03`). |
-| `409 Conflict` | Domain invariant / state collision | Event full; duplicate registration; schedule overlap (`BR-05 v2.0`, `code: "SCHEDULE_CONFLICT"`); reducing capacity below active registrants. |
+| `409 Conflict` | Domain invariant / state collision | Event full; duplicate registration; reducing capacity below active registrants. |
 | `500 Server Error` | Unexpected internal exception | Sanitized internal error (stack trace withheld). |
 | `503 Unavailable`| Dependency failure | `/api/ready` when PostgreSQL connection fails (`NFR-05`). |
 
@@ -232,20 +241,6 @@ All error responses adhere to a consistent JSON format:
   "error": "Short human-readable error title",
   "message": "Specific explanation of the failure without leaking sensitive system details",
   "code": "MACHINE_READABLE_CODE"
-}
-```
-
-For `409 Conflict` caused by `BR-05 v2.0` schedule-overlap prevention (`POST /api/events/:id/registrations`), the response includes `code: "SCHEDULE_CONFLICT"` and `conflictingEvent`:
-```json
-{
-  "error": "Schedule conflict with an existing active registration",
-  "code": "SCHEDULE_CONFLICT",
-  "conflictingEvent": {
-    "id": "uuid",
-    "title": "string",
-    "startAt": "ISO-8601 UTC string",
-    "endAt": "ISO-8601 UTC string"
-  }
 }
 ```
 
@@ -265,15 +260,20 @@ For `409 Conflict` caused by `BR-05 v2.0` schedule-overlap prevention (`POST /ap
 | **Login** (`/api/auth/login`) | `POST` | ALLOW | ALLOW | ALLOW | Public authentication gateway. |
 | **Current User** (`/api/auth/me`) | `GET` | 401 | ALLOW | ALLOW | Returns profile of active `sid` session. |
 | **Logout** (`/api/auth/logout`) | `POST` | 401 | ALLOW | ALLOW | Invalidates caller's session in DB. |
-| **List Published Events** (`/api/events`) | `GET` | 401 | ALLOW | ALLOW | Filtered strictly to `status = 'PUBLISHED'`; includes `scheduleConflict` for `PARTICIPANT` (`null` for `ORGANIZER`). |
+| **List Events** (`/api/events`) | `GET` | 401 | ALLOW | ALLOW | Filters `PUBLISHED`/`CLOSED` (`DRAFT` excluded); supports `?category=`, `?q=`, `?availableOnly=true` (`F-07`). |
 | **Get Event Details** (`/api/events/:id`) | `GET` | 401 | ALLOW* | ALLOW* | *404 if `DRAFT` unless caller is owning `ORGANIZER`. |
 | **Create Event** (`/api/events`) | `POST` | 401 | 403 | ALLOW | Always created as `DRAFT` with `organizerId = currentUser.id`. |
+| **Edit Event** (`/api/events/:id`) | `PATCH` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`; `409` if `CLOSED` or `capacity < activeCount` (`F-07`). |
 | **Publish Event** (`/api/events/:id/publish`) | `POST` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`. |
+| **Close Event** (`/api/events/:id/close`) | `POST` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`; transitions `PUBLISHED -> CLOSED` (`F-07`). |
 | **Update Capacity** (`/api/events/:id/capacity`) | `PATCH` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`. |
 | **Organizer Events** (`/api/organizer/events`) | `GET` | 401 | 403 | ALLOW | Scoped strictly to `organizerId === currentUser.id`. |
-| **Register for Event** (`/api/events/:id/registrations`) | `POST` | 401 | ALLOW | 403 | Enforces `status = 'PUBLISHED'`, no duplicate, no `[startAt, endAt)` schedule overlap (`BR-05 v2.0`), and `active < cap`. |
-| **My Registrations** (`/api/registrations/me`) | `GET` | 401 | ALLOW | 403 | Scoped strictly to `userId === currentUser.id`. |
-| **Event Registrant Roster** (`/api/events/:id/registrations`) | `GET` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`. |
+| **Register for Event** (`/api/events/:id/registrations`) | `POST` | 401 | ALLOW | 403 | Enforces `PUBLISHED`, before `registrationDeadline` & `startAt`, `active < cap`, no duplicate `ACTIVE`. |
+| **Cancel Registration** (`/api/registrations/:id/cancel`) | `POST` | 401 | ALLOW* | 403 | *403 unless `registration.userId === currentUser.id`; enforces `ACTIVE`, before `startAt` & `registrationDeadline` (`F-05`, `F-06`). |
+| **My Registrations** (`/api/registrations/me`) | `GET` | 401 | ALLOW | 403 | Scoped strictly to `userId === currentUser.id` (returns `ACTIVE` & `CANCELLED`). |
+| **Event Registrant Roster** (`/api/events/:id/registrations`) | `GET` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`; returns `ACTIVE` registrants with `attendanceStatus`, `checkedInAt`, `checkedInBy` (`F-04`, `F-08`). |
+| **Record / Update Attendance** (`/api/events/:id/registrations/:regId/attendance`) | `PATCH` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`; `400` invalid status; `404` missing event or cross-event `regId`; `409` `DRAFT` event or `CANCELLED` registration (`F-08`). |
+| **Event Attendance Summary** (`/api/events/:id/summary`) | `GET` | 401 | 403 | ALLOW* | *403 unless `event.organizerId === currentUser.id`; excludes `CANCELLED` from `activeRegistrationsCount`/`attendanceRate`; includes `UNMARKED` in denominator (`F-09`). |
 | **Liveness Check** (`/api/health`) | `GET` | ALLOW | ALLOW | ALLOW | Unauthenticated probe returning `200 OK`. |
 | **Readiness Check** (`/api/ready`) | `GET` | ALLOW | ALLOW | ALLOW | Unauthenticated probe verifying PostgreSQL connection (`200`/`503`). |
 
@@ -295,68 +295,54 @@ For `409 Conflict` caused by `BR-05 v2.0` schedule-overlap prevention (`POST /ap
 
 ---
 
-## 7. Concurrency Architecture, Lock Ordering, and Seat Allocation (`BR-04`, `BR-05 v2.0`, `NFR-03`)
+## 7. Concurrency Architecture and Last-Seat Allocation (`BR-04`, `NFR-03`)
 
-### 7.1 The Last-Seat and Same-User Overlap Race Conditions
-1. **Last-Seat Contention (`BR-04`):** Multiple participants submit registration requests simultaneously for an event with 1 seat remaining; naive Read-Modify-Write logic causes overbooking.
-2. **Same-User Concurrent Overlap Race (`BR-05 v2.0`):** The same participant concurrently submits registration requests to two *different* overlapping events (`E1` and `E2`). Locking only the target `Event` row does not prevent both transactions from reading `0` overlapping registrations and committing both inserts.
+### 7.1 The Last-Seat Race Condition Problem
+When multiple participants submit registration requests simultaneously for an event that has only 1 seat remaining, naive application logic (reading active count, then executing an insert) creates a classic Read-Modify-Write race condition, leading to catastrophic room overbooking.
 
-### 7.2 Deterministic Lock Ordering (`User -> Event`) and Pessimistic Row-Locking
-To prevent both overbooking and same-user schedule-overlap races without deadlocks, registration requests execute inside an interactive PostgreSQL transaction using a **strict global lock hierarchy (`User -> Event`)**:
+### 7.2 Pessimistic Row-Locking Mechanism
+To prevent overbooking, registration requests run inside an atomic PostgreSQL transaction using **Pessimistic Row-Level Locking**:
 
 ```typescript
-// Architectural Implementation Pattern for Concurrency & Overlap Protection (BR-04, BR-05 v2.0, NFR-03)
+// Architectural Implementation Pattern for Concurrency Protection
 await prisma.$transaction(async (tx) => {
-  // 1. Acquire exclusive row-level lock on the User row FIRST (serializes same-user overlap races)
-  await tx.$queryRaw<Array<{ id: string }>>`
-    SELECT id FROM "User" WHERE id = ${currentUser.id}::uuid FOR UPDATE
-  `;
-
-  // 2. Acquire exclusive row-level lock on the target Event row SECOND
-  const [event] = await tx.$queryRaw<Array<{ id: string; status: string; capacity: number; startAt: Date; endAt: Date }>>`
-    SELECT id, status, capacity, "startAt", "endAt" FROM "Event" WHERE id = ${eventId}::uuid FOR UPDATE
+  // 1. Acquire exclusive row-level lock on the target Event row
+  const [event] = await tx.$queryRaw<Array<{ id: string; status: string; capacity: number; startAt: Date; registrationDeadline: Date | null }>>`
+    SELECT id, status, capacity, "startAt", "registrationDeadline" FROM "Event" WHERE id = ${eventId}::uuid FOR UPDATE
   `;
 
   if (!event || event.status !== 'PUBLISHED') {
     throw new NotFoundOrConflictError('Event not open for registration');
   }
 
-  // 3. Check for duplicate registration by the same participant (BR-05 v1.0)
-  const existing = await tx.registration.findUnique({
-    where: { eventId_userId: { eventId, userId: currentUser.id } }
+  // F-06: Enforce registrationDeadline and startAt
+  const now = Date.now();
+  if (event.registrationDeadline && now > new Date(event.registrationDeadline).getTime()) {
+    throw new ConflictError('Registration deadline has passed');
+  }
+  if (now >= new Date(event.startAt).getTime()) {
+    throw new ConflictError('Event has already started');
+  }
+
+  // 2. Check for duplicate ACTIVE registration (AD-05 partial unique index allows re-registration after CANCELLED)
+  const existing = await tx.registration.findFirst({
+    where: { eventId, userId: currentUser.id, status: 'ACTIVE' }
   });
   if (existing) {
     throw new DuplicateRegistrationError('Already registered for this event');
   }
 
-  // 4. Check for half-open [startAt, endAt) schedule overlap with existing ACTIVE registrations (BR-05 v2.0)
-  const conflictingReg = await tx.registration.findFirst({
-    where: {
-      userId: currentUser.id,
-      status: 'ACTIVE',
-      eventId: { not: eventId },
-      event: {
-        startAt: { lt: event.endAt },
-        endAt: { gt: event.startAt }
-      }
-    },
-    include: { event: { select: { id: true, title: true, startAt: true, endAt: true } } }
-  });
-  if (conflictingReg) {
-    throw new ScheduleConflictError(conflictingReg.event); // 409 { error, code: 'SCHEDULE_CONFLICT', conflictingEvent }
-  }
-
-  // 5. Count current ACTIVE registrations inside the lock boundary (BR-04)
+  // 3. Count current ACTIVE registrations inside the lock boundary
   const activeCount = await tx.registration.count({
     where: { eventId, status: 'ACTIVE' }
   });
 
-  // 6. Invariant check: activeCount must be strictly less than capacity
+  // 4. Invariant check: activeCount must be strictly less than capacity
   if (activeCount >= event.capacity) {
     throw new CapacityExceededError('Event is at full capacity');
   }
 
-  // 7. Persist the registration row atomically
+  // 5. Persist the registration row atomically
   return await tx.registration.create({
     data: {
       eventId,
@@ -367,10 +353,10 @@ await prisma.$transaction(async (tx) => {
 });
 ```
 
-**Guarantees & Deadlock-Freedom Proof:**
-- **Global Lock Hierarchy (`User -> Event`):** Every registration transaction acquires locks in the strict total order `User` row before `Event` row. Because no transaction acquires `Event` before `User`, circular wait (`User -> Event -> User`) is impossible (deadlock-free).
-- **Last-Seat Safety (`AC-F03-04`):** Distinct participants (`P1`..`P5`) lock distinct `User` rows in parallel and contend only on the shared `Event` row, so at most one succeeds.
-- **Same-User Overlap Safety (`AC-F03-10`):** Two concurrent requests from the same `User` targeting overlapping events `E1` and `E2` serialize on the `User` row lock; the second transaction observes the committed `ACTIVE` registration from the first and aborts with `409 SCHEDULE_CONFLICT`.
+**Guarantees:**
+- Only one transaction acquires the lock on the `Event` row at any instant; concurrent transactions block until the holding transaction finishes.
+- The next transaction in queue reads the updated `activeCount`, immediately detects `activeCount >= capacity`, and aborts with `409 Conflict`.
+- Overbooking is mathematically impossible under any level of concurrency.
 
 ---
 
@@ -398,17 +384,8 @@ await prisma.$transaction(async (tx) => {
 
 ## 9. Traceability to Requirements and Definition of Done
 
-This System-Level SDS directly implements and verifies the following specifications:
-- **`FR-01` to `FR-06`:** Specified across Sections 1, 4, 5, and 6.
-- **`BR-01` to `BR-07` (including `BR-05 v2.0`):** Enforced across Sections 1.3, 2.2, 4.3, 5.2, and 7.2.
+This System-Level SDS directly specifies the architecture, persistence, and access controls for:
+- **`FR-01` to `FR-11`:** Specified across Sections 1, 2, 4, 5, and 6 (`FR-01`–`FR-09` released on `main` `ad95bdc`; `FR-10`–`FR-11` Implemented บน `staging` `1eb3379`, CI ของ PR `#54` (run `48276971398`) PASS, การยืนยันบน `main` ดู PDF Part D).
+- **`BR-01` to `BR-07`:** Enforced across Sections 1.3, 2.2, 5.2, and 7.2.
 - **`NFR-01` to `NFR-05`:** Verified across Sections 2.3, 6.1, 6.2, 7.2, and 8.1.
 - **`AD-01` to `AD-06`:** Fully captured in data model definitions and transactional lock design.
-
----
-
-## 10. Revision History
-
-| Version | Date | Author | Summary of Change |
-|---|---|---|---|
-| `v1.0` | 2026-11-09 | Suphattra Kongsiriphat & Pimchaya Suprateravarnit | Initial System-Level SDS for Sprint 1 Baseline & Lab 5 Cloud Deployment. |
-| `v2.0` | 2026-11-29 | Pimchaya Suprateravarnit & Suphattra Kongsiriphat | **Lab 7 CR (`BR-05 v2.0`):** Added `409 SCHEDULE_CONFLICT` JSON envelope (§4.3), `GET /api/events` `scheduleConflict` matrix note (§5.2), and `User -> Event` deterministic lock hierarchy (§7). |

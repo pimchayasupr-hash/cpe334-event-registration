@@ -1,5 +1,5 @@
 import { Router, Response } from 'express';
-import { EventCategory, EventStatus, RegistrationStatus, Role } from '@prisma/client';
+import { AttendanceStatus, EventCategory, EventStatus, RegistrationStatus, Role } from '@prisma/client';
 import { prisma } from '../db.js';
 import { AuthenticatedRequest } from '../types/index.js';
 import { requireAuth } from '../middleware/auth.middleware.js';
@@ -552,6 +552,9 @@ const rosterHandler = async (req: AuthenticatedRequest, res: Response) => {
     registrations: registrations.map((r) => ({
       id: r.id,
       status: r.status,
+      attendanceStatus: r.attendanceStatus,
+      checkedInAt: r.checkedInAt ? r.checkedInAt.toISOString() : null,
+      checkedInBy: r.checkedInBy ?? null,
       createdAt: r.createdAt.toISOString(),
       participant: r.user,
     })),
@@ -560,3 +563,126 @@ const rosterHandler = async (req: AuthenticatedRequest, res: Response) => {
 
 eventsRouter.get('/:id/registrations', requireAuth, requireRole(Role.ORGANIZER), rosterHandler);
 eventsRouter.get('/:id/roster', requireAuth, requireRole(Role.ORGANIZER), rosterHandler);
+
+// PATCH /api/events/:id/registrations/:regId/attendance - Record or update attendance (F-08)
+eventsRouter.patch(
+  '/:id/registrations/:regId/attendance',
+  requireAuth,
+  requireRole(Role.ORGANIZER),
+  async (req: AuthenticatedRequest, res: Response) => {
+    const { id, regId } = req.params;
+    const { attendanceStatus } = req.body || {};
+
+    if (attendanceStatus !== AttendanceStatus.PRESENT && attendanceStatus !== AttendanceStatus.ABSENT) {
+      return res.status(400).json({ error: 'attendanceStatus must be PRESENT or ABSENT' });
+    }
+
+    const event = await prisma.event.findUnique({ where: { id } });
+    if (!event) {
+      return res.status(404).json({ error: 'Event not found' });
+    }
+
+    if (event.organizerId !== req.user!.id) {
+      return res.status(403).json({ error: 'Forbidden: you do not own this event' });
+    }
+
+    if (event.status === EventStatus.DRAFT) {
+      return res.status(409).json({ error: 'Cannot record attendance for a DRAFT event' });
+    }
+
+    const registration = await prisma.registration.findFirst({
+      where: { id: regId, eventId: id },
+    });
+    if (!registration) {
+      return res.status(404).json({ error: 'Registration not found for this event' });
+    }
+
+    if (registration.status !== RegistrationStatus.ACTIVE) {
+      return res.status(409).json({ error: 'Cannot record attendance for a cancelled registration' });
+    }
+
+    const updated = await prisma.registration.update({
+      where: { id: regId },
+      data: {
+        attendanceStatus,
+        checkedInAt: new Date(),
+        checkedInBy: req.user!.id,
+      },
+    });
+
+    return res.status(200).json({
+      registration: {
+        id: updated.id,
+        eventId: updated.eventId,
+        status: updated.status,
+        attendanceStatus: updated.attendanceStatus,
+        checkedInAt: updated.checkedInAt ? updated.checkedInAt.toISOString() : null,
+        checkedInBy: updated.checkedInBy ?? null,
+      },
+    });
+  }
+);
+
+// GET /api/events/:id/summary - Event attendance summary report (F-09)
+eventsRouter.get('/:id/summary', requireAuth, requireRole(Role.ORGANIZER), async (req: AuthenticatedRequest, res: Response) => {
+  const { id } = req.params;
+
+  const event = await prisma.event.findUnique({ where: { id } });
+  if (!event) {
+    return res.status(404).json({ error: 'Event not found' });
+  }
+
+  if (event.organizerId !== req.user!.id) {
+    return res.status(403).json({ error: 'Forbidden: you do not own this event' });
+  }
+
+  const registrations = await prisma.registration.findMany({
+    where: { eventId: id },
+    select: { status: true, attendanceStatus: true },
+  });
+
+  let activeRegistrationsCount = 0;
+  let cancelledRegistrationsCount = 0;
+  let presentCount = 0;
+  let absentCount = 0;
+  let unmarkedCount = 0;
+
+  for (const r of registrations) {
+    if (r.status === RegistrationStatus.CANCELLED) {
+      cancelledRegistrationsCount++;
+      continue;
+    }
+    if (r.status === RegistrationStatus.ACTIVE) {
+      activeRegistrationsCount++;
+      if (r.attendanceStatus === AttendanceStatus.PRESENT) {
+        presentCount++;
+      } else if (r.attendanceStatus === AttendanceStatus.ABSENT) {
+        absentCount++;
+      } else {
+        unmarkedCount++;
+      }
+    }
+  }
+
+  const remainingSeats = Math.max(0, event.capacity - activeRegistrationsCount);
+  const attendanceRate =
+    activeRegistrationsCount === 0
+      ? 0
+      : Math.round((presentCount / activeRegistrationsCount) * 10000) / 100;
+
+  return res.status(200).json({
+    summary: {
+      eventId: event.id,
+      title: event.title,
+      status: event.status,
+      capacity: event.capacity,
+      remainingSeats,
+      activeRegistrationsCount,
+      cancelledRegistrationsCount,
+      presentCount,
+      absentCount,
+      unmarkedCount,
+      attendanceRate,
+    },
+  });
+});
