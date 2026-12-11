@@ -57,12 +57,21 @@ export function App() {
     }
   };
 
-  const refreshEvents = async (overrideFilters?: {
-    category?: string;
-    q?: string;
-    availableOnly?: boolean;
-  }) => {
+  const refreshEvents = async (
+    overrideFilters?: {
+      category?: string;
+      q?: string;
+      availableOnly?: boolean;
+    },
+    targetTab?: 'events' | 'my-registrations' | 'organizer'
+  ) => {
     try {
+      const effectiveTab = targetTab ?? activeTab;
+      if (effectiveTab === 'organizer') {
+        const data = await api.getOrganizerEvents();
+        setEvents(data);
+        return;
+      }
       const f = overrideFilters || {
         category: categoryFilter || undefined,
         q: searchQuery.trim() || undefined,
@@ -102,10 +111,11 @@ export function App() {
       setSuccessMsg(`Welcome, ${res.user.name}!`);
       if (res.user.role === 'ORGANIZER') {
         setActiveTab('organizer');
+        refreshEvents(undefined, 'organizer');
       } else {
         setActiveTab('events');
+        refreshEvents(undefined, 'events');
       }
-      refreshEvents();
     } catch (err: any) {
       setErrorMsg(err.message || 'Login failed');
     }
@@ -121,10 +131,11 @@ export function App() {
       setSuccessMsg(`Logged in as ${res.user.name} (${res.user.role})`);
       if (role === 'ORGANIZER') {
         setActiveTab('organizer');
+        refreshEvents(undefined, 'organizer');
       } else {
         setActiveTab('events');
+        refreshEvents(undefined, 'events');
       }
-      refreshEvents();
     } catch (err: any) {
       setErrorMsg(err.message || 'Quick login failed');
     }
@@ -136,7 +147,7 @@ export function App() {
       setCurrentUser(null);
       setActiveTab('events');
       setSuccessMsg('Logged out successfully');
-      refreshEvents();
+      refreshEvents(undefined, 'events');
     } catch (err: any) {
       setErrorMsg(err.message || 'Logout failed');
     }
@@ -194,7 +205,7 @@ export function App() {
       setNewEventStartAt('');
       setNewEventEndAt('');
       setNewEventDeadline('');
-      await refreshEvents();
+      await refreshEvents(undefined, 'organizer');
     } catch (err: any) {
       setErrorMsg(err.message);
     }
@@ -205,7 +216,7 @@ export function App() {
     try {
       await api.publishEvent(eventId);
       setSuccessMsg('Event published successfully!');
-      await refreshEvents();
+      await refreshEvents(undefined, 'organizer');
     } catch (err: any) {
       setErrorMsg(err.message);
     }
@@ -217,7 +228,7 @@ export function App() {
       await api.updateCapacity(eventId, editCapacityValue);
       setSuccessMsg('Capacity updated successfully!');
       setCapacityEditEventId(null);
-      await refreshEvents();
+      await refreshEvents(undefined, 'organizer');
     } catch (err: any) {
       setErrorMsg(err.message);
     }
@@ -229,7 +240,7 @@ export function App() {
     try {
       await api.closeEvent(eventId);
       setSuccessMsg('Event registration closed.');
-      await refreshEvents();
+      await refreshEvents(undefined, 'organizer');
     } catch (err: any) {
       setErrorMsg(err.message);
     }

@@ -58,6 +58,13 @@ export const api = {
     return Array.isArray(res) ? res : res.events || [];
   },
 
+  async getOrganizerEvents(): Promise<EventItem[]> {
+    const res = await fetchJSON<{ events: EventItem[] } | EventItem[]>(
+      '/events/organizer/events'
+    );
+    return Array.isArray(res) ? res : res.events || [];
+  },
+
   async createEvent(eventData: {
     title: string;
     description: string;
