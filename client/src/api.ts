@@ -22,6 +22,12 @@ async function fetchJSON<T>(url: string, options?: RequestInit): Promise<T> {
   return data as T;
 }
 
+export function getActiveRegistrationsCount(
+  evt: Pick<EventItem, 'activeRegistrationsCount' | 'activeRegistrations' | '_count'>
+): number {
+  return evt.activeRegistrationsCount ?? evt.activeRegistrations ?? evt._count?.registrations ?? 0;
+}
+
 export const api = {
   // Auth (F-01)
   async login(email: string, password: string): Promise<{ user: User }> {
@@ -55,6 +61,11 @@ export const api = {
     const res = await fetchJSON<{ events: EventItem[] } | EventItem[]>(
       qs ? `/events?${qs}` : '/events'
     );
+    return Array.isArray(res) ? res : res.events || [];
+  },
+
+  async getOrganizerEvents(): Promise<EventItem[]> {
+    const res = await fetchJSON<{ events: EventItem[] } | EventItem[]>('/events/organizer/events');
     return Array.isArray(res) ? res : res.events || [];
   },
 
