@@ -1,11 +1,11 @@
-# Software Requirements Specification (SRS) — Deliverable 2 Current Baseline & Lab 7 CR (`BR-05 v2.0`)
+# Software Requirements Specification (SRS) — Sprints 1–3 Baseline & Lab 7 CR (`BR-05 v2.0`)
 
 - **Course:** CPE 334 Introduction to Software Engineering in the Age of AI Agents (Semester 1/2026)
 - **Theme:** Theme 3 — Event Registration and Attendance System
 - **Chosen Context:** Faculty and University Academic Workshops & Seminars
 - **Repository:** `https://github.com/pimchayasupr-hash/cpe334-event-registration`
-- **Baseline Commit (`staging`):** `9a4f282` (PR #47 Lab 7 merged; Sprint 2 `F-05`–`F-07` complete + `BR-05 v2.0`)
-- **Document Version:** `v2.0` (Lab 7 CR: `BR-05 v2.0` — Schedule-Overlap Prevention; supersedes `v1.0` Sprint 1 Baseline)
+- **Baseline Commit (`staging` / `main`):** `staging` `1eb3379` (PR `#54` Sprint 3 `F-08`/`F-09` merged) | `main` `ad95bdc` (PR `#52` Sprint 1–2 `F-01`–`F-07` + Lab 7 `BR-05 v2.0` released)
+- **Document Version:** `v3.0` (Synced to `staging` `1eb3379` for Final Delivery; supersedes `v2.0`)
 - **Team Members:**
   1. Pimchaya Suprateravarnit (`67070505223`, GitHub: `pimchayasupr-hash`)
   2. Suphattra Kongsiriphat (`67070505228`, GitHub: `supa-gif173`)
@@ -55,13 +55,13 @@ The **Faculty Event Registration and Attendance System** provides an end-to-end 
 
 ## 4. Sprint 2 & Sprint 3 Functional Requirements (`FR-07` to `FR-11`)
 
-| ID | One-Line Requirement Summary | Actor(s) | Allocated Sprint | Current Status (`staging` `6eecb57`) |
+| ID | One-Line Requirement Summary | Actor(s) | Allocated Sprint | Current Status (`staging` `1eb3379` / `main` `ad95bdc`) |
 |---|---|---|---|---|
-| **FR-07** | **Registration Cancellation:** Allow a `PARTICIPANT` to cancel their own `ACTIVE` registration (`POST /api/registrations/:id/cancel` -> `CANCELLED`) before the event starts (and before `registrationDeadline` if configured), releasing the seat back to available capacity and allowing re-registration (`AD-05`). | `PARTICIPANT` | Sprint 2 (`F-05`) | **Implemented & Tested** (`ae56db0`, PR #45) |
-| **FR-08** | **Registration Deadline Enforcement:** Allow an `ORGANIZER` to set an optional `registrationDeadline` (`<= startAt`) on an event and reject new registrations or cancellations submitted after that deadline (`409 Conflict`). | `ORGANIZER`, `PARTICIPANT` | Sprint 2 (`F-06`) | **Implemented & Tested** (`ae56db0`, PR #45) |
-| **FR-09** | **Event Details Editing, Closing, and Filtering:** Allow an `ORGANIZER` to edit event details (`PATCH /api/events/:id`) or close registration (`POST /api/events/:id/close` -> `CLOSED`), and allow users to search/filter published events by category (`WORKSHOP`, `SEMINAR`), keyword, and availability. | `ORGANIZER`, `PARTICIPANT` | Sprint 2 (`F-07`) | **Implemented & Tested** (`6eecb57`, PR #51) |
-| **FR-10** | **Participant Check-In and Attendance Recording:** Allow an `ORGANIZER` to record attendance (`PRESENT` / `ABSENT`) for `ACTIVE` registrants of their own owned `PUBLISHED`/`CLOSED` event (`PATCH /api/events/:id/registrations/:regId/attendance`). | `ORGANIZER` | Sprint 3 (`F-08`) | **Contract Only** (`f-08-attendance-checkin.md`, PR #43; not yet implemented) |
-| **FR-11** | **Event Attendance Summary Report:** Provide an `ORGANIZER` with an aggregate summary (`GET /api/events/:id/summary`) for each owned event showing capacity, active/cancelled counts, `PRESENT`/`ABSENT`/`UNMARKED` counts, and `attendanceRate` (`presentCount / activeRegistrationsCount`). | `ORGANIZER` | Sprint 3 (`F-09`) | **Contract Only** (`f-09-attendance-summary.md`, PR #43; not yet implemented) |
+| **FR-07** | **Registration Cancellation:** Allow a `PARTICIPANT` to cancel their own `ACTIVE` registration (`POST /api/registrations/:id/cancel` -> `CANCELLED`) before the event starts (and before `registrationDeadline` if configured), releasing the seat back to available capacity and allowing re-registration (`AD-05`). | `PARTICIPANT` | Sprint 2 (`F-05`) | **Released on `main`** (`ad95bdc`, PR #45 -> PR #52) |
+| **FR-08** | **Registration Deadline Enforcement:** Allow an `ORGANIZER` to set an optional `registrationDeadline` (`<= startAt`) on an event and reject new registrations or cancellations submitted after that deadline (`409 Conflict`). | `ORGANIZER`, `PARTICIPANT` | Sprint 2 (`F-06`) | **Released on `main`** (`ad95bdc`, PR #45 -> PR #52) |
+| **FR-09** | **Event Details Editing, Closing, and Filtering:** Allow an `ORGANIZER` to edit event details (`PATCH /api/events/:id`) or close registration (`POST /api/events/:id/close` -> `CLOSED`), and allow users to search/filter published events by category (`WORKSHOP`, `SEMINAR`), keyword, and availability. | `ORGANIZER`, `PARTICIPANT` | Sprint 2 (`F-07`) | **Released on `main`** (`ad95bdc`, PR #51 -> PR #52) |
+| **FR-10** | **Participant Check-In and Attendance Recording:** Allow an `ORGANIZER` to record attendance (`PRESENT` / `ABSENT`) for `ACTIVE` registrants of their own owned `PUBLISHED`/`CLOSED` event (`PATCH /api/events/:id/registrations/:regId/attendance`). | `ORGANIZER` | Sprint 3 (`F-08`) | **Implemented บน `staging` `1eb3379`, CI ของ PR #54 (run `48276971398`) PASS, การยืนยันบน `main` ดู PDF Part D** |
+| **FR-11** | **Event Attendance Summary Report:** Provide an `ORGANIZER` with an aggregate summary (`GET /api/events/:id/summary`) for each owned event showing capacity, active/cancelled counts, `PRESENT`/`ABSENT`/`UNMARKED` counts, and `attendanceRate` (`presentCount / activeRegistrationsCount`). | `ORGANIZER` | Sprint 3 (`F-09`) | **Implemented บน `staging` `1eb3379`, CI ของ PR #54 (run `48276971398`) PASS, การยืนยันบน `main` ดู PDF Part D** |
 
 ---
 
@@ -110,3 +110,4 @@ The **Faculty Event Registration and Attendance System** provides an end-to-end 
 |---|---|---|---|
 | `v1.0` | 2026-11-09 | Pimchaya Suprateravarnit & Suphattra Kongsiriphat | Initial Sprint 1 Baseline SRS (`FR-01`–`FR-06`, `BR-01`–`BR-07`, `NFR-01`–`NFR-05`). |
 | `v2.0` | 2026-11-29 | Pimchaya Suprateravarnit & Suphattra Kongsiriphat | **Lab 7 CR (`BR-05 v2.0`):** Added half-open interval `[startAt, endAt)` schedule-overlap prevention, `409 SCHEDULE_CONFLICT` contract, same-user concurrent overlap serialization in `NFR-03`, and `scheduleConflict` indicator on `GET /api/events` (`FR-03`). |
+| `v3.0` | 2026-12-09 | Pimchaya Suprateravarnit | Synced baseline to `staging` `1eb3379` (`main` `ad95bdc`): updated `FR-07`–`FR-09` to released on `main`, and updated `FR-10`/`FR-11` to `Implemented` on `staging` `1eb3379` (PR `#54` CI `48276971398` PASS; `main` confirmation in Final PDF Part D). |

@@ -1,0 +1,20 @@
+
+> cpe334-event-registration-server@1.0.0 test
+> vitest run --no-file-parallelism tests/f09-attendance-summary.test.ts
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/Lenovo/Documents/midterm/cpe334-sprint3/server[39m
+
+ [31m❯[39m tests/f09-attendance-summary.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 609[2mms[22m[39m
+[31m   [31m×[31m F-09: Event Attendance Summary and Participation Rate Reporting[2m > [22mTEST-F09-01: returns zeroed summary and attendanceRate 0 when event has 0 registrations[90m 294[2mms[22m[31m[39m
+[31m     → expected 404 to be 200 // Object.is equality[39m
+[31m   [31m×[31m F-09: Event Attendance Summary and Participation Rate Reporting[2m > [22mTEST-F09-02: computes accurate counts and attendanceRate excluding CANCELLED and counting UNMARKED in denominator[90m 157[2mms[22m[31m[39m
+[31m     → expected 404 to be 200 // Object.is equality[39m
+[31m   [31m×[31m F-09: Event Attendance Summary and Participation Rate Reporting[2m > [22mTEST-F09-03: rejects non-owner Organizer B (403), PARTICIPANT (403), unauth (401), and unknown UUID (404)[90m 149[2mms[22m[31m[39m
+[31m     → expected 404 to be 403 // Object.is equality[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m   Start at [22m 18:53:22
+[2m   Duration [22m 2.02s[2m (transform 155ms, setup 0ms, collect 712ms, tests 609ms, environment 0ms, prepare 298ms)[22m
+
