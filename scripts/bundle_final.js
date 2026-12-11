@@ -434,7 +434,11 @@ ${excerptAccess}
 
 ## D.3 TDD RED -> GREEN Evidence Excerpts
 
+- **หมายเหตุ:** ล็อกต้นฉบับอยู่ใน \`docs/evidence/\` ใน PDF ตัดรหัสสีและแทน path เครื่องด้วย \`<repo>\`
+
 ### Sprint 2 \`F-05\` & \`F-06\` RED (\`572ee1f\`: 6 failed \`F-05\` + 5 failed \`F-06\` = 11 failing tests, matching Chain 2) -> GREEN (\`8be2a89\`: 44/44 server tests passed)
+
+- ผล \`44 passed\` ที่ \`8be2a89\` รวม \`f05-cancellation.test.ts\` (6 ข้อ) + \`f06-deadline.test.ts\` (5 ข้อ) ที่เป็น RED ที่ \`572ee1f\` (ร่วมกับชุด regression เดิมของ Sprint 1 จำนวน 33 ข้อ)
 
 \`\`\`text
 === F-05 RED (572ee1f — server/tests/f05-cancellation.test.ts: 6 failed) ===

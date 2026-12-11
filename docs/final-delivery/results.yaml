@@ -239,7 +239,8 @@ part_e:
 
 ai_use:
   pimchaya_tools:
-    - "Antigravity (Gemini/Claude models): ร่าง contract, โค้ด Sprint 2, สคริปต์ PDF bundler, ตรวจ diff/รีวิว"
-    - "ChatGPT (OpenAI): วางแผนแบ่งงาน, ตรวจ Draft PDF และเช็กข้อกำหนดกับโจทย์"
-  suphattra_tools: "[เพื่อนเติม: เครื่องมือ AI ที่ supa-gif173 ใช้]"
-  verified_by: "Pimchaya Suprateravarnit (@pimchayasupr-hash) ตรวจ diff, รัน/ตรวจผล test และ CI, และตรวจ PDF ในส่วนของตนเองด้วยตนเอง (ไม่รับรองแทนฝั่ง @supa-gif173)"
+    - "Antigravity (IDE agent): ร่าง contract, เขียนโค้ด Sprint 2, สคริปต์ PDF bundler, ซิงก์เอกสาร และช่วยตรวจ diff"
+    - "Claude (Anthropic, แชท): ที่ปรึกษา/ผู้รีวิว ใช้กับเกือบทุกงาน เช่น ตรวจรายงานของ Antigravity, ร่าง prompt และข้อความถึงเพื่อน, ตรวจ Draft PDF กับโจทย์, วางแผนวิดีโอ ไม่ได้เขียนไฟล์หรือโค้ดใน repo โดยตรง ผู้ใช้เป็นผู้ตัดสินใจและสั่งงานเอง"
+    - "ChatGPT (OpenAI): ใช้ 1 ครั้ง ร่างตารางเวลาแบ่งงาน Final"
+  suphattra_tools: "[เพื่อนเติม]"
+  verified_by: "Pimchaya Suprateravarnit (@pimchayasupr-hash) ตรวจ diff และตรวจผล CI ของ PR รวมถึงตรวจ Draft/Final PDF ด้วยตนเอง (ไม่รับรองแทนฝั่ง @supa-gif173)"
