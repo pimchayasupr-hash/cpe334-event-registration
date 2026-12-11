@@ -43,6 +43,9 @@ Copy `.env.example` to `.env` (gitignored; **never commit real passwords or conn
 | `PORT` | HTTP server listening port | `3000` |
 | `NODE_ENV` | Runtime mode (`development` / `production`) | `development` |
 | `DATABASE_URL` | PostgreSQL connection string | `postgresql://eventreg:eventreg@localhost:5432/eventreg?schema=public` |
+| `POSTGRES_USER` | Local Docker Compose PostgreSQL user | `eventreg` |
+| `POSTGRES_PASSWORD` | Local Docker Compose PostgreSQL password | `eventreg` |
+| `POSTGRES_DB` | Local Docker Compose PostgreSQL database name | `eventreg` |
 | `SEED_ORGANIZER_EMAIL` | Seeded organizer account email | `organizer@kmutt.ac.th` |
 | `SEED_ORGANIZER_PASSWORD` | Seeded organizer password (env-only) | `change-me-organizer` |
 | `SEED_PARTICIPANT_EMAIL` | Seeded participant account email | `participant@kmutt.ac.th` |
@@ -130,3 +133,4 @@ All schema changes are additive and tracked under `server/prisma/migrations/`:
 - **Sprint 2 Contracts:** [F-05](docs/sprints/sprint-2/f-05-registration-cancellation.md), [F-06](docs/sprints/sprint-2/f-06-registration-deadline.md), [F-07](docs/sprints/sprint-2/f-07-event-edit-close-filter.md)
 - **Sprint 3 Contracts:** [F-08](docs/sprints/sprint-3/f-08-attendance-checkin.md), [F-09](docs/sprints/sprint-3/f-09-attendance-summary.md)
 - **Labs & Operations:** [Deployment Guide](docs/labs/lab05/deployment.md) | [Lab 7 Impact Analysis](docs/labs/lab07/impact-analysis.md)
+- **Final Delivery PDF Bundler:** `npm run check:final` (checks remaining placeholders in `docs/final-delivery/results.yaml`) and `npm run build:final` (generates the self-contained Final Delivery PDF via `scripts/bundle_final.js`)
