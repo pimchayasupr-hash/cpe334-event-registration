@@ -304,4 +304,105 @@ describe('F-02: Event Creation, Publication, and Capacity Management', () => {
       .send({ capacity: 15 });
     expect(patchByB.status).toBe(403);
   });
+
+  // TEST-F02-08: Organizer event list access control, ownership isolation, DRAFT visibility, and activeRegistrationsCount
+  it('TEST-F02-08: GET /api/events/organizer/events enforces 401/403, isolates owner events including DRAFT, and returns activeRegistrationsCount', async () => {
+    // 1. Unauthenticated -> 401
+    const unauthRes = await request(app).get('/api/events/organizer/events');
+    expect(unauthRes.status).toBe(401);
+
+    // 2. PARTICIPANT -> 403
+    const partRes = await request(app)
+      .get('/api/events/organizer/events')
+      .set('Cookie', `sid=${participantSid}`);
+    expect(partRes.status).toBe(403);
+
+    // 3. Seed events for ORG-A (DRAFT + PUBLISHED with 1 ACTIVE & 1 CANCELLED reg) and ORG-B
+    const futureStart = new Date(Date.now() + 24 * 3600 * 1000);
+    const futureEnd = new Date(Date.now() + 26 * 3600 * 1000);
+
+    const orgADraft = await prisma.event.create({
+      data: {
+        title: 'Org A Draft',
+        description: 'Draft owned by A',
+        category: EventCategory.WORKSHOP,
+        location: 'Room A1',
+        startAt: futureStart,
+        endAt: futureEnd,
+        capacity: 10,
+        status: EventStatus.DRAFT,
+        organizerId: organizerAId,
+      },
+    });
+
+    const orgAPub = await prisma.event.create({
+      data: {
+        title: 'Org A Published',
+        description: 'Published owned by A',
+        category: EventCategory.SEMINAR,
+        location: 'Room A2',
+        startAt: futureStart,
+        endAt: futureEnd,
+        capacity: 5,
+        status: EventStatus.PUBLISHED,
+        organizerId: organizerAId,
+      },
+    });
+
+    const orgBDraft = await prisma.event.create({
+      data: {
+        title: 'Org B Draft',
+        description: 'Draft owned by B',
+        category: EventCategory.WORKSHOP,
+        location: 'Room B1',
+        startAt: futureStart,
+        endAt: futureEnd,
+        capacity: 8,
+        status: EventStatus.DRAFT,
+        organizerId: organizerBId,
+      },
+    });
+
+    const secondPart = await prisma.user.create({
+      data: { email: 'part2-orglist@kmutt.ac.th', name: 'Participant 2', passwordHash: 'hash', role: Role.PARTICIPANT },
+    });
+
+    await prisma.registration.create({
+      data: { eventId: orgAPub.id, userId: participantId, status: RegistrationStatus.ACTIVE },
+    });
+    await prisma.registration.create({
+      data: { eventId: orgAPub.id, userId: secondPart.id, status: RegistrationStatus.CANCELLED },
+    });
+
+    // 4. ORG-A sees only ORG-A's DRAFT & PUBLISHED events with accurate activeRegistrationsCount
+    const orgARes = await request(app)
+      .get('/api/events/organizer/events')
+      .set('Cookie', `sid=${organizerASid}`);
+    expect(orgARes.status).toBe(200);
+    expect(orgARes.body.events).toHaveLength(2);
+
+    const returnedDraft = orgARes.body.events.find((e: any) => e.id === orgADraft.id);
+    const returnedPub = orgARes.body.events.find((e: any) => e.id === orgAPub.id);
+    const leakedB = orgARes.body.events.find((e: any) => e.id === orgBDraft.id);
+
+    expect(returnedDraft).toBeDefined();
+    expect(returnedDraft.status).toBe(EventStatus.DRAFT);
+    expect(returnedDraft.activeRegistrationsCount).toBe(0);
+    expect(returnedDraft.remainingSeats).toBe(10);
+
+    expect(returnedPub).toBeDefined();
+    expect(returnedPub.status).toBe(EventStatus.PUBLISHED);
+    expect(returnedPub.activeRegistrationsCount).toBe(1);
+    expect(returnedPub.remainingSeats).toBe(4);
+
+    expect(leakedB).toBeUndefined();
+
+    // 5. ORG-B sees only ORG-B's event (not ORG-A's)
+    const orgBRes = await request(app)
+      .get('/api/events/organizer/events')
+      .set('Cookie', `sid=${organizerBSid}`);
+    expect(orgBRes.status).toBe(200);
+    expect(orgBRes.body.events).toHaveLength(1);
+    expect(orgBRes.body.events[0].id).toBe(orgBDraft.id);
+  });
 });

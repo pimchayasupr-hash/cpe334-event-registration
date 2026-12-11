@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { api } from './api';
+import { api, getActiveRegistrationsCount } from './api';
 import { User, EventItem, RegistrationItem, RosterResponse, EventSummary } from './types';
 import { getDemoCredentials, DemoRole } from './demoLogin';
 
@@ -9,6 +9,7 @@ const demoCredentials = getDemoCredentials(import.meta.env);
 export function App() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [events, setEvents] = useState<EventItem[]>([]);
+  const [organizerEvents, setOrganizerEvents] = useState<EventItem[]>([]);
   const [myRegistrations, setMyRegistrations] = useState<RegistrationItem[]>([]);
   const [activeTab, setActiveTab] = useState<'events' | 'my-registrations' | 'organizer'>('events');
   const [loading, setLoading] = useState<boolean>(true);
@@ -57,21 +58,12 @@ export function App() {
     }
   };
 
-  const refreshEvents = async (
-    overrideFilters?: {
-      category?: string;
-      q?: string;
-      availableOnly?: boolean;
-    },
-    targetTab?: 'events' | 'my-registrations' | 'organizer'
-  ) => {
+  const refreshEvents = async (overrideFilters?: {
+    category?: string;
+    q?: string;
+    availableOnly?: boolean;
+  }) => {
     try {
-      const effectiveTab = targetTab ?? activeTab;
-      if (effectiveTab === 'organizer') {
-        const data = await api.getOrganizerEvents();
-        setEvents(data);
-        return;
-      }
       const f = overrideFilters || {
         category: categoryFilter || undefined,
         q: searchQuery.trim() || undefined,
@@ -81,6 +73,15 @@ export function App() {
       setEvents(data);
     } catch (err: any) {
       console.error('Failed to load events:', err);
+    }
+  };
+
+  const refreshOrganizerEvents = async () => {
+    try {
+      const data = await api.getOrganizerEvents();
+      setOrganizerEvents(data);
+    } catch (err: any) {
+      console.error('Failed to load organizer events:', err);
     }
   };
 
@@ -96,7 +97,9 @@ export function App() {
   useEffect(() => {
     if (activeTab === 'my-registrations' && currentUser) {
       refreshMyRegistrations();
-    } else if (activeTab === 'events' || activeTab === 'organizer') {
+    } else if (activeTab === 'organizer' && currentUser?.role === 'ORGANIZER') {
+      refreshOrganizerEvents();
+    } else if (activeTab === 'events') {
       refreshEvents();
     }
   }, [activeTab, currentUser]);
@@ -111,10 +114,10 @@ export function App() {
       setSuccessMsg(`Welcome, ${res.user.name}!`);
       if (res.user.role === 'ORGANIZER') {
         setActiveTab('organizer');
-        refreshEvents(undefined, 'organizer');
+        refreshOrganizerEvents();
       } else {
         setActiveTab('events');
-        refreshEvents(undefined, 'events');
+        refreshEvents();
       }
     } catch (err: any) {
       setErrorMsg(err.message || 'Login failed');
@@ -131,10 +134,10 @@ export function App() {
       setSuccessMsg(`Logged in as ${res.user.name} (${res.user.role})`);
       if (role === 'ORGANIZER') {
         setActiveTab('organizer');
-        refreshEvents(undefined, 'organizer');
+        refreshOrganizerEvents();
       } else {
         setActiveTab('events');
-        refreshEvents(undefined, 'events');
+        refreshEvents();
       }
     } catch (err: any) {
       setErrorMsg(err.message || 'Quick login failed');
@@ -145,9 +148,10 @@ export function App() {
     try {
       await api.logout();
       setCurrentUser(null);
+      setOrganizerEvents([]);
+      setEvents([]);
       setActiveTab('events');
       setSuccessMsg('Logged out successfully');
-      refreshEvents(undefined, 'events');
     } catch (err: any) {
       setErrorMsg(err.message || 'Logout failed');
     }
@@ -205,7 +209,7 @@ export function App() {
       setNewEventStartAt('');
       setNewEventEndAt('');
       setNewEventDeadline('');
-      await refreshEvents(undefined, 'organizer');
+      await Promise.all([refreshOrganizerEvents(), refreshEvents()]);
     } catch (err: any) {
       setErrorMsg(err.message);
     }
@@ -216,7 +220,7 @@ export function App() {
     try {
       await api.publishEvent(eventId);
       setSuccessMsg('Event published successfully!');
-      await refreshEvents(undefined, 'organizer');
+      await Promise.all([refreshOrganizerEvents(), refreshEvents()]);
     } catch (err: any) {
       setErrorMsg(err.message);
     }
@@ -228,7 +232,7 @@ export function App() {
       await api.updateCapacity(eventId, editCapacityValue);
       setSuccessMsg('Capacity updated successfully!');
       setCapacityEditEventId(null);
-      await refreshEvents(undefined, 'organizer');
+      await Promise.all([refreshOrganizerEvents(), refreshEvents()]);
     } catch (err: any) {
       setErrorMsg(err.message);
     }
@@ -240,7 +244,7 @@ export function App() {
     try {
       await api.closeEvent(eventId);
       setSuccessMsg('Event registration closed.');
-      await refreshEvents(undefined, 'organizer');
+      await Promise.all([refreshOrganizerEvents(), refreshEvents()]);
     } catch (err: any) {
       setErrorMsg(err.message);
     }
@@ -432,7 +436,7 @@ export function App() {
                 {events
                   .filter((e) => e.status === 'PUBLISHED' || e.status === 'CLOSED' || currentUser?.role === 'ORGANIZER')
                   .map((evt) => {
-                    const activeCount = evt.activeRegistrationsCount ?? evt.activeRegistrations ?? evt._count?.registrations ?? 0;
+                    const activeCount = getActiveRegistrationsCount(evt);
                     const seatsLeft = evt.remainingSeats ?? Math.max(0, evt.capacity - activeCount);
                     const isFull = seatsLeft === 0;
                     const isDeadlinePassed = Boolean(
@@ -604,8 +608,8 @@ export function App() {
                   </tr>
                 </thead>
                 <tbody>
-                  {events.map((evt) => {
-                    const activeCount = evt.activeRegistrations ?? evt._count?.registrations ?? 0;
+                  {organizerEvents.map((evt) => {
+                    const activeCount = getActiveRegistrationsCount(evt);
                     return (
                       <tr key={evt.id}>
                         <td style={{ fontWeight: 600 }}>{evt.title}</td>

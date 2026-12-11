@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { api } from './api';
+import { api, getActiveRegistrationsCount } from './api';
 
 describe('Frontend Client Unit Tests', () => {
   afterEach(() => {
@@ -130,5 +130,27 @@ describe('Frontend Client Unit Tests', () => {
     expect(events).toHaveLength(2);
     expect(events[0].status).toBe('DRAFT');
     expect(mockFetch).toHaveBeenCalledWith('/api/events/organizer/events', expect.anything());
+  });
+
+  it('TEST-DEF-FINAL-01-02: getOrganizerEvents calls /api/events/organizer/events and resolves activeRegistrationsCount', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        events: [
+          { id: 'evt-draft', title: 'Draft Event', status: 'DRAFT', activeRegistrationsCount: 0 },
+          { id: 'evt-pub', title: 'Published Event', status: 'PUBLISHED', activeRegistrationsCount: 2 },
+        ],
+      }),
+    });
+    vi.stubGlobal('fetch', mockFetch);
+
+    const orgEvents = await api.getOrganizerEvents();
+    expect(mockFetch).toHaveBeenCalledWith('/api/events/organizer/events', expect.anything());
+    expect(orgEvents).toHaveLength(2);
+    expect(orgEvents[0].status).toBe('DRAFT');
+    expect(getActiveRegistrationsCount(orgEvents[1])).toBe(2);
+    expect(getActiveRegistrationsCount({ activeRegistrations: 4 })).toBe(4);
+    expect(getActiveRegistrationsCount({ _count: { registrations: 1 } })).toBe(1);
+    expect(getActiveRegistrationsCount({})).toBe(0);
   });
 });
