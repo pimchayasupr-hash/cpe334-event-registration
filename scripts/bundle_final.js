@@ -482,25 +482,25 @@ ${defectRows}
 
 | Debt Item | Impact | Priority | Next Action |
 |---|---|---|---|
-| No headless Playwright/Cypress E2E suite in CI for \`BR-05 v2.0\` and \`F-08\`/\`F-09\` UI | UI relies on Vitest API-client tests (\`8/8\`) + live browser verification | Medium | Add Playwright E2E if product continues post-course |
+| No headless Playwright/Cypress E2E suite in CI for \`BR-05 v2.0\` and \`F-08\`/\`F-09\` UI | UI relies on Vitest API-client tests (\`10/10\`) + live browser verification | Medium | Add Playwright E2E if product continues post-course |
 | In-memory \`scheduleConflict\` interval scan on \`GET /api/events\` | \`O(E * R)\` per participant fetch; fast for faculty scale (\`<= 500\` seats) | Low | Accepted for academic workshop scale |
 
 ### Known Limitations
 1. Single-role accounts (\`ORGANIZER\` or \`PARTICIPANT\`), no self-registration/password reset, no paid ticketing, no external email/SMS, and no waitlist per SRS §1.3 exclusions.
 2. \`LAB5-FIG-11-17\` Lab 5 resubmission confirmation remains open; non-UI banners remain excluded from Lab 6, D2, and Final Delivery PDF.
-3. Post-Sprint 3 re-test (\`UAT-FINAL-RETEST\`), Cloud SQL persistence before/after restart evidence, final immutable git tag, and demonstration video remain open until completed before submission.
+3. Post-Sprint 3 independent acceptance re-test (\`UAT-FINAL-RETEST\`) remains \`INCOMPLETE\` (developer self-verification on \`sdb3eb069-00005-mzd\` passed in \`FINAL-EXEC-01\`–\`03\`), and Part E demonstration video link is pending recording/upload before submission.
 
 ## D.6 Product Definition of Done (DoD) Review
 
 | DoD Criterion | Status | Evidence |
 |---|---|---|
-| Required behavior (\`F-01\`–\`F-09\` + \`BR-05 v2.0\`) on \`main\` | **Done** | \`main\` \`cc2bcf18\` (PRs \`#18\`, \`#40\`, \`#52\`, \`#58\`) |
-| Automated regression passing with 0 skipped/weakened tests on \`main\` | **Done (69/69 PASS)** | \`main\` \`cc2bcf18\` CI \`48506018014\` (job \`150013829351\`): \`61\` server + \`8\` client PASS, Docker build PASS |
-| Independent acceptance (Lab 6 UAT + post-change re-test) | **Lab 6 Accepted / Final re-test INCOMPLETE** | Team พวกพี่ชอบบิด Accepted on \`e6aad26\` / \`00003-8mx\`; \`UAT-FINAL-RETEST\` pending |
-| GCP Cloud Run deployment & Cloud SQL persistence verified on \`main\` | **Deployed / Persistence \`[เพื่อนเติม]\`** | \`Deploy demo\` \`48506018014\` SUCCESS -> \`sdb3eb069-00004-sxf\` + smoke PASS; persistence before/after \`[เพื่อนเติม]\` |
-| Self-contained documentation, README & zero-secret configuration | **In Progress** | \`README.md\` merged to \`staging\` (PR \`#55\`), \`docs/srs.md\` & \`system-sds.md\` \`v3.0\`, 0 secrets |
+| Required behavior (\`F-01\`–\`F-09\` + \`BR-05 v2.0\`) on \`main\` | **Done** | \`main\` \`v2.0.0-final\` (\`3e7d211\`, PRs \`#18\`, \`#40\`, \`#52\`, \`#58\`, \`#65\`) |
+| Automated regression passing with 0 skipped/weakened tests on \`main\` | **Done (72/72 PASS)** | \`main\` \`3e7d211\` CI \`48817237319\` (job \`150096102501\`): \`62\` server + \`10\` client PASS, Docker build PASS |
+| Independent acceptance (Lab 6 UAT + post-change re-test) | **Lab 6 Accepted / Final re-test INCOMPLETE** | Team พวกพี่ชอบบิด Accepted on \`e6aad26\` / \`00003-8mx\`; \`UAT-FINAL-RETEST\` disclosed as \`INCOMPLETE\` |
+| GCP Cloud Run deployment & Cloud SQL persistence verified on \`main\` | **Done** | \`Deploy demo\` \`48817237319\` SUCCESS -> \`sdb3eb069-00005-mzd\` + smoke PASS; persistence before/after redeploy & reload verified (\`FINAL-EXEC-01\`) |
+| Self-contained documentation, README & zero-secret configuration | **Done** | \`README.md\` on \`main\` (PR \`#55\` -> \`#65\`), \`docs/srs.md\` & \`system-sds.md\` \`v3.0\`, 0 secrets |
 
-## D.7 GCP Deployment & Durable Persistence Verification (\`เพื่อนเติม\`)
+## D.7 GCP Deployment & Durable Persistence Verification
 
 - **Pipeline & Migration Run:** ${data.part_d?.gcp_deployment?.pipeline_status}
 - **Post-Deployment Smoke Output:** ${data.part_d?.gcp_deployment?.smoke_output}
