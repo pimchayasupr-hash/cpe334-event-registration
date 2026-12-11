@@ -114,10 +114,11 @@ export function App() {
       setSuccessMsg(`Welcome, ${res.user.name}!`);
       if (res.user.role === 'ORGANIZER') {
         setActiveTab('organizer');
+        refreshOrganizerEvents();
       } else {
         setActiveTab('events');
+        refreshEvents();
       }
-      refreshEvents();
     } catch (err: any) {
       setErrorMsg(err.message || 'Login failed');
     }
@@ -133,10 +134,11 @@ export function App() {
       setSuccessMsg(`Logged in as ${res.user.name} (${res.user.role})`);
       if (role === 'ORGANIZER') {
         setActiveTab('organizer');
+        refreshOrganizerEvents();
       } else {
         setActiveTab('events');
+        refreshEvents();
       }
-      refreshEvents();
     } catch (err: any) {
       setErrorMsg(err.message || 'Quick login failed');
     }
@@ -147,9 +149,9 @@ export function App() {
       await api.logout();
       setCurrentUser(null);
       setOrganizerEvents([]);
+      setEvents([]);
       setActiveTab('events');
       setSuccessMsg('Logged out successfully');
-      refreshEvents();
     } catch (err: any) {
       setErrorMsg(err.message || 'Logout failed');
     }

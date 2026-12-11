@@ -380,8 +380,8 @@ ${chainBlocks}
 
 | Member | Authored Issues & PRs (Verified via \`gh\`) | Reviewed & Approved PRs (Verified via \`gh\`) | Primary Final Delivery Scope |
 |---|---|---|---|
-| **Pimchaya Suprateravarnit** (\`@pimchayasupr-hash\`, \`67070505223\`) | **23 Issues** (\`#1\`–\`#50\`, \`#56\`); **20 Merged PRs** (Sprint 1 docs/contracts \`#2,#4,#6,#8,#10,#12,#14\`, Lab 5 \`#24,#25,#26,#32,#36,#37,#40\`, Lab 6 \`#33\`, D2/Sprint 2 \`#43,#45,#49,#51,#53\`) + \`#34\` ruleset test | Approved teammate PRs \`#16\`, \`#17\`, \`#18\` (\`main\`), \`#38\` (\`main\`), \`#39\`, \`#47\` (Lab 7), \`#52\` (\`main\`), \`#54\` (Sprint 3 \`F-08\`/\`F-09\`), \`#55\` (README/Part D draft) | Sprint 2 code (\`F-05\`–\`F-07\`), Issue cleanup, Lab 6 UAT, System SDS Sprint 3 alignment, Final PDF Parts A–C & non-GCP Part D, PR reviews |
-| **Suphattra Kongsiriphat** (\`@supa-gif173\`, \`67070505228\`) | **Issue \`#41\`** (Lab 7); **Merged PRs** \`#16\` (System SDS), \`#17\` (Sprint 1 full-stack), \`#18\` (\`main\`), \`#38\` (\`main\`), \`#39\` (deploy migration fix), \`#47\` (Lab 7 \`BR-05 v2.0\`), \`#52\` (\`main\`), \`#54\` (Sprint 3 \`F-08\`/\`F-09\`) + open PR \`#55\` | Approved teammate PRs \`#2\`–\`#14\`, \`#24\`–\`#26\`, \`#32\`–\`#34\`, \`#36\`, \`#37\`, \`#40\`, \`#43\`, \`#45\`, \`#49\`, \`#51\`, \`#53\` | Sprint 1 & Sprint 3 (\`F-08\`/\`F-09\`) code, Lab 7 CR, GCP Cloud Run/SQL/WIF/Secret Manager deployment & evidence, YouTube video & LEB2 upload |
+| **Pimchaya Suprateravarnit** (\`@pimchayasupr-hash\`, \`67070505223\`) | **24 Issues** (\`#1\`–\`#50\`, \`#56\`); **22 Merged PRs** (Sprint 1 \`#2,#4,#6,#8,#10,#12,#14\`, Lab 5 \`#24,#25,#26,#32,#36,#37,#40\`, Lab 6 \`#33\`, D2/Sprint 2 \`#43,#45,#49,#51,#53\`, Final \`#57,#60\`) + \`#34\` ruleset test | Approved teammate PRs \`#16\`, \`#17\`, \`#18\` (\`main\`), \`#38\` (\`main\`), \`#39\`, \`#47\` (Lab 7), \`#52\` (\`main\`), \`#54\` (Sprint 3 \`F-08\`/\`F-09\`), \`#55\` (README), \`#58\` (\`main\`) | Sprint 2 code (\`F-05\`–\`F-07\`), Issue cleanup, Lab 6 UAT, Part C docs sync, Final PDF Parts A–C & non-GCP Part D, PR reviews |
+| **Suphattra Kongsiriphat** (\`@supa-gif173\`, \`67070505228\`) | **Issue \`#41\`** (Lab 7); **10 Merged PRs** (\`#16\` System SDS, \`#17\` Sprint 1 full-stack, \`#18\` \`main\`, \`#38\` \`main\`, \`#39\` deploy fix, \`#47\` Lab 7 \`BR-05 v2.0\`, \`#52\` \`main\`, \`#54\` Sprint 3 \`F-08\`/\`F-09\`, \`#55\` README, \`#58\` \`main\`) | Approved teammate PRs \`#2\`–\`#14\`, \`#24\`–\`#26\`, \`#32\`–\`#34\`, \`#36\`, \`#37\`, \`#40\`, \`#43\`, \`#45\`, \`#49\`, \`#51\`, \`#53\`, \`#57\`, \`#60\` | Sprint 1 & Sprint 3 (\`F-08\`/\`F-09\`) code, Lab 7 CR, GCP Cloud Run/SQL/WIF/Secret Manager deployment & evidence, YouTube video & LEB2 upload |
 
 *(Note: Commit \`ba718a4\` in Lab 5 \`docs/labs/lab05/\` appears under \`Tantiyawat Chansiri\` in raw \`git log\` and is intentionally left unmapped pending verification — no history rewriting performed.)*
 
@@ -488,18 +488,17 @@ ${defectRows}
 ### Known Limitations
 1. Single-role accounts (\`ORGANIZER\` or \`PARTICIPANT\`), no self-registration/password reset, no paid ticketing, no external email/SMS, and no waitlist per SRS §1.3 exclusions.
 2. \`LAB5-FIG-11-17\` Lab 5 resubmission confirmation remains open; non-UI banners remain excluded from Lab 6, D2, and Final Delivery PDF.
-3. Until the Final Release PR merges \`staging\` (\`1eb3379\`) into \`main\` and deploys to GCP, \`FR-10\`/\`FR-11\` and GCP deployment evidence remain pending final \`main\` verification.
+3. Post-Sprint 3 re-test (\`UAT-FINAL-RETEST\`), Cloud SQL persistence before/after restart evidence, final immutable git tag, and demonstration video remain open until completed before submission.
 
 ## D.6 Product Definition of Done (DoD) Review
 
 | DoD Criterion | Status | Evidence |
 |---|---|---|
-| Required behavior (\`F-01\`–\`F-07\` + \`BR-05 v2.0\`) on \`main\` | **Done** | \`main\` \`ad95bdc\` (PRs \`#18\`, \`#40\`, \`#52\`) |
-| Sprint 3 behavior (\`F-08\`, \`F-09\`) implemented, reviewed & merged | **On \`staging\` (Pending \`main\`)** | PR \`#54\` (\`682e1ade\` -> \`staging\` \`1eb3379\`) |
-| Automated regression passing with 0 skipped/weakened tests on final \`main\` | **Pending final \`main\` CI** | Pre-main CI \`48276971398\`: \`61\` server + \`8\` client = \`69/69\` PASS |
-| Independent acceptance (Lab 6 UAT + post-change re-test) | **Lab 6 Accepted / Final re-test pending** | Team พวกพี่ชอบบิด Accepted on \`e6aad26\` / \`00003-8mx\` |
-| GCP Cloud Run deployment & Cloud SQL persistence verified on final \`main\` | **\`[เพื่อนเติม]\`** | Pending Final Release PR + \`Deploy demo\` run |
-| Self-contained documentation, README & zero-secret configuration | **In Progress** | \`docs/system-sds.md\` v3.0, PR \`#55\` README approved, 0 secrets |
+| Required behavior (\`F-01\`–\`F-09\` + \`BR-05 v2.0\`) on \`main\` | **Done** | \`main\` \`cc2bcf18\` (PRs \`#18\`, \`#40\`, \`#52\`, \`#58\`) |
+| Automated regression passing with 0 skipped/weakened tests on \`main\` | **Done (69/69 PASS)** | \`main\` \`cc2bcf18\` CI \`48506018014\` (job \`150013829351\`): \`61\` server + \`8\` client PASS, Docker build PASS |
+| Independent acceptance (Lab 6 UAT + post-change re-test) | **Lab 6 Accepted / Final re-test INCOMPLETE** | Team พวกพี่ชอบบิด Accepted on \`e6aad26\` / \`00003-8mx\`; \`UAT-FINAL-RETEST\` pending |
+| GCP Cloud Run deployment & Cloud SQL persistence verified on \`main\` | **Deployed / Persistence \`[เพื่อนเติม]\`** | \`Deploy demo\` \`48506018014\` SUCCESS -> \`sdb3eb069-00004-sxf\` + smoke PASS; persistence before/after \`[เพื่อนเติม]\` |
+| Self-contained documentation, README & zero-secret configuration | **In Progress** | \`README.md\` merged to \`staging\` (PR \`#55\`), \`docs/srs.md\` & \`system-sds.md\` \`v3.0\`, 0 secrets |
 
 ## D.7 GCP Deployment & Durable Persistence Verification (\`เพื่อนเติม\`)
 

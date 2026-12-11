@@ -11,6 +11,7 @@ describe('Frontend Client Unit Tests', () => {
     expect(typeof api.getMe).toBe('function');
     expect(typeof api.logout).toBe('function');
     expect(typeof api.getEvents).toBe('function');
+    expect(typeof api.getOrganizerEvents).toBe('function');
     expect(typeof api.createEvent).toBe('function');
     expect(typeof api.publishEvent).toBe('function');
     expect(typeof api.updateCapacity).toBe('function');
@@ -111,6 +112,24 @@ describe('Frontend Client Unit Tests', () => {
     const summary = await api.getEventSummary('evt-1');
     expect(summary.attendanceRate).toBe(66.67);
     expect(mockFetch).toHaveBeenCalledWith('/api/events/evt-1/summary', expect.anything());
+  });
+
+  it('TEST-F02-UI-ORG: getOrganizerEvents calls GET /api/events/organizer/events to include DRAFT events', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        events: [
+          { id: 'evt-draft', title: 'Draft Workshop', status: 'DRAFT', capacity: 10 },
+          { id: 'evt-pub', title: 'Published Seminar', status: 'PUBLISHED', capacity: 20 },
+        ],
+      }),
+    });
+    vi.stubGlobal('fetch', mockFetch);
+
+    const events = await api.getOrganizerEvents();
+    expect(events).toHaveLength(2);
+    expect(events[0].status).toBe('DRAFT');
+    expect(mockFetch).toHaveBeenCalledWith('/api/events/organizer/events', expect.anything());
   });
 
   it('TEST-DEF-FINAL-01-02: getOrganizerEvents calls /api/events/organizer/events and resolves activeRegistrationsCount', async () => {
