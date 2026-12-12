@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import os from 'node:os';
+import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
@@ -338,10 +340,10 @@ function buildMarkdown(data, tocPages) {
 | Rubric Part / Section | Title | Points | Page | Evidence / Reference IDs |
 |---|---|---:|---|---|
 | **Part A** | Final Working Product & Program Demonstrations | 35 | ${p('Part A')} | \`F-01\`–\`F-09\`, \`FINAL-EXEC-01\`–\`03\` |
-| **Part B** | Engineering Process, Selected Issue/PR Chains & Team Contributions | 15 | ${p('Part B')} | PRs \`#2\`–\`#55\`, Chains 1–3, AI-Use |
+| **Part B** | Engineering Process, Selected Issue/PR Chains & Team Contributions | 15 | ${p('Part B')} | PRs \`#2\`–\`#65\`, Chains 1–3, AI-Use |
 | **Part C** | Final Requirements & Verification Traceability (Summary + Page Map) | 20 | ${p('Part C')} | \`FR-01\`–\`11\`, \`BR-01\`–\`07\`, \`NFR-01\`–\`05\` |
 | **Part D** | Final QA, Automated Tests, UAT, Defect/Debt, DoD & Deployment | 20 | ${p('Part D')} | CI Output, Excerpts, TDD, UAT, GCP |
-| **Part E** | Demonstration Video Index & YouTube Access | 10 | ${p('Part E')} | YouTube Link (\`เพื่อนเติม\`), Timestamps |
+| **Part E** | Demonstration Video Index & YouTube Access | 10 | ${p('Part E')} | YouTube (\`youtu.be/sZdb0TmFxpg\`), Timestamps |
 | **Appendix 1** | Final Software Requirements Specification (\`docs/srs.md\`) | — | ${p('App 1')} | \`FR-01\`–\`11\`, \`BR-01\`–\`07\`, \`NFR-01\`–\`05\` |
 | **Appendix 2** | Complete Feature Inventory (\`docs/features.md\`) | — | ${p('App 2')} | \`F-01\`–\`F-09\` |
 | **Appendix 3** | System-Level Software Design Specification (\`docs/system-sds.md\`) | — | ${p('App 3')} | ERD, Access Matrix, Locking, Cloud |
@@ -380,15 +382,15 @@ ${chainBlocks}
 
 | Member | Authored Issues & PRs (Verified via \`gh\`) | Reviewed & Approved PRs (Verified via \`gh\`) | Primary Final Delivery Scope |
 |---|---|---|---|
-| **Pimchaya Suprateravarnit** (\`@pimchayasupr-hash\`, \`67070505223\`) | **24 Issues** (\`#1\`–\`#50\`, \`#56\`); **22 Merged PRs** (Sprint 1 \`#2,#4,#6,#8,#10,#12,#14\`, Lab 5 \`#24,#25,#26,#32,#36,#37,#40\`, Lab 6 \`#33\`, D2/Sprint 2 \`#43,#45,#49,#51,#53\`, Final \`#57,#60\`) + \`#34\` ruleset test | Approved teammate PRs \`#16\`, \`#17\`, \`#18\` (\`main\`), \`#38\` (\`main\`), \`#39\`, \`#47\` (Lab 7), \`#52\` (\`main\`), \`#54\` (Sprint 3 \`F-08\`/\`F-09\`), \`#55\` (README), \`#58\` (\`main\`) | Sprint 2 code (\`F-05\`–\`F-07\`), Issue cleanup, Lab 6 UAT, Part C docs sync, Final PDF Parts A–C & non-GCP Part D, PR reviews |
-| **Suphattra Kongsiriphat** (\`@supa-gif173\`, \`67070505228\`) | **Issue \`#41\`** (Lab 7); **10 Merged PRs** (\`#16\` System SDS, \`#17\` Sprint 1 full-stack, \`#18\` \`main\`, \`#38\` \`main\`, \`#39\` deploy fix, \`#47\` Lab 7 \`BR-05 v2.0\`, \`#52\` \`main\`, \`#54\` Sprint 3 \`F-08\`/\`F-09\`, \`#55\` README, \`#58\` \`main\`) | Approved teammate PRs \`#2\`–\`#14\`, \`#24\`–\`#26\`, \`#32\`–\`#34\`, \`#36\`, \`#37\`, \`#40\`, \`#43\`, \`#45\`, \`#49\`, \`#51\`, \`#53\`, \`#57\`, \`#60\` | Sprint 1 & Sprint 3 (\`F-08\`/\`F-09\`) code, Lab 7 CR, GCP Cloud Run/SQL/WIF/Secret Manager deployment & evidence, YouTube video & LEB2 upload |
+| **Pimchaya Suprateravanit** (\`@pimchayasupr-hash\`, \`67070505223\`) | **25 Issues** (\`#1\`–\`#50\`, \`#56\`, \`#62\`); **24 Merged PRs** (Sprint 1 \`#2,#4,#6,#8,#10,#12,#14\`, Lab 5 \`#24,#25,#26,#32,#36,#37,#40\`, Lab 6 \`#33\`, D2/Sprint 2 \`#43,#45,#49,#51,#53\`, Final \`#57,#60,#61,#63\`) + \`#34\` ruleset test | Approved teammate PRs \`#16\`, \`#17\`, \`#18\` (\`main\`), \`#38\` (\`main\`), \`#39\`, \`#47\` (Lab 7), \`#52\` (\`main\`), \`#54\` (Sprint 3 \`F-08\`/\`F-09\`), \`#55\` (README), \`#58\` (\`main\`), \`#64\`, \`#65\` (\`main\`) | Sprint 2 code (\`F-05\`–\`F-07\`), Issue \`#62\` UI/backend fix (\`#63\`), Lab 6 UAT, Part C docs sync, Final PDF bundler & Parts A–D, pair demo video, PR reviews |
+| **Supattra Kongsiripat** (\`@supa-gif173\`, \`67070505228\`) | **Issue \`#41\`** (Lab 7); **12 Merged PRs** (\`#16\` System SDS, \`#17\` Sprint 1 full-stack, \`#18\` \`main\`, \`#38\` \`main\`, \`#39\` deploy fix, \`#47\` Lab 7 \`BR-05 v2.0\`, \`#52\` \`main\`, \`#54\` Sprint 3 \`F-08\`/\`F-09\`, \`#55\` README, \`#58\` \`main\`, \`#64\` UI fix, \`#65\` \`main\` Final Release) | Approved teammate PRs \`#2\`–\`#14\`, \`#24\`–\`#26\`, \`#32\`–\`#34\`, \`#36\`, \`#37\`, \`#40\`, \`#43\`, \`#45\`, \`#49\`, \`#51\`, \`#53\`, \`#57\`, \`#60\`, \`#61\`, \`#63\` | Sprint 1 & Sprint 3 (\`F-08\`/\`F-09\`) code, Lab 7 CR, README, GCP Cloud Run/SQL/WIF/Secret Manager deployment & live evidence (\`FINAL-EXEC-01\`–\`03\`), pair demo video & LEB2 upload |
 
 *(Note: Commit \`ba718a4\` in Lab 5 \`docs/labs/lab05/\` appears under \`Tantiyawat Chansiri\` in raw \`git log\` and is intentionally left unmapped pending verification — no history rewriting performed.)*
 
 ## B.4 AI-Use Declaration
 
 ${aiPimchayaBullets}
-- **Suphattra (\`@supa-gif173\`):** ${data.ai_use?.suphattra_tools}
+- **Supattra (\`@supa-gif173\`):** ${data.ai_use?.suphattra_tools}
 - **Verification Scope:** ${data.ai_use?.verified_by}
 
 <div class="page-break"></div>
@@ -482,25 +484,25 @@ ${defectRows}
 
 | Debt Item | Impact | Priority | Next Action |
 |---|---|---|---|
-| No headless Playwright/Cypress E2E suite in CI for \`BR-05 v2.0\` and \`F-08\`/\`F-09\` UI | UI relies on Vitest API-client tests (\`8/8\`) + live browser verification | Medium | Add Playwright E2E if product continues post-course |
+| No headless Playwright/Cypress E2E suite in CI for \`BR-05 v2.0\` and \`F-08\`/\`F-09\` UI | UI relies on Vitest API-client tests (\`10/10\`) + live browser verification | Medium | Add Playwright E2E if product continues post-course |
 | In-memory \`scheduleConflict\` interval scan on \`GET /api/events\` | \`O(E * R)\` per participant fetch; fast for faculty scale (\`<= 500\` seats) | Low | Accepted for academic workshop scale |
 
 ### Known Limitations
 1. Single-role accounts (\`ORGANIZER\` or \`PARTICIPANT\`), no self-registration/password reset, no paid ticketing, no external email/SMS, and no waitlist per SRS §1.3 exclusions.
 2. \`LAB5-FIG-11-17\` Lab 5 resubmission confirmation remains open; non-UI banners remain excluded from Lab 6, D2, and Final Delivery PDF.
-3. Post-Sprint 3 re-test (\`UAT-FINAL-RETEST\`), Cloud SQL persistence before/after restart evidence, final immutable git tag, and demonstration video remain open until completed before submission.
+3. Post-Sprint 3 independent acceptance re-test (\`UAT-FINAL-RETEST\`) remains \`INCOMPLETE\` (developer self-verification on \`sdb3eb069-00005-mzd\` passed in \`FINAL-EXEC-01\`–\`03\`).
 
 ## D.6 Product Definition of Done (DoD) Review
 
 | DoD Criterion | Status | Evidence |
 |---|---|---|
-| Required behavior (\`F-01\`–\`F-09\` + \`BR-05 v2.0\`) on \`main\` | **Done** | \`main\` \`cc2bcf18\` (PRs \`#18\`, \`#40\`, \`#52\`, \`#58\`) |
-| Automated regression passing with 0 skipped/weakened tests on \`main\` | **Done (69/69 PASS)** | \`main\` \`cc2bcf18\` CI \`48506018014\` (job \`150013829351\`): \`61\` server + \`8\` client PASS, Docker build PASS |
-| Independent acceptance (Lab 6 UAT + post-change re-test) | **Lab 6 Accepted / Final re-test INCOMPLETE** | Team พวกพี่ชอบบิด Accepted on \`e6aad26\` / \`00003-8mx\`; \`UAT-FINAL-RETEST\` pending |
-| GCP Cloud Run deployment & Cloud SQL persistence verified on \`main\` | **Deployed / Persistence \`[เพื่อนเติม]\`** | \`Deploy demo\` \`48506018014\` SUCCESS -> \`sdb3eb069-00004-sxf\` + smoke PASS; persistence before/after \`[เพื่อนเติม]\` |
-| Self-contained documentation, README & zero-secret configuration | **In Progress** | \`README.md\` merged to \`staging\` (PR \`#55\`), \`docs/srs.md\` & \`system-sds.md\` \`v3.0\`, 0 secrets |
+| Required behavior (\`F-01\`–\`F-09\` + \`BR-05 v2.0\`) on \`main\` | **Done** | \`main\` \`v2.0.0-final\` (\`3e7d211\`, PRs \`#18\`, \`#40\`, \`#52\`, \`#58\`, \`#65\`) |
+| Automated regression passing with 0 skipped/weakened tests on \`main\` | **Done (72/72 PASS)** | \`main\` \`3e7d211\` CI \`48817237319\` (job \`150096102501\`): \`62\` server + \`10\` client PASS, Docker build PASS |
+| Independent acceptance (Lab 6 UAT + post-change re-test) | **Lab 6 Accepted / Final re-test INCOMPLETE** | Team พวกพี่ชอบบิด Accepted on \`e6aad26\` / \`00003-8mx\`; \`UAT-FINAL-RETEST\` disclosed as \`INCOMPLETE\` |
+| GCP Cloud Run deployment & Cloud SQL persistence verified on \`main\` | **Done** | \`Deploy demo\` \`48817237319\` SUCCESS -> \`sdb3eb069-00005-mzd\` + smoke PASS; persistence before/after redeploy & reload verified (\`FINAL-EXEC-01\`) |
+| Self-contained documentation, README & zero-secret configuration | **Done** | \`README.md\` on \`main\` (PR \`#55\` -> \`#65\`), \`docs/srs.md\` & \`system-sds.md\` \`v3.0\`, 0 secrets |
 
-## D.7 GCP Deployment & Durable Persistence Verification (\`เพื่อนเติม\`)
+## D.7 GCP Deployment & Durable Persistence Verification
 
 - **Pipeline & Migration Run:** ${data.part_d?.gcp_deployment?.pipeline_status}
 - **Post-Deployment Smoke Output:** ${data.part_d?.gcp_deployment?.smoke_output}
@@ -565,9 +567,33 @@ ${contracts}
   return { headerHtml, bodyMd };
 }
 
+function extractPdfPagesText(pdfPath) {
+  try {
+    const txt = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8' });
+    return txt.split('\f');
+  } catch {
+    const pyScript = `
+import sys
+p = sys.argv[1]
+try:
+  import fitz
+  doc = fitz.open(p)
+  print("\\f".join(page.get_text() for page in doc) + "\\f")
+except Exception:
+  from pypdf import PdfReader
+  r = PdfReader(p)
+  print("\\f".join((page.extract_text() or "") for page in r.pages) + "\\f")
+`;
+    const txt = execFileSync('python', ['-c', pyScript, pdfPath], {
+      encoding: 'utf8',
+      maxBuffer: 20 * 1024 * 1024,
+    });
+    return txt.split('\f');
+  }
+}
+
 function detectPageNumbers(pdfPath) {
-  const txt = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8' });
-  const pages = txt.split('\f');
+  const pages = extractPdfPagesText(pdfPath);
   const targets = {
     'Part A': /^Part A — Final Working Product/m,
     'Part B': /^Part B — Engineering Process/m,
@@ -597,6 +623,10 @@ function findChrome() {
   const candidates = [
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     '/Applications/Chromium.app/Contents/Chromium',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
   ];
   return candidates.find((c) => fs.existsSync(c));
 }
@@ -656,7 +686,10 @@ ${banner}
 ${headerHtml}
 ${bodyHtml}
 </body>
-</html>`;
+</html>`
+    .replace(/Pimchaya Suprateravarnit/g, 'Pimchaya Suprateravanit')
+    .replace(/Suphattra Kongsiriphat/g, 'Supattra Kongsiripat')
+    .replace(/Suphattra/g, 'Supattra');
 }
 
 function main() {
@@ -690,29 +723,31 @@ function main() {
   const htmlPath = path.join(finalDir, 'final_delivery_full_submission.html');
   const pdfPath = path.join(finalDir, data.pdf_filename || 'final_delivery_sec131_ยอดนักบิด.pdf');
 
+  const htmlUrl = pathToFileURL(htmlPath).href;
+  const chromeArgs = (outPdf) => {
+    const args = [
+      process.platform === 'win32' ? '--headless=new' : '--headless',
+      '--disable-gpu',
+      '--no-sandbox',
+      `--print-to-pdf=${outPdf}`,
+      '--no-pdf-header-footer',
+    ];
+    if (process.platform === 'win32') {
+      args.push(`--user-data-dir=${path.join(os.tmpdir(), 'cpe334-final-pdf-profile')}`);
+    }
+    args.push(htmlUrl);
+    return args;
+  };
+
   // Pass 1: render to detect real TOC page numbers
   fs.writeFileSync(htmlPath, renderHtml(data, null, missingCount, partnerCount));
-  execFileSync(chrome, [
-    '--headless',
-    '--disable-gpu',
-    '--no-sandbox',
-    `--print-to-pdf=${pdfPath}`,
-    '--no-pdf-header-footer',
-    `file://${htmlPath}`,
-  ]);
+  execFileSync(chrome, chromeArgs(pdfPath));
 
   const { found: tocPages, totalPages } = detectPageNumbers(pdfPath);
 
   // Pass 2: render final HTML + PDF with exact TOC page numbers
   fs.writeFileSync(htmlPath, renderHtml(data, tocPages, missingCount, partnerCount));
-  execFileSync(chrome, [
-    '--headless',
-    '--disable-gpu',
-    '--no-sandbox',
-    `--print-to-pdf=${pdfPath}`,
-    '--no-pdf-header-footer',
-    `file://${htmlPath}`,
-  ]);
+  execFileSync(chrome, chromeArgs(pdfPath));
 
   console.log(`Generated HTML: ${htmlPath}`);
   console.log(`Generated PDF : ${pdfPath} (${totalPages} pages)`);
