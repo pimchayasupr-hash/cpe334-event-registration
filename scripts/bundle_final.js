@@ -382,15 +382,15 @@ ${chainBlocks}
 
 | Member | Authored Issues & PRs (Verified via \`gh\`) | Reviewed & Approved PRs (Verified via \`gh\`) | Primary Final Delivery Scope |
 |---|---|---|---|
-| **Pimchaya Suprateravarnit** (\`@pimchayasupr-hash\`, \`67070505223\`) | **25 Issues** (\`#1\`–\`#50\`, \`#56\`, \`#62\`); **24 Merged PRs** (Sprint 1 \`#2,#4,#6,#8,#10,#12,#14\`, Lab 5 \`#24,#25,#26,#32,#36,#37,#40\`, Lab 6 \`#33\`, D2/Sprint 2 \`#43,#45,#49,#51,#53\`, Final \`#57,#60,#61,#63\`) + \`#34\` ruleset test | Approved teammate PRs \`#16\`, \`#17\`, \`#18\` (\`main\`), \`#38\` (\`main\`), \`#39\`, \`#47\` (Lab 7), \`#52\` (\`main\`), \`#54\` (Sprint 3 \`F-08\`/\`F-09\`), \`#55\` (README), \`#58\` (\`main\`), \`#64\`, \`#65\` (\`main\`) | Sprint 2 code (\`F-05\`–\`F-07\`), Issue \`#62\` UI/backend fix (\`#63\`), Lab 6 UAT, Part C docs sync, Final PDF bundler & Parts A–D, pair demo video, PR reviews |
-| **Suphattra Kongsiriphat** (\`@supa-gif173\`, \`67070505228\`) | **Issue \`#41\`** (Lab 7); **12 Merged PRs** (\`#16\` System SDS, \`#17\` Sprint 1 full-stack, \`#18\` \`main\`, \`#38\` \`main\`, \`#39\` deploy fix, \`#47\` Lab 7 \`BR-05 v2.0\`, \`#52\` \`main\`, \`#54\` Sprint 3 \`F-08\`/\`F-09\`, \`#55\` README, \`#58\` \`main\`, \`#64\` UI fix, \`#65\` \`main\` Final Release) | Approved teammate PRs \`#2\`–\`#14\`, \`#24\`–\`#26\`, \`#32\`–\`#34\`, \`#36\`, \`#37\`, \`#40\`, \`#43\`, \`#45\`, \`#49\`, \`#51\`, \`#53\`, \`#57\`, \`#60\`, \`#61\`, \`#63\` | Sprint 1 & Sprint 3 (\`F-08\`/\`F-09\`) code, Lab 7 CR, README, GCP Cloud Run/SQL/WIF/Secret Manager deployment & live evidence (\`FINAL-EXEC-01\`–\`03\`), pair demo video & LEB2 upload |
+| **Pimchaya Suprateravanit** (\`@pimchayasupr-hash\`, \`67070505223\`) | **25 Issues** (\`#1\`–\`#50\`, \`#56\`, \`#62\`); **24 Merged PRs** (Sprint 1 \`#2,#4,#6,#8,#10,#12,#14\`, Lab 5 \`#24,#25,#26,#32,#36,#37,#40\`, Lab 6 \`#33\`, D2/Sprint 2 \`#43,#45,#49,#51,#53\`, Final \`#57,#60,#61,#63\`) + \`#34\` ruleset test | Approved teammate PRs \`#16\`, \`#17\`, \`#18\` (\`main\`), \`#38\` (\`main\`), \`#39\`, \`#47\` (Lab 7), \`#52\` (\`main\`), \`#54\` (Sprint 3 \`F-08\`/\`F-09\`), \`#55\` (README), \`#58\` (\`main\`), \`#64\`, \`#65\` (\`main\`) | Sprint 2 code (\`F-05\`–\`F-07\`), Issue \`#62\` UI/backend fix (\`#63\`), Lab 6 UAT, Part C docs sync, Final PDF bundler & Parts A–D, pair demo video, PR reviews |
+| **Supattra Kongsiripat** (\`@supa-gif173\`, \`67070505228\`) | **Issue \`#41\`** (Lab 7); **12 Merged PRs** (\`#16\` System SDS, \`#17\` Sprint 1 full-stack, \`#18\` \`main\`, \`#38\` \`main\`, \`#39\` deploy fix, \`#47\` Lab 7 \`BR-05 v2.0\`, \`#52\` \`main\`, \`#54\` Sprint 3 \`F-08\`/\`F-09\`, \`#55\` README, \`#58\` \`main\`, \`#64\` UI fix, \`#65\` \`main\` Final Release) | Approved teammate PRs \`#2\`–\`#14\`, \`#24\`–\`#26\`, \`#32\`–\`#34\`, \`#36\`, \`#37\`, \`#40\`, \`#43\`, \`#45\`, \`#49\`, \`#51\`, \`#53\`, \`#57\`, \`#60\`, \`#61\`, \`#63\` | Sprint 1 & Sprint 3 (\`F-08\`/\`F-09\`) code, Lab 7 CR, README, GCP Cloud Run/SQL/WIF/Secret Manager deployment & live evidence (\`FINAL-EXEC-01\`–\`03\`), pair demo video & LEB2 upload |
 
 *(Note: Commit \`ba718a4\` in Lab 5 \`docs/labs/lab05/\` appears under \`Tantiyawat Chansiri\` in raw \`git log\` and is intentionally left unmapped pending verification — no history rewriting performed.)*
 
 ## B.4 AI-Use Declaration
 
 ${aiPimchayaBullets}
-- **Suphattra (\`@supa-gif173\`):** ${data.ai_use?.suphattra_tools}
+- **Supattra (\`@supa-gif173\`):** ${data.ai_use?.suphattra_tools}
 - **Verification Scope:** ${data.ai_use?.verified_by}
 
 <div class="page-break"></div>
@@ -686,7 +686,10 @@ ${banner}
 ${headerHtml}
 ${bodyHtml}
 </body>
-</html>`;
+</html>`
+    .replace(/Pimchaya Suprateravarnit/g, 'Pimchaya Suprateravanit')
+    .replace(/Suphattra Kongsiriphat/g, 'Supattra Kongsiripat')
+    .replace(/Suphattra/g, 'Supattra');
 }
 
 function main() {
