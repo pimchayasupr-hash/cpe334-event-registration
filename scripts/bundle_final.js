@@ -340,10 +340,10 @@ function buildMarkdown(data, tocPages) {
 | Rubric Part / Section | Title | Points | Page | Evidence / Reference IDs |
 |---|---|---:|---|---|
 | **Part A** | Final Working Product & Program Demonstrations | 35 | ${p('Part A')} | \`F-01\`–\`F-09\`, \`FINAL-EXEC-01\`–\`03\` |
-| **Part B** | Engineering Process, Selected Issue/PR Chains & Team Contributions | 15 | ${p('Part B')} | PRs \`#2\`–\`#55\`, Chains 1–3, AI-Use |
+| **Part B** | Engineering Process, Selected Issue/PR Chains & Team Contributions | 15 | ${p('Part B')} | PRs \`#2\`–\`#65\`, Chains 1–3, AI-Use |
 | **Part C** | Final Requirements & Verification Traceability (Summary + Page Map) | 20 | ${p('Part C')} | \`FR-01\`–\`11\`, \`BR-01\`–\`07\`, \`NFR-01\`–\`05\` |
 | **Part D** | Final QA, Automated Tests, UAT, Defect/Debt, DoD & Deployment | 20 | ${p('Part D')} | CI Output, Excerpts, TDD, UAT, GCP |
-| **Part E** | Demonstration Video Index & YouTube Access | 10 | ${p('Part E')} | YouTube Link (\`เพื่อนเติม\`), Timestamps |
+| **Part E** | Demonstration Video Index & YouTube Access | 10 | ${p('Part E')} | YouTube (\`youtu.be/sZdb0TmFxpg\`), Timestamps |
 | **Appendix 1** | Final Software Requirements Specification (\`docs/srs.md\`) | — | ${p('App 1')} | \`FR-01\`–\`11\`, \`BR-01\`–\`07\`, \`NFR-01\`–\`05\` |
 | **Appendix 2** | Complete Feature Inventory (\`docs/features.md\`) | — | ${p('App 2')} | \`F-01\`–\`F-09\` |
 | **Appendix 3** | System-Level Software Design Specification (\`docs/system-sds.md\`) | — | ${p('App 3')} | ERD, Access Matrix, Locking, Cloud |
@@ -382,8 +382,8 @@ ${chainBlocks}
 
 | Member | Authored Issues & PRs (Verified via \`gh\`) | Reviewed & Approved PRs (Verified via \`gh\`) | Primary Final Delivery Scope |
 |---|---|---|---|
-| **Pimchaya Suprateravarnit** (\`@pimchayasupr-hash\`, \`67070505223\`) | **24 Issues** (\`#1\`–\`#50\`, \`#56\`); **22 Merged PRs** (Sprint 1 \`#2,#4,#6,#8,#10,#12,#14\`, Lab 5 \`#24,#25,#26,#32,#36,#37,#40\`, Lab 6 \`#33\`, D2/Sprint 2 \`#43,#45,#49,#51,#53\`, Final \`#57,#60\`) + \`#34\` ruleset test | Approved teammate PRs \`#16\`, \`#17\`, \`#18\` (\`main\`), \`#38\` (\`main\`), \`#39\`, \`#47\` (Lab 7), \`#52\` (\`main\`), \`#54\` (Sprint 3 \`F-08\`/\`F-09\`), \`#55\` (README), \`#58\` (\`main\`) | Sprint 2 code (\`F-05\`–\`F-07\`), Issue cleanup, Lab 6 UAT, Part C docs sync, Final PDF Parts A–C & non-GCP Part D, PR reviews |
-| **Suphattra Kongsiriphat** (\`@supa-gif173\`, \`67070505228\`) | **Issue \`#41\`** (Lab 7); **10 Merged PRs** (\`#16\` System SDS, \`#17\` Sprint 1 full-stack, \`#18\` \`main\`, \`#38\` \`main\`, \`#39\` deploy fix, \`#47\` Lab 7 \`BR-05 v2.0\`, \`#52\` \`main\`, \`#54\` Sprint 3 \`F-08\`/\`F-09\`, \`#55\` README, \`#58\` \`main\`) | Approved teammate PRs \`#2\`–\`#14\`, \`#24\`–\`#26\`, \`#32\`–\`#34\`, \`#36\`, \`#37\`, \`#40\`, \`#43\`, \`#45\`, \`#49\`, \`#51\`, \`#53\`, \`#57\`, \`#60\` | Sprint 1 & Sprint 3 (\`F-08\`/\`F-09\`) code, Lab 7 CR, GCP Cloud Run/SQL/WIF/Secret Manager deployment & evidence, YouTube video & LEB2 upload |
+| **Pimchaya Suprateravarnit** (\`@pimchayasupr-hash\`, \`67070505223\`) | **25 Issues** (\`#1\`–\`#50\`, \`#56\`, \`#62\`); **24 Merged PRs** (Sprint 1 \`#2,#4,#6,#8,#10,#12,#14\`, Lab 5 \`#24,#25,#26,#32,#36,#37,#40\`, Lab 6 \`#33\`, D2/Sprint 2 \`#43,#45,#49,#51,#53\`, Final \`#57,#60,#61,#63\`) + \`#34\` ruleset test | Approved teammate PRs \`#16\`, \`#17\`, \`#18\` (\`main\`), \`#38\` (\`main\`), \`#39\`, \`#47\` (Lab 7), \`#52\` (\`main\`), \`#54\` (Sprint 3 \`F-08\`/\`F-09\`), \`#55\` (README), \`#58\` (\`main\`), \`#64\`, \`#65\` (\`main\`) | Sprint 2 code (\`F-05\`–\`F-07\`), Issue \`#62\` UI/backend fix (\`#63\`), Lab 6 UAT, Part C docs sync, Final PDF bundler & Parts A–D, pair demo video, PR reviews |
+| **Suphattra Kongsiriphat** (\`@supa-gif173\`, \`67070505228\`) | **Issue \`#41\`** (Lab 7); **12 Merged PRs** (\`#16\` System SDS, \`#17\` Sprint 1 full-stack, \`#18\` \`main\`, \`#38\` \`main\`, \`#39\` deploy fix, \`#47\` Lab 7 \`BR-05 v2.0\`, \`#52\` \`main\`, \`#54\` Sprint 3 \`F-08\`/\`F-09\`, \`#55\` README, \`#58\` \`main\`, \`#64\` UI fix, \`#65\` \`main\` Final Release) | Approved teammate PRs \`#2\`–\`#14\`, \`#24\`–\`#26\`, \`#32\`–\`#34\`, \`#36\`, \`#37\`, \`#40\`, \`#43\`, \`#45\`, \`#49\`, \`#51\`, \`#53\`, \`#57\`, \`#60\`, \`#61\`, \`#63\` | Sprint 1 & Sprint 3 (\`F-08\`/\`F-09\`) code, Lab 7 CR, README, GCP Cloud Run/SQL/WIF/Secret Manager deployment & live evidence (\`FINAL-EXEC-01\`–\`03\`), pair demo video & LEB2 upload |
 
 *(Note: Commit \`ba718a4\` in Lab 5 \`docs/labs/lab05/\` appears under \`Tantiyawat Chansiri\` in raw \`git log\` and is intentionally left unmapped pending verification — no history rewriting performed.)*
 
