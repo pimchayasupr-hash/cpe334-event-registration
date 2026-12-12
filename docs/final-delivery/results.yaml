@@ -229,8 +229,8 @@ part_d:
   gcp_deployment:
     pipeline_status: "Deploy demo run 48817237319 (job 150096981713, 2026-12-11 22:49 ICT) SUCCESS on main v2.0.0-final (3e7d211, PR #65) -> Cloud Run revision sdb3eb069-00005-mzd (100% LATEST, image digest sha256:b2cbe66efc8477135863f0c67321f39d220d7ba632af9eb4bf66f28c603c560e); prior Sprint 3 migration run 48506018014 applied 20261130000000_f08_attendance_checkin via sdb3eb069-migrate-85mnj -> sdb3eb069-00004-sxf."
     smoke_output: "python deploy/smoke_test.py https://sdb3eb069-4d7hbszvwq-as.a.run.app (post-3e7d211 deploy, 2026-12-11 22:54 ICT): PASS /api/health, PASS /api/ready, PASS /, PASS /api/events (SKIP login: optional smoke credentials not configured)."
-    persistence_before: "Prior to 3e7d211 redeploy (2026-12-11 20:59-21:18 ICT on sdb3eb069-00004-sxf): created 'FINAL-PERSIST-20261211T2059' (1 active attendee), 'Final Verification Workshop A' (DRAFT), and 'Final Overlap Seminar B' (DRAFT) alongside Lab 6 UAT-01..UAT-03 records in Cloud SQL sdb3eb069-pg."
-    persistence_after: "After 3e7d211 redeploy (Deploy run 48817237319, 22:49 ICT) and full page reload (F5, 22:59 ICT): all pre-redeploy records survived intact in Cloud SQL sdb3eb069-pg ('FINAL-PERSIST-20261211T2059' retained 1 attendee, both DRAFT events appeared and published cleanly, and 'Final Verification Workshop A' PRESENT check-in at 10:59:14 PM / Attendance Rate 100% persisted after reload — see FINAL-EXEC-01)."
+    persistence_before: "Prior to 3e7d211 redeploy (verified 2026-12-11 21:30:05 ICT on sdb3eb069-00004-sxf via GET /api/events/f356bc2b-5f9e-44ff-99d1-43added637da -> 200): 'FINAL-PERSIST-20261211T2059' (DRAFT, 0 active attendees, capacity 5), 'FINAL-OVERLAP-20261211T2059' (DRAFT), 'Final Verification Workshop A' (DRAFT), and 'Final Overlap Seminar B' (DRAFT) existed alongside Lab 6 UAT-01..UAT-03 records in Cloud SQL sdb3eb069-pg."
+    persistence_after: "After 3e7d211 redeploy (Deploy run 48817237319, 22:49:02 ICT -> sdb3eb069-00005-mzd): pre-redeploy 'FINAL-PERSIST-20261211T2059' (DRAFT, 0 attendees) survived intact in Cloud SQL sdb3eb069-pg (verified 22:50:22 ICT via GET /api/events/f356bc2b-5f9e-44ff-99d1-43added637da -> 200), then was published in Organizer Studio (22:51:12 ICT, 200) and registered by 1 participant (22:55:14 ICT, 201; re-registered after cancel at 22:57:50 ICT and marked PRESENT at 23:01:57 ICT); likewise 'Final Verification Workshop A' published cleanly and its PRESENT check-in (10:59:14 PM, Attendance Rate 100%) persisted after full page reload (F5) — see FINAL-EXEC-01."
 
 part_e:
   video_title: "CPE 334 Final Delivery Demo — Event Registration and Attendance System (Team ยอดนักบิด, sec131)"
@@ -243,7 +243,7 @@ part_e:
       content: "Team ยอดนักบิด (Pimchaya & Supattra), Theme 3 Faculty Workshops & Seminars, final tag v2.0.0-final (3e7d211, PR #65) & Cloud Run revision sdb3eb069-00005-mzd"
     - segment: "Product Demonstration"
       time: "0:25 - 3:25"
-      content: "Major 3-sprint journeys (create/publish capacity-1 event, register, BR-04 5-way race test, cancel & seat release, BR-05 v2.0 overlap 409, check-in PRESENT & summary 100%, 401/403 API enforcement, and reload persistence)"
+      content: "Major 3-sprint journeys (create/publish capacity 5 event, register, BR-04 5-way race automated server test TEST-F03-04 shown at 1:18-1:35, cancel & seat release, BR-05 v2.0 overlap 409, check-in PRESENT & summary 100%, 401/403 API enforcement, and reload persistence)"
     - segment: "Closing"
       time: "3:25 - 3:40"
       content: "Completion summary across F-01..F-09 (CI 72/72 PASS) and known limitations per Part D.5"
