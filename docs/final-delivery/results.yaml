@@ -234,19 +234,19 @@ part_d:
 
 part_e:
   video_title: "CPE 334 Final Delivery Demo — Event Registration and Attendance System (Team ยอดนักบิด, sec131)"
-  youtube_url: "[เพื่อนเติม: YouTube link (Unlisted — Anyone with the link can view)]"
+  youtube_url: "https://youtu.be/sZdb0TmFxpg"
   assessed_release: "main v2.0.0-final (3e7d211, PR #65) / Cloud Run sdb3eb069-00005-mzd"
-  duration_note: "Target <= 4 minutes (per Final Delivery §3.5 Maximum 4 minutes; both students presenting together)"
+  duration_note: "3:40 minutes (within Final Delivery §3.5 Maximum 4 minutes; both students presenting together)"
   timestamps:
     - segment: "Introduction"
-      time: "[เพื่อนเติม: e.g. 0:00 - 0:35]"
-      content: "Team ยอดนักบิด (Pimchaya & Suphattra), Theme 3 Faculty Workshops & Seminars, final tag/revision on Cloud Run"
+      time: "0:00 - 0:25"
+      content: "Team ยอดนักบิด (Pimchaya & Suphattra), Theme 3 Faculty Workshops & Seminars, final tag v2.0.0-final (3e7d211, PR #65) & Cloud Run revision sdb3eb069-00005-mzd"
     - segment: "Product Demonstration"
-      time: "[เพื่อนเติม: e.g. 0:35 - 3:20]"
-      content: "Major 3-sprint journeys (create/publish/filter/register/cancel/deadline/check-in/summary), persisted data after reload, BR-05 v2.0 / 409 rejection, and 401/403 access enforcement"
+      time: "0:25 - 3:25"
+      content: "Major 3-sprint journeys (create/publish capacity-1 event, register, BR-04 5-way race test, cancel & seat release, BR-05 v2.0 overlap 409, check-in PRESENT & summary 100%, 401/403 API enforcement, and reload persistence)"
     - segment: "Closing"
-      time: "[เพื่อนเติม: e.g. 3:20 - 4:00]"
-      content: "Completion summary across F-01..F-09, CI/UAT status, and known limitations"
+      time: "3:25 - 3:40"
+      content: "Completion summary across F-01..F-09 (CI 72/72 PASS) and known limitations per Part D.5"
 
 ai_use:
   pimchaya_tools:

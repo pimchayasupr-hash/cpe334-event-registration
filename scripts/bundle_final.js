@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import os from 'node:os';
+import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
@@ -488,7 +490,7 @@ ${defectRows}
 ### Known Limitations
 1. Single-role accounts (\`ORGANIZER\` or \`PARTICIPANT\`), no self-registration/password reset, no paid ticketing, no external email/SMS, and no waitlist per SRS §1.3 exclusions.
 2. \`LAB5-FIG-11-17\` Lab 5 resubmission confirmation remains open; non-UI banners remain excluded from Lab 6, D2, and Final Delivery PDF.
-3. Post-Sprint 3 independent acceptance re-test (\`UAT-FINAL-RETEST\`) remains \`INCOMPLETE\` (developer self-verification on \`sdb3eb069-00005-mzd\` passed in \`FINAL-EXEC-01\`–\`03\`), and Part E demonstration video link is pending recording/upload before submission.
+3. Post-Sprint 3 independent acceptance re-test (\`UAT-FINAL-RETEST\`) remains \`INCOMPLETE\` (developer self-verification on \`sdb3eb069-00005-mzd\` passed in \`FINAL-EXEC-01\`–\`03\`).
 
 ## D.6 Product Definition of Done (DoD) Review
 
@@ -565,9 +567,33 @@ ${contracts}
   return { headerHtml, bodyMd };
 }
 
+function extractPdfPagesText(pdfPath) {
+  try {
+    const txt = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8' });
+    return txt.split('\f');
+  } catch {
+    const pyScript = `
+import sys
+p = sys.argv[1]
+try:
+  import fitz
+  doc = fitz.open(p)
+  print("\\f".join(page.get_text() for page in doc) + "\\f")
+except Exception:
+  from pypdf import PdfReader
+  r = PdfReader(p)
+  print("\\f".join((page.extract_text() or "") for page in r.pages) + "\\f")
+`;
+    const txt = execFileSync('python', ['-c', pyScript, pdfPath], {
+      encoding: 'utf8',
+      maxBuffer: 20 * 1024 * 1024,
+    });
+    return txt.split('\f');
+  }
+}
+
 function detectPageNumbers(pdfPath) {
-  const txt = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8' });
-  const pages = txt.split('\f');
+  const pages = extractPdfPagesText(pdfPath);
   const targets = {
     'Part A': /^Part A — Final Working Product/m,
     'Part B': /^Part B — Engineering Process/m,
@@ -597,6 +623,10 @@ function findChrome() {
   const candidates = [
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     '/Applications/Chromium.app/Contents/Chromium',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
   ];
   return candidates.find((c) => fs.existsSync(c));
 }
@@ -690,29 +720,31 @@ function main() {
   const htmlPath = path.join(finalDir, 'final_delivery_full_submission.html');
   const pdfPath = path.join(finalDir, data.pdf_filename || 'final_delivery_sec131_ยอดนักบิด.pdf');
 
+  const htmlUrl = pathToFileURL(htmlPath).href;
+  const chromeArgs = (outPdf) => {
+    const args = [
+      process.platform === 'win32' ? '--headless=new' : '--headless',
+      '--disable-gpu',
+      '--no-sandbox',
+      `--print-to-pdf=${outPdf}`,
+      '--no-pdf-header-footer',
+    ];
+    if (process.platform === 'win32') {
+      args.push(`--user-data-dir=${path.join(os.tmpdir(), 'cpe334-final-pdf-profile')}`);
+    }
+    args.push(htmlUrl);
+    return args;
+  };
+
   // Pass 1: render to detect real TOC page numbers
   fs.writeFileSync(htmlPath, renderHtml(data, null, missingCount, partnerCount));
-  execFileSync(chrome, [
-    '--headless',
-    '--disable-gpu',
-    '--no-sandbox',
-    `--print-to-pdf=${pdfPath}`,
-    '--no-pdf-header-footer',
-    `file://${htmlPath}`,
-  ]);
+  execFileSync(chrome, chromeArgs(pdfPath));
 
   const { found: tocPages, totalPages } = detectPageNumbers(pdfPath);
 
   // Pass 2: render final HTML + PDF with exact TOC page numbers
   fs.writeFileSync(htmlPath, renderHtml(data, tocPages, missingCount, partnerCount));
-  execFileSync(chrome, [
-    '--headless',
-    '--disable-gpu',
-    '--no-sandbox',
-    `--print-to-pdf=${pdfPath}`,
-    '--no-pdf-header-footer',
-    `file://${htmlPath}`,
-  ]);
+  execFileSync(chrome, chromeArgs(pdfPath));
 
   console.log(`Generated HTML: ${htmlPath}`);
   console.log(`Generated PDF : ${pdfPath} (${totalPages} pages)`);
